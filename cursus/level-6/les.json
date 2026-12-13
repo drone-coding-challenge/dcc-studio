@@ -1,0 +1,92 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-6",
+ "titel": "Make a Map",
+ "missie": "",
+ "steps": [
+  {
+   "id": "point",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Van afstand naar kaartpunt (6 min)",
+   "tekst": "Bereken punt met bekende neusoriëntatie.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "list",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Bewaar meerdere punten (6 min)",
+   "tekst": "Voeg een tuple aan de lijst toe.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "drift",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Bekijk een kaart ontstaan (5 min)",
+   "tekst": "Verander meetpunten en drift.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "map",
+   "kind": "uitleg",
+   "titel": "Core Mission - Make a Map (8 min)",
+   "tekst": "Maak of lees een kleine puntenkaart.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "patterns",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Compare Search Patterns",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "home",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Find Your Way Back",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

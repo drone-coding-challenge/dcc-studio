@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crazyfly Coding</title>
+  <link rel="icon" href="data:,">
+  <script src="/web/theme.js"></script>
+  <link rel="stylesheet" href="/web/theme.css">
+  <link rel="stylesheet" href="/web/style.css">
+  <link rel="stylesheet" href="/web/cursus.css">
+  <link rel="stylesheet" href="/web/tour.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "/web/vendor/three.module.js",
+        "three/addons/": "/web/vendor/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/>
+        <circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>
+        <path d="M7 7l10 10M17 7L7 17"/>
+      </svg>
+      <span>Crazyfly</span><span class="muted">Coding</span>
+    </div>
+    <nav class="tabs" aria-label="Weergave">
+      <button data-view="panel" class="active">Panel</button>
+      <button data-view="scripts">Scripts</button>
+    </nav>
+    <div class="top-status">
+      <span id="server-dot" class="dot"></span>
+      <span id="server-text">Verbinden met server…</span>
+      <span id="sim-badge" class="badge hidden">Simulatie</span>
+      <div id="drone-status" class="drone-status" aria-label="Status van de drones"></div>
+    </div>
+    <button id="buzz-station" class="btn btn-ghost station hidden" aria-pressed="false" aria-label="Huisje van Buzz">
+      <span class="house" aria-hidden="true"><span class="house-wall"></span><span class="peek"><i class="prop"></i><i class="head"><b></b><b></b></i></span><span class="house-front"></span><span class="house-lid"></span></span></button>
+    <button id="buzz-chat-open" class="btn btn-ghost hidden" title="Chat met Buzz, de AI-assistent">Chat met Buzz</button>
+    <button id="les-open" class="btn btn-ghost" aria-expanded="false" title="Les openen of sluiten">Les</button>
+    <button id="manual-open" class="btn btn-ghost btn-manual" title="Handleiding in een zijpaneel">Handleiding</button>
+    <button id="fs-toggle" class="btn btn-ghost icon-btn" title="Volledig scherm aan of uit (F11)" aria-label="Volledig scherm">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="open-sessions" class="btn btn-ghost">Eerdere vluchten</button>
+    <button id="theme-toggle" class="btn btn-ghost theme-toggle icon-btn" title="Licht of donker" aria-label="Licht of donker">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button id="open-settings" class="btn btn-ghost">Instellingen</button>
+    <button id="admin-open" class="btn btn-ghost" title="Systeeminstellingen (wachtwoord nodig)">Admin</button>
+    <button id="emergency" class="btn btn-stop" title="Alle motoren direct uit en ontarmen. De drones vallen naar beneden.">Noodstop <kbd>Space</kbd></button>
+  </header>
+  <div id="accu-warn" class="accu-warn hidden" aria-live="polite"></div>
+
+  <aside class="cur hidden" id="les-panel" aria-label="Les"></aside>
+
+  <main class="layout" id="view-panel">
+    <!-- Links: drones, missie, logboek -->
+    <aside class="sidebar">
+      <section class="section">
+        <div class="section-title" data-help="verbinden">Drones <span id="drone-hint" class="hint"></span></div>
+        <div id="drone-list" class="drone-list"></div>
+        <button id="check-all" class="btn btn-primary block-sm">Zoeken, verbinden en motortest</button>
+        <div class="btn-row three mt-sm">
+          <button id="scan" class="btn btn-sm" title="Alleen zoeken, niet verbinden">Zoeken</button>
+          <button id="scan-deep" class="btn btn-sm" title="Grondig zoeken: ook op alle adressen E7E7E7E7E0 t/m EF. Duurt langer.">Grondig</button>
+          <button id="connect-all" class="btn btn-sm" title="Alle drones uit de lijst verbinden">Verbinden</button>
+        </div>
+        <div id="scan-box" class="scan hidden"></div>
+      </section>
+
+      <section class="section hidden" id="mission-section">
+        <div class="section-title" data-help="missie">Missie: kamer in kaart brengen</div>
+        <div class="mission">
+          <label class="field">
+            <span>Zoekpatroon</span>
+            <select id="mission-pattern" class="select"></select>
+          </label>
+          <label class="field">
+            <span>Maximale vliegtijd</span>
+            <span class="input-unit"><input id="mission-time" type="number" min="10" max="600" step="5" value="90"><em>s</em></span>
+          </label>
+          <div class="cov-row"><span>Dekking</span><div class="progress grow-1"><div id="cov-bar" class="cov"></div></div><b id="cov-text">–</b></div>
+          <div class="cov-row"><span>Tijd</span><div class="progress grow-1"><div id="mission-bar"></div></div><b id="time-text">–</b></div>
+          <span id="mission-text" class="muted small">Klaar om te starten</span>
+          <div class="btn-row">
+            <button id="mission-start" class="btn btn-primary">Start</button>
+            <button id="mission-stop" class="btn">Stop</button>
+          </div>
+          <div id="mission-result" class="result hidden"></div>
+          <p class="note">Zet de drones op hun startplek en druk op Start. De rest gaat vanzelf: verbinden, controle, vliegen, landen, kaart en verslag.</p>
+        </div>
+      </section>
+
+      <section class="section grow">
+        <div class="section-title" data-help="logboek">Logboek</div>
+        <div id="log" class="log"></div>
+      </section>
+    </aside>
+
+    <!-- Midden: 3D-model en live kaart -->
+    <section class="center no-map" id="center">
+      <div class="panel view3d">
+        <div class="panel-head">
+          <div class="panel-title"><span id="view-swatch" class="swatch"></span><span id="view-title">Geen drone</span>
+            <span id="view-status" class="pill">offline</span></div>
+          <div class="seg" id="cam-mode">
+            <button data-mode="orbit" class="active">Vrij</button>
+            <button data-mode="chase">Achter drone</button>
+            <button data-mode="top">Boven</button>
+          </div>
+        </div>
+        <div id="scene" class="scene"></div>
+        <div class="hud hud-left">
+          <div><span>Roll</span><b id="hud-roll">0.0°</b></div>
+          <div><span>Pitch</span><b id="hud-pitch">0.0°</b></div>
+          <div><span>Yaw</span><b id="hud-yaw">0.0°</b></div>
+        </div>
+        <div class="hud hud-right">
+          <div><span>X</span><b id="hud-x">–</b></div>
+          <div><span>Y</span><b id="hud-y">–</b></div>
+          <div><span>Hoogte</span><b id="hud-z">–</b></div>
+        </div>
+        <div id="scene-empty" class="scene-empty">Niet verbonden</div>
+      </div>
+
+      <div class="panel mapview hidden" id="map-panel">
+        <div class="panel-head">
+          <div class="panel-title">Live kaart <span id="map-mode" class="pill hidden">afspelen</span></div>
+          <div class="legend" id="map-legend"></div>
+          <button id="map-clear" class="btn btn-ghost btn-sm">Wissen</button>
+        </div>
+        <div class="map-wrap"><canvas id="map"></canvas></div>
+        <div id="replay-bar" class="replay hidden">
+          <button id="replay-play" class="btn btn-sm">Pauze</button>
+          <input id="replay-pos" type="range" min="0" max="100" step="0.1" value="0">
+          <b id="replay-time" class="mono">0 s</b>
+          <div class="seg" id="replay-speed">
+            <button data-speed="1" class="active">1x</button><button data-speed="4">4x</button><button data-speed="10">10x</button>
+          </div>
+          <button id="replay-close" class="btn btn-sm btn-ghost">Stoppen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rechts: besturing en sensoren van de gekozen drone -->
+    <aside class="inspector">
+      <section class="section">
+        <div class="section-title" data-help="vliegen">Besturing <span class="hint">controle, armen, opstijgen</span></div>
+        <div id="checks" class="checks"></div>
+        <button id="btn-check" class="btn btn-sm block-sm">Controle voor de start</button>
+        <div class="btn-row">
+          <button id="btn-arm" class="btn" title="Motoren klaarzetten. De drone stijgt nog niet op.">Armen</button>
+          <button id="btn-disarm" class="btn" title="Motoren weer vergrendelen">Ontarmen</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-takeoff" class="btn btn-primary">Opstijgen <kbd>T</kbd></button>
+          <button id="btn-land" class="btn">Landen <kbd>L</kbd></button>
+        </div>
+        <div class="control-grid">
+          <div class="pad" id="pad">
+            <button data-key="q" title="Draai links">↺<kbd>Q</kbd></button>
+            <button data-key="w" title="Vooruit">▲<kbd>W</kbd></button>
+            <button data-key="e" title="Draai rechts">↻<kbd>E</kbd></button>
+            <button data-key="a" title="Links">◀<kbd>A</kbd></button>
+            <div class="pad-center" id="pad-center">–</div>
+            <button data-key="d" title="Rechts">▶<kbd>D</kbd></button>
+            <button data-key="r" title="Omhoog">⤒<kbd>R</kbd></button>
+            <button data-key="s" title="Achteruit">▼<kbd>S</kbd></button>
+            <button data-key="f" title="Omlaag">⤓<kbd>F</kbd></button>
+          </div>
+          <div class="sliders">
+            <label class="field col">
+              <span>Snelheid <b id="speed-val">0.20 m/s</b></span>
+              <input id="speed" type="range" min="0.05" max="0.5" step="0.05" value="0.2">
+            </label>
+            <label class="field col">
+              <span>Maximale hoogte <b id="height-val">0.80 m</b></span>
+              <input id="max-height" type="range" min="0.3" max="1.0" step="0.05" value="0.8">
+            </label>
+            <div class="kv"><span>Doelhoogte</span><b id="target-z">–</b></div>
+            <div class="kv"><span>Modus</span><b id="mode">–</b></div>
+            <div class="kv"><span>Firmware</span><b id="firmware">–</b></div>
+            <div class="kv"><span>Dichtstbij</span><b id="nearest">–</b></div>
+          </div>
+        </div>
+        <div id="blocked" class="warnline hidden"></div>
+        <div class="toggle-row" title="Aan: schuift er iets onder de drone (een hand, een doos), dan blijft hij op dezelfde hoogte in plaats van omhoog te gaan">
+          <span>Hoogte vasthouden (niet reageren op wat eronder komt)</span>
+          <button id="hold-toggle" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <button id="btn-kill" class="btn btn-danger block">Motoren uit</button>
+      </section>
+
+      <section class="section">
+        <div class="section-title" data-help="sensoren">Afstanden <span class="hint">Multi-ranger + Flow deck</span></div>
+        <div id="ranges" class="bars"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Gyroscoop <span class="hint">°/s</span></div>
+        <canvas class="spark" id="spark-gyro"></canvas>
+        <div class="xyz" id="val-gyro"></div>
+        <div class="section-title mt">Versnelling <span class="hint">g</span></div>
+        <canvas class="spark" id="spark-acc"></canvas>
+        <div class="xyz" id="val-acc"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Motoren</div>
+        <div id="motors" class="motors"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title" data-help="onderdelen">Onderdelen</div>
+        <div class="toggle-row">
+          <span>LED's aan</span>
+          <button id="led-toggle" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-motor" class="btn">Motortest</button>
+          <button id="btn-proptest" class="btn">Propellertest</button>
+          <button id="btn-reset" class="btn">Reset positie</button>
+          <button id="btn-calibrate" class="btn" title="Meet 3 seconden de sensoren op de grond en zet de positie op nul. Hou de drone stil en plat.">Sensoren calibreren</button>
+        </div>
+        <div class="param">
+          <input id="param-name" list="param-list" placeholder="parameter, bijv. led.bitmask" spellcheck="false">
+          <datalist id="param-list"></datalist>
+          <input id="param-value" placeholder="waarde" spellcheck="false">
+          <div class="btn-row">
+            <button id="param-get" class="btn btn-sm">Lees</button>
+            <button id="param-set" class="btn btn-sm">Schrijf</button>
+          </div>
+          <div id="param-result" class="muted small mono"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title" data-help="decks">Decks <span class="hint" id="deck-hint"></span></div>
+        <div id="deck-list" class="deck-list"></div>
+
+        <div id="deck-buzzer" class="deck-ctl hidden">
+          <div class="sub">Buzzer</div>
+          <select id="buzzer-effect" class="select"></select>
+          <div class="btn-row">
+            <button id="buzzer-play" class="btn btn-sm">Afspelen</button>
+            <button id="buzzer-stop" class="btn btn-sm">Stop</button>
+          </div>
+        </div>
+
+        <div id="deck-ring" class="deck-ctl hidden">
+          <div class="sub">Lampjes <span class="hint">LED-ring / light dome</span></div>
+          <select id="ring-effect" class="select"></select>
+          <div class="ring-row">
+            <label>Kleur <input id="ring-color" type="color" value="#ff4000"></label>
+            <label><input id="ring-head" type="checkbox"> Koplampen</label>
+          </div>
+          <div class="ring-swatches" id="ring-swatches">
+            <button type="button" class="swatch" data-c="#ff0000" style="background:#ff0000" title="Rood"></button>
+            <button type="button" class="swatch" data-c="#ff8000" style="background:#ff8000" title="Oranje"></button>
+            <button type="button" class="swatch" data-c="#ffe000" style="background:#ffe000" title="Geel"></button>
+            <button type="button" class="swatch" data-c="#00d000" style="background:#00d000" title="Groen"></button>
+            <button type="button" class="swatch" data-c="#00c0ff" style="background:#00c0ff" title="Lichtblauw"></button>
+            <button type="button" class="swatch" data-c="#0040ff" style="background:#0040ff" title="Blauw"></button>
+            <button type="button" class="swatch" data-c="#c000ff" style="background:#c000ff" title="Paars"></button>
+            <button type="button" class="swatch" data-c="#ffffff" style="background:#ffffff" title="Wit"></button>
+          </div>
+          <div class="btn-row">
+            <button id="ring-apply" class="btn btn-sm">Toepassen</button>
+            <button id="ring-off" class="btn btn-sm">Uit</button>
+          </div>
+          <div class="btn-row">
+            <button id="ring-rainbow" class="btn btn-sm">Regenboog testen</button>
+          </div>
+          <div id="ring-rainbow-msg" class="muted small"></div>
+        </div>
+
+        <div id="deck-led" class="deck-ctl hidden">
+          <div class="sub">Color LED deck <span class="hint">light deck</span></div>
+          <select id="led-which" class="select"></select>
+          <div class="ring-row"><label>Kleur <input id="led-color" type="color" value="#00c0ff"></label></div>
+          <div class="ring-swatches" id="led-swatches">
+            <button type="button" class="swatch" data-c="#ff0000" style="background:#ff0000" title="Rood"></button>
+            <button type="button" class="swatch" data-c="#ff8000" style="background:#ff8000" title="Oranje"></button>
+            <button type="button" class="swatch" data-c="#ffe000" style="background:#ffe000" title="Geel"></button>
+            <button type="button" class="swatch" data-c="#00d000" style="background:#00d000" title="Groen"></button>
+            <button type="button" class="swatch" data-c="#00c0ff" style="background:#00c0ff" title="Lichtblauw"></button>
+            <button type="button" class="swatch" data-c="#0040ff" style="background:#0040ff" title="Blauw"></button>
+            <button type="button" class="swatch" data-c="#c000ff" style="background:#c000ff" title="Paars"></button>
+            <button type="button" class="swatch" data-c="#ffffff" style="background:#ffffff" title="Wit"></button>
+          </div>
+          <div class="btn-row">
+            <button id="led-apply" class="btn btn-sm">Toepassen</button>
+            <button id="led-off" class="btn btn-sm">Uit</button>
+          </div>
+          <div class="btn-row"><button id="led-rainbow" class="btn btn-sm">Regenboog testen</button></div>
+          <div id="led-msg" class="muted small"></div>
+        </div>
+
+        <div id="deck-camera" class="deck-ctl hidden">
+          <div class="sub">AI-deck camera (wifi)</div>
+          <div class="cam-row">
+            <input id="cam-host" value="192.168.4.1" spellcheck="false" title="IP-adres van het AI-deck">
+            <input id="cam-port" value="5000" title="poort">
+          </div>
+          <div class="btn-row">
+            <button id="cam-start" class="btn btn-sm">Camera aan</button>
+            <button id="cam-stop" class="btn btn-sm">Uit</button>
+          </div>
+          <img id="cam-img" class="cam hidden" alt="camerabeeld">
+          <div id="cam-status" class="muted small"></div>
+        </div>
+
+        <div class="sub mt">Logwaarden volgen <span class="hint">elke sensor, ook van andere decks</span></div>
+        <div class="watch-add">
+          <input id="watch-name" list="log-list" placeholder="bijv. motion.squal" spellcheck="false">
+          <datalist id="log-list"></datalist>
+          <button id="watch-add" class="btn btn-sm">Volgen</button>
+        </div>
+        <div id="watch-list" class="watch"></div>
+      </section>
+    </aside>
+  </main>
+
+  <main class="scripts hidden" id="view-scripts">
+    <aside class="sc-side">
+      <div class="section-title" data-help="scripts">Scripts <button id="sc-new" class="btn btn-sm">Nieuw</button></div>
+      <p id="sc-hidden" class="note pad-text hidden"></p>
+      <div id="sc-list"></div>
+      <div id="sc-cards" class="sc-cards" aria-label="Drones"></div>
+    </aside>
+    <section class="sc-main">
+      <div class="sc-top">
+      <div class="sc-bar">
+        <span id="sc-name" class="mono grow-1">Geen script gekozen</span>
+        <span id="sc-pos" class="muted small mono expert-only"></span>
+        <span class="help-key">Ctrl+S opslaan · Ctrl+Enter uitvoeren · Ctrl+Shift+Enter simuleren</span>
+        <button disabled id="sc-save" class="btn btn-sm">Opslaan</button>
+        <button disabled id="sc-delete" class="btn btn-sm btn-danger-soft">Verwijderen</button>
+        <select id="sc-world" class="select select-sm easy-hide" title="Kamer voor de simulatie">
+          <option value="doos">Kamer met doos</option>
+          <option value="leeg">Lege kamer</option>
+        </select>
+        <button disabled id="sc-sim-run" class="btn btn-sm" title="Het script uitvoeren met een nagebootste drone op het scherm. Botsen kan.">Simuleren</button>
+        <button disabled id="sc-run" class="btn btn-sm btn-primary" title="Het script uitvoeren met de echte drone">Uitvoeren</button>
+        <button disabled id="sc-stop" class="btn btn-sm">Stop</button>
+      </div>
+      <div id="sc-blocks" class="sc-blocks easy-only" aria-label="Bouwstenen">
+        <span class="muted small">Bouwstenen, komen op de plek van je cursor:</span>
+      </div>
+      </div>
+      <div class="editor">
+        <pre id="code-gutter" aria-hidden="true">1</pre>
+        <div class="code-wrap">
+          <pre id="code-hl" aria-hidden="true"></pre>
+          <textarea id="code" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="Python-code"></textarea>
+        </div>
+      </div>
+      <div class="sc-console-bar">
+        <span class="section-title" style="margin:0" data-help="fouten">Console</span>
+        <span id="sc-state" class="pill">gestopt</span>
+        <span id="sc-time" class="muted small mono"></span>
+        <span class="grow-1"></span>
+        <button id="sc-clear" class="btn btn-sm btn-ghost">Wissen</button>
+        <button id="sc-estop" class="btn btn-sm btn-stop" title="Script direct stoppen en motoren uit">Noodstop</button>
+      </div>
+      <div class="sc-out">
+        <div id="console" role="log" aria-live="polite"></div>
+        <div id="sc-lost" class="sc-lost hidden"><span id="sc-lost-text"></span> <button id="sc-reconnect" type="button">Opnieuw verbinden</button></div>
+        <div id="sc-sim" class="sc-sim hidden">
+          <div class="sc-sim-head"><span class="section-title" style="margin:0">Simulatie</span>
+            <span id="sc-sim-info" class="muted small mono"></span>
+            <button id="sc-sim-close" class="btn btn-ghost btn-sm" title="Simulatie verbergen">✕</button></div>
+          <canvas id="sc-sim-canvas" aria-label="Bovenaanzicht van de gesimuleerde drone"></canvas>
+        </div>
+      </div>
+    </section>
+    <aside class="sc-lessons hidden" id="sc-lessons" aria-label="Commando's">
+      <div class="les-tabs">
+        <button data-ltab="cmds" class="active">Commando's</button>
+        <button id="les-collapse" class="btn btn-ghost btn-sm" title="Paneel kleiner of groter" aria-label="Paneel kleiner of groter">⇥</button>
+      </div>
+      <iframe id="les-cmds" title="Commando's" sandbox="allow-scripts allow-popups"></iframe>
+    </aside>
+  </main>
+
+  <div id="settings" class="modal hidden">
+    <div class="modal-card wide">
+      <div class="panel-head"><div class="panel-title" data-help="instellingen">Instellingen <span id="version-text" class="muted small mono"></span></div>
+        <button class="btn btn-ghost btn-sm" data-close>Sluiten <kbd>Esc</kbd></button></div>
+      <div class="modal-body">
+        <div id="settings-tabs" class="seg hidden" style="margin-bottom:12px;width:max-content">
+          <button data-stab="general" class="active">Algemeen</button>
+          <button data-stab="controller">Controller</button>
+        </div>
+        <div id="settings-controller" class="hidden">
+          <p class="note">Druk op een knop of beweeg een stick: de regel licht op. Kies per knop en per stick wat
+            hij doet. Omkeren draait de richting van een stick om. Opslaan onderaan.</p>
+          <div id="ctrl-name" class="section-title mt"></div>
+          <div class="ctrl-grid">
+            <div><div class="section-title">Sticks en trekkers</div><div id="ctrl-axes"></div></div>
+            <div><div class="section-title">Knoppen</div><div id="ctrl-buttons"></div></div>
+          </div>
+        </div>
+        <div id="settings-general">
+        <p class="note">Meet alles vanaf de hoek van de kamer linksonder: x langs de lengte, y langs de breedte.
+          Elke drone krijgt een eigen strook van de kamer. Wordt opgeslagen in settings.json.</p>
+        <div id="settings-form"></div>
+        <div class="section-title mt">Drones</div>
+        <table class="dtable">
+          <thead><tr><th>Naam</th><th>Radio-adres</th><th>Hoogte (m)</th><th>Start x (m)</th><th>Start y (m)</th><th>Richting (°)</th><th></th></tr></thead>
+          <tbody id="settings-drones"></tbody>
+        </table>
+        <button id="settings-add" class="btn btn-sm mt">Drone toevoegen</button>
+        </div>
+        <div id="settings-errors" class="errors hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="tour-start" class="btn btn-ghost" title="De rondleiding door Crazyfly Coding opnieuw bekijken">Rondleiding</button>
+        <button id="tour-start-controller" class="btn btn-ghost" title="Uitleg over de controller. De drone doet daarbij niets.">Uitleg controller</button>
+        <button id="settings-defaults" class="btn btn-ghost">Standaardwaarden</button>
+        <span class="grow-1"></span>
+        <button class="btn" data-close>Annuleren</button>
+        <button id="settings-save" class="btn btn-primary">Opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sessions" class="modal hidden">
+    <div class="modal-card wide">
+      <div class="panel-head"><div class="panel-title">Eerdere vluchten</div>
+        <button class="btn btn-ghost btn-sm" data-close>Sluiten <kbd>Esc</kbd></button></div>
+      <div class="modal-body"><div id="sessions-list" class="sessions"></div></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-head"><div class="panel-title">Eindkaart</div>
+        <button class="btn btn-ghost btn-sm" data-close>Sluiten <kbd>Esc</kbd></button></div>
+      <img id="modal-img" alt="Kaart van de kamer">
+    </div>
+  </div>
+
+  <div id="admin-overlay" class="admin-overlay hidden">
+    <iframe id="admin-frame" title="Admin"></iframe>
+  </div>
+  <aside id="manual-panel" class="manual hidden" aria-label="Handleiding">
+    <div class="manual-head">
+      <strong>Handleiding</strong>
+      <span class="spacer"></span>
+      <button id="manual-home" class="btn btn-ghost btn-sm" title="Terug naar het begin">Begin</button>
+      <button id="manual-close" class="btn btn-ghost btn-sm" title="Sluiten (Esc)">Sluiten ✕</button>
+    </div>
+    <div class="manual-now"><span id="manual-now-text" class="muted small"></span>
+      <button id="manual-now-go" class="btn btn-sm">Naar dit onderdeel</button></div>
+    <iframe id="manual-frame" title="Handleiding" sandbox="allow-scripts allow-popups"></iframe>
+  </aside>
+  <!-- Buzz, de AI-assistent: rechtsonder, klik erop om een vraag te stellen -->
+  <!-- Buzz voor snelle vragen: klik op Buzz rechtsonder, het antwoord komt in de tekstballon -->
+  <!-- Het gebied waarin Buzz rondzweeft: het hele scherm, laat kliks door -->
+  <div id="buzz-stage" class="buzz-stage" aria-hidden="true"></div>
+  <div id="buzz-dock" class="buzz-dock hidden">
+    <form id="buzz-quick" class="buzz-quick hidden" autocomplete="off">
+      <input id="buzz-quick-input" maxlength="500" placeholder="Snelle vraag aan Buzz…" aria-label="Snelle vraag aan Buzz">
+      <button id="buzz-quick-send" class="btn btn-sm btn-primary">Vraag</button>
+      <button type="button" id="buzz-quick-close" class="btn btn-sm btn-ghost" aria-label="Sluiten">✕</button>
+      <label class="buzz-share" title="Buzz ziet je script alleen als je dit aanvinkt"><input type="checkbox" id="buzz-quick-share"> Script meesturen</label>
+    </form>
+    <buzz-assistant id="buzz"></buzz-assistant>
+  </div>
+
+  <!-- Chat met Buzz: apart venster, het hele gesprek is terug te lezen -->
+  <aside id="buzz-chat" class="buzz-side hidden" aria-label="Chat met Buzz">
+    <div class="manual-head">
+      <strong>Chat met Buzz</strong>
+      <span class="spacer"></span>
+      <button type="button" id="buzz-new" class="btn btn-ghost btn-sm" title="Gesprek wissen en opnieuw beginnen">Nieuw gesprek</button>
+      <button type="button" id="buzz-chat-close" class="btn btn-ghost btn-sm" title="Sluiten">Sluiten ✕</button>
+    </div>
+    <div class="buzz-modebar">
+      <label for="buzz-mode">Soort gesprek</label>
+      <select id="buzz-mode" class="select select-sm" title="Hoe Buzz je helpt">
+        <option value="">Automatisch</option>
+        <option value="casual">Vrij gesprek</option>
+        <option value="educational">Uitleg</option>
+        <option value="coaching">Begeleiding</option>
+        <option value="debugging">Debuggen</option>
+        <option value="reflection">Reflectie</option>
+      </select>
+      <span class="spacer"></span>
+      <label for="buzz-scene">Laat Buzz iets doen</label>
+      <select id="buzz-scene" class="select select-sm" title="Alle scenes van Buzz"><option value="">Willekeurig</option></select>
+      <button type="button" id="buzz-scene-play" class="btn btn-sm">Speel</button>
+    </div>
+    <div id="buzz-log" class="buzz-log" aria-live="polite"></div>
+    <form id="buzz-form" class="buzz-form" autocomplete="off">
+      <input id="buzz-input" maxlength="500" placeholder="Stel een vraag aan Buzz…" aria-label="Vraag aan Buzz">
+      <button id="buzz-send" class="btn btn-sm btn-primary">Stuur</button>
+      <label class="buzz-share" title="Buzz ziet je script alleen als je dit aanvinkt"><input type="checkbox" id="buzz-share-code"> Script meesturen</label>
+    </form>
+  </aside>
+  <script type="module" src="/web/app.js"></script>
+  <script type="module" src="/web/buzz-panel.js"></script>
+  <script type="module" src="/web/cursus.js"></script>
+</body>
+</html>

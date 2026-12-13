@@ -1,0 +1,34 @@
+# Per laptop: wordt niet gedeeld
+.venv/
+__pycache__/
+*.pyc
+admin.json
+settings.json
+settings_sim.json
+data/
+data_sim/
+cache/
+_to_delete/
+# Boot-stempel voor schoon starten: per laptop, anders blokkeert hij update.sh
+.last_boot
+.wipe_on_start
+.cf_test/
+
+# Buzz staat als losse component in external/ (niet in deze repository); alleen de vastgezette versies zijn gedeeld
+external/*
+!external/BUZZ_VERSIES
+
+# Eigen scripts en aangepaste kopieën blijven lokaal; de standaard scripts staan in standaard_scripts/
+scripts/
+
+# Gedeeld admin-wachtwoord (hash). Staat de repository op GitHub, maak hem dan PRIVE of laat dit bestand hier staan
+# en zet het zelf op elke laptop. Wil je dat updates het meebrengen, haal dan de volgende regel weg.
+deploy/admin_preset.json
+
+# Virtuele omgeving (install_ubuntu.sh maakt .venv; venv/ als alternatief)
+venv/
+
+# Lokale Claude Code-instellingen
+.claude/settings.local.json
+
+

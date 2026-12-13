@@ -1,0 +1,107 @@
+#!/bin/bash
+# Installatie op Ubuntu 22.04 of nieuwer.
+#
+#   ./install_ubuntu.sh              pakketten, Python-omgeving en udev-regels (voor de Crazyradio)
+#   ./install_ubuntu.sh --service    daarnaast een systemd-service die het panel bij het opstarten start
+#   --buzz                           daarnaast Buzz (leerassistent) ophalen in external/ (tools/buzz_installeren.sh)
+#   --branch dev                     het update-icoon haalt deze branch op (standaard main)
+#
+# Het script gebruikt sudo alleen voor apt, de udev-regels en de service.
+set -euo pipefail
+
+APP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SERVICE=0
+BRANCH=main
+BUZZ=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --service) SERVICE=1 ;;
+        --buzz) BUZZ=1 ;;
+        --no-ollama) ;;   # oude optie: Buzz en Ollama zitten er nu niet in
+        --branch) BRANCH="${2:?--branch heeft een naam nodig, bijvoorbeeld --branch dev}"; shift ;;
+        *) echo "Onbekende optie: $1 (kan: --service, --buzz, --branch NAAM)" >&2; exit 1 ;;
+    esac
+    shift
+done
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Draai dit script als gewone gebruiker, niet als root (het vraagt zelf om sudo)." >&2
+    exit 1
+fi
+
+echo "==> 1/6 Systeempakketten"
+sudo apt-get update -qq
+sudo apt-get install -y python3 python3-venv python3-pip libusb-1.0-0 udev curl zstd git wmctrl
+
+echo "==> 2/6 Python-omgeving in $APP/.venv"
+python3 -m venv "$APP/.venv"
+"$APP/.venv/bin/python" -m pip install --upgrade pip -q
+"$APP/.venv/bin/python" -m pip install -r "$APP/requirements.txt"
+
+echo "==> 3/6 USB-toegang voor de Crazyradio (udev-regels)"
+sudo cp "$APP/deploy/99-crazyradio.rules" /etc/udev/rules.d/99-crazyradio.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+sudo groupadd -f plugdev
+if ! id -nG "$USER" | tr ' ' '\n' | grep -qx plugdev; then
+    sudo usermod -aG plugdev "$USER"
+    NEWGROUP=1
+fi
+
+echo "==> 4/6 Controle"
+"$APP/.venv/bin/python" -c "import aiohttp, numpy, matplotlib, cflib; print('Python-pakketten: ok')"
+
+echo "==> 5/6 Icoon en automatisch openen bij het inloggen"
+PY="$APP/.venv/bin/python"
+ICONDIR="$HOME/.local/share/icons/hicolor/scalable/apps"
+mkdir -p "$ICONDIR" "$HOME/.local/share/applications" "$HOME/.config/autostart"
+cp "$APP/deploy/crazyflie-panel.svg" "$ICONDIR/crazyflie-panel.svg"
+DESKTOP_FILE="$HOME/.local/share/applications/crazyfly-coding.desktop"
+sed -e "s|@PY@|$PY|g" -e "s|@APP@|$APP|g" "$APP/deploy/crazyfly-coding.desktop.in" > "$DESKTOP_FILE"
+chmod +x "$DESKTOP_FILE"
+cp "$DESKTOP_FILE" "$HOME/.config/autostart/crazyfly-coding.desktop"      # opent de browser bij het inloggen
+DESKTOP_DIR="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+if [ -d "$DESKTOP_DIR" ]; then
+    cp "$DESKTOP_FILE" "$DESKTOP_DIR/Crazyfly Coding.desktop"
+    chmod +x "$DESKTOP_DIR/Crazyfly Coding.desktop"
+    gio set "$DESKTOP_DIR/Crazyfly Coding.desktop" metadata::trusted true 2>/dev/null || true
+fi
+gtk-update-icon-cache -q "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
+
+echo "==> 6/6 Update-icoon op het bureaublad"
+bash "$APP/maak_update_icoon.sh" "$BRANCH" || echo "Update-icoon maken mislukt; later: bash maak_update_icoon.sh $BRANCH"
+
+if [ "$BUZZ" -eq 1 ]; then
+    echo "==> Buzz ophalen (optioneel, los van het paneel)"
+    bash "$APP/tools/buzz_installeren.sh" || echo "Buzz ophalen mislukt; het paneel werkt zonder. Later: bash tools/buzz_installeren.sh"
+fi
+
+if [ "$SERVICE" -eq 1 ]; then
+    # Nooit twee panelen tegelijk op dezelfde poort: de oude service moet weg zijn (zie nieuwe_laptop.sh).
+    if systemctl is-active --quiet crazyflie-panel.service 2>/dev/null; then
+        echo "De oude service crazyflie-panel draait nog. Stap over met nieuwe_laptop.sh (zie README: Overstappen van de oude versie)." >&2
+        exit 1
+    fi
+    echo "==> Service installeren (crazyfly-coding): start bij het opstarten van de laptop"
+    sed -e "s|@USER@|$USER|g" -e "s|@APP@|$APP|g" "$APP/deploy/crazyfly-coding.service.in" \
+        | sudo tee /etc/systemd/system/crazyfly-coding.service >/dev/null
+    # Starten mag voor iedereen in plugdev (het icoon gebruikt dat), stoppen alleen via de admin-pagina of met sudo.
+    sudo mkdir -p /etc/polkit-1/rules.d
+    sudo cp "$APP/deploy/50-crazyfly-coding.rules" /etc/polkit-1/rules.d/50-crazyfly-coding.rules
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now crazyfly-coding.service
+    echo "Service draait. Status: systemctl status crazyfly-coding   Logboek: journalctl -u crazyfly-coding -f"
+fi
+
+if [ -f "$APP/deploy/admin_preset.json" ]; then
+    echo "Gedeeld admin-wachtwoord gevonden (deploy/admin_preset.json): dat geldt op deze laptop."
+else
+    echo "Geen deploy/admin_preset.json: het standaardwachtwoord geldt. Eigen gedeeld wachtwoord: python3 set_admin_password.py"
+fi
+
+echo
+echo "Klaar. Steek de Crazyradio in een USB-poort (haal hem er eerst uit en steek hem opnieuw in)."
+if [ "${NEWGROUP:-0}" = "1" ]; then
+    echo "Je bent toegevoegd aan de groep plugdev: log één keer uit en weer in, anders heeft je sessie nog geen USB-toegang."
+fi
+echo "Starten: dubbelklik op het icoon \"Crazyfly Coding\" (of ./start.sh --sim om zonder drones te proberen)."
+echo "Het paneel staat op http://localhost:8080"

@@ -1,0 +1,485 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-1",
+ "titel": "First Flight Practice",
+ "missie": "",
+ "steps": [
+  {
+   "id": "goals",
+   "kind": "uitleg",
+   "titel": "Doel van deze les",
+   "tekst": "Welkom! Vandaag bestuur je voor het eerst zelf de Crazyflie. Na deze les kun je:",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "mission",
+   "kind": "uitleg",
+   "titel": "Wat ga je maken?",
+   "tekst": "Je vliegt met je eigen Crazyflie. Je begint met opstijgen en stilhangen, oefent de bewegingen één voor één en landt zelf. Tot slot probeer je een korte vlucht met alle bewegingen samen.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "equipment",
+   "kind": "uitleg",
+   "titel": "Benodigdheden",
+   "tekst": "- Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.\n- Crazyradio 2.0 en 8BitDo Ultimate 2C Wired Controller met USB-kabel.\n- Cursuslaptop met de app en vooraf geteste firmware.\n- Speelmat met zichtbaar vloerpatroon en een door de docent vrijgegeven vlieggebied.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "safety",
+   "kind": "checklist",
+   "titel": "Safety check",
+   "tekst": "Controleer de drone op de werkplek, met de motoren uit. Raak nooit draaiende propellers aan en probeer een vliegende drone niet te vangen. Bevestig elke controle pas nadat je die echt hebt gedaan.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "Frame en propellers zijn onbeschadigd; propellers zijn correct geplaatst.",
+    "Prop guards en Flow deck v2 zitten goed vast.",
+    "Accu zit vast; kabel kan geen propeller raken.",
+    "Motoren zijn uit; de drone staat stabiel en er is niets bij de propellers."
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "usb",
+   "kind": "automatisch",
+   "titel": "Sluit je controller en Crazyradio aan",
+   "tekst": "Steek de Crazyradio 2.0 in een USB-poort van de laptop. Sluit de USB-kabel van de controller aan op de controller en de laptop. Je hoeft geen Bluetooth te koppelen.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-drones-leeg.png",
+     "alt": "Het Panel: de lijst met drones links, zoals die er bij een nieuwe verbinding uitziet (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": "usb_detected",
+   "veilig_doorgaan": true,
+   "meter": [
+    "radio_count"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [
+    {
+     "tekst": "Zie je op de Crazyradio een lampje branden? Steek hem anders opnieuw in de usb-poort, het liefst direct in de laptop en niet via een hub.",
+     "na_s": 20,
+     "doel": "zoek_knop"
+    }
+   ]
+  },
+  {
+   "id": "estop-training",
+   "kind": "automatisch",
+   "titel": "Oefen de noodstop",
+   "tekst": "Als de vlucht niet meer veilig verloopt, moet je meteen kunnen ingrijpen. Gebruik de normale landing wanneer dat nog veilig kan. Bij direct gevaar gebruik je de afgesproken noodstop.\n\nOefen het nu, met de drone nog op de grond: druk op de **Noodstop**-knop in de app (rode knop). De stap gaat door zodra de app de noodstop ziet.",
+   "media": [],
+   "event": "emergency_pressed",
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "concepts",
+   "kind": "uitleg",
+   "titel": "Nieuwe drone- en roboticaconcepten",
+   "tekst": "- Roll: kantelen naar links of rechts.\n- Pitch: kantelen naar voren of achteren.\n- Yaw: draaien om de verticale as.\n- Thrust: totale stuwkracht; beïnvloedt hoogte.\n- Hover mode: ondersteunde beweging en stilhangen.\n- Optical flow: beweging schatten uit vloerbeelden.\n- Body-frame: richtingen ten opzichte van de neus van de drone.\n- Ground effect: veranderde luchtstroming dicht bij de grond.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "hover-trainer",
+   "kind": "uitleg",
+   "titel": "Wat is Hover mode?",
+   "tekst": "Zonder positieondersteuning moet je zelf steeds corrigeren. In Hover mode probeert de Crazyflie zijn hoogte en horizontale positie te behouden. Als je een bewegingsstick loslaat, probeert hij af te remmen en ongeveer op zijn plek te blijven.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "floor",
+   "kind": "uitleg",
+   "titel": "De Flow deck kijkt naar de vloer",
+   "tekst": "De Flow deck v2 kijkt met een optical-flow-sensor naar de vloer. Als patronen onder de drone verschuiven, kan hij zijn beweging schatten. Een afstandssensor helpt de hoogte boven de vloer te meten.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "ground-effect",
+   "kind": "uitleg",
+   "titel": "Ground effect",
+   "tekst": "Dicht bij de vloer verandert de luchtstroming onder de propellers. Dat noemen we ground effect. Daardoor kan de drone vlak boven de vloer anders reageren dan iets hoger.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "predict",
+   "kind": "uitleg",
+   "titel": "Eerst voorspellen",
+   "tekst": "De drone staat met de blauwe LEDs naar jou toe en de antenne van je af. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "flight-area",
+   "kind": "checklist",
+   "titel": "Bereid het vlieggebied voor",
+   "tekst": "Rol een speelmat van 1,4 × 2 m vlak uit. De klas heeft naar verwachting vier matten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "Mat ligt vlak, met herkenbaar patroon en voldoende licht.",
+    "Toegewezen zone, vrije ruimte rondom en boven de drone zijn door de docent gecontroleerd.",
+    "Geen personen, tassen, kabels of losse voorwerpen in de vliegzone.",
+    "Startplek en veilige observatieplek zijn afgesproken; geen gelijktijdige vlucht in een gedeelde zone zonder docentakkoord."
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "controller-map",
+   "kind": "uitleg",
+   "titel": "Leer de controller kennen",
+   "tekst": "Bekijk de interactieve controller. Beweeg een stick of druk op een knop en kijk welke functie oplicht.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "connect",
+   "kind": "automatisch",
+   "titel": "Verbind je eigen Crazyflie",
+   "tekst": "Zet je drone aan en wacht tot de opstart klaar is. In het Panel zie je welke drones online of beschikbaar zijn. Zoek jouw setnummer en verbind alleen die drone. De app kan uiteindelijk meerdere drones beheren, maar voor deze les gebruik je er precies één.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-drones-verbonden.png",
+     "alt": "Het Panel: de kaart van een drone in de lijst met drones (simulatie)"
+    }
+   ],
+   "event": "assigned_drone_connected",
+   "veilig_doorgaan": true,
+   "meter": [
+    "status",
+    "link"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [
+    {
+     "tekst": "Zet de drone aan en wacht tot de lampjes knipperen. Klik dan op Zoeken en kijk bij Drones of er een kaart verschijnt.",
+     "na_s": 20,
+     "doel": "zoek_knop"
+    }
+   ]
+  },
+  {
+   "id": "flow-check",
+   "kind": "automatisch",
+   "titel": "Controleer de Flow deck",
+   "tekst": "Controleer in de app of de Flow deck v2 herkend wordt en of de benodigde sensor- en positiegegevens beschikbaar zijn. Hover mode helpt alleen wanneer de drone bruikbare informatie heeft. Bij een waarschuwing ga je niet vliegen; vraag hulp.",
+   "media": [],
+   "event": "flow_deck_detected",
+   "veilig_doorgaan": false,
+   "meter": [
+    "decks"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "preflight",
+   "kind": "checklist",
+   "titel": "Laatste controle vóór opstijgen",
+   "tekst": "Leg de drone op de startplek, neus van je af. Controleer de onderstaande punten en kijk naar de actuele status in de app. Bijvoorbeeld: accuspanning 4,20 V. Dat is een voorbeeld, niet jouw gemeten waarde. De app bepaalt met de geteste cursusconfiguratie of de accu voldoende geladen is om op te stijgen.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "Ik sta op de afgesproken observatieplek en kan mijn eigen drone goed zien.",
+    "Vlieggebied is nog steeds vrij en de docent geeft toestemming.",
+    "Controllersticks staan neutraal; ik weet waar normale landing en noodstop zitten.",
+    "Drone staat vlak op de startplek; er is niets bij de propellers."
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "takeoff",
+   "kind": "veiligheid",
+   "titel": "Je eerste take-off",
+   "tekst": "Kijk naar de drone. Druk op de in de app aangegeven take-offknop (beoogd A). De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "hover",
+   "kind": "veiligheid",
+   "titel": "Hoveren",
+   "tekst": "Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "pitch-flight",
+   "kind": "veiligheid",
+   "titel": "Vooruit en achteruit",
+   "tekst": "Duw de vooruitstick rustig naar voren. De Crazyflie beweegt met de neus vooruit. Laat los en wacht tot hij ongeveer stilhangt. Trek dezelfde stick voorzichtig naar achteren om terug te bewegen. Houd de drone in de afgesproken zone.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "roll-flight",
+   "kind": "veiligheid",
+   "titel": "Links en rechts",
+   "tekst": "Beweeg de zijwaartse stick rustig naar links. De drone schuift naar links zonder zijn neus te draaien. Laat los, laat hem stabiliseren en beweeg daarna voorzichtig naar rechts.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "yaw-flight",
+   "kind": "veiligheid",
+   "titel": "Draaien met yaw",
+   "tekst": "Beweeg de yaw-stick rustig naar links en daarna naar rechts. De drone draait om zijn verticale as. Laat los na een kleine draai. Kijk waar de neus nu heen wijst.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "height-flight",
+   "kind": "veiligheid",
+   "titel": "Hoogte aanpassen",
+   "tekst": "Beweeg de hoogtestick voorzichtig omhoog en daarna omlaag. De drone stijgt of daalt binnen de afgesproken hoogtezone. Laat de stick los om de hoogte ongeveer vast te houden. Blijf niet vlak boven de vloer hangen. Bekijk de gemeten hoogte in de app.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "land",
+   "kind": "veiligheid",
+   "titel": "Land je drone",
+   "tekst": "Je hebt je eerste vlucht gemaakt! Druk op de aangegeven landingsknop (beoogd B). De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en de app bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-besturing.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "recap",
+   "kind": "uitleg",
+   "titel": "Je eerste vlucht in het kort",
+   "tekst": "- Je controleert de drone, vloer, verbinding en accu vóór iedere vlucht.\n- Je stijgt gecontroleerd op en laat de drone hoveren.\n- Je geeft korte rustige inputs en laat daarna de stick los.\n- Je let op de neusrichting en blijft binnen de vliegzone.\n- Je gebruikt normale landing als het kan en de noodstop wanneer nodig.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "core-flight",
+   "kind": "veiligheid",
+   "titel": "Opdracht - First Flight Practice",
+   "tekst": "Vlieg nu met alle geoefende bewegingen beschikbaar. Voer de stappen rustig uit en laat de drone tussen de bewegingen stabiliseren. Begin vanuit een opnieuw gecontroleerde startplek. De opdracht toont welke bewegingen je al hebt gedaan. Je kunt opnieuw beginnen wanneer de drone veilig geland is.\n- Gecontroleerd opstijgen\n- Hoveren met neutrale sticks\n- Vooruit en achteruit\n- Links en rechts\n- Yaw links en rechts\n- Omhoog en omlaag\n- Gecontroleerd landen en motoren uit",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "result",
+   "kind": "uitleg",
+   "titel": "Resultaat en volgende level",
+   "tekst": "Je weet nu hoe een drone reageert op de controller. Je begrijpt wat roll, pitch, yaw, thrust, Hover mode, optical flow en ground effect betekenen.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "experiments",
+   "kind": "uitleg",
+   "titel": "Experimenteer (optioneel)",
+   "tekst": "- Kleine en grotere input vergelijken\n- Yaw veranderen en opnieuw vooruit sturen\n- Stick loslaten en afremmen observeren",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "depth",
+   "kind": "uitleg",
+   "titel": "Verdieping (optioneel)",
+   "tekst": "- Hover boven doel\n- Vier richtingen met gelijkblijvende oriëntatie\n- Oriëntatievariant verklaren",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "challenge",
+   "kind": "uitleg",
+   "titel": "Challenge - First Flight Challenge (optioneel)",
+   "tekst": "- Take-off en hover\n- Voorwaartse en zijwaartse beweging\n- Gecontroleerde yaw\n- Terug naar startgebied\n- Veilige landing",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

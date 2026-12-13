@@ -1,0 +1,111 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-3",
+ "titel": "Sensor Detective",
+ "missie": "",
+ "steps": [
+  {
+   "id": "directions",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Leer de vijf richtingen kennen (5 min)",
+   "tekst": "Wijs richtingen aan en bekijk fictieve of stationaire metingen.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "read",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Lees een waarde met Python (7 min)",
+   "tekst": "Gebruik print en verander een voorbeeldwaarde.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "multiple",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Meet in meerdere richtingen (7 min)",
+   "tekst": "Voeg een consolelabel toe.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "missing",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Niet iedere meting is perfect (5 min)",
+   "tekst": "Vergelijk metingen en herken None.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "detective",
+   "kind": "uitleg",
+   "titel": "Core Mission - Sensor Detective (6 min)",
+   "tekst": "Herken objectrichtingen via dashboard/console.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "compare",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Vergelijk afstanden",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "free-space",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Waar is de meeste ruimte?",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

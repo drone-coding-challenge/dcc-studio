@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-2",
+ "titel": "Fly a Square",
+ "missie": "",
+ "steps": [
+  {
+   "id": "flow",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Van drie instructies naar je eerste programma (6 min)",
+   "tekst": "Voorspel volgorde, wijzig wachttijd en probeer de flow.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "variables",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Geef een waarde een naam (5 min)",
+   "tekst": "Wijzig variabele en lees console.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "directions",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Beweeg vooruit, achteruit, links en rechts (7 min)",
+   "tekst": "Voorspel een beweging en pas afstand aan.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "vectors",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Schuin vliegen met twee snelheden (6 min)",
+   "tekst": "Experimenteer met tekens en twee snelheidscomponenten.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "yaw",
+   "kind": "uitleg",
+   "titel": "Stap 5 - Draaien en opnieuw vooruit (5 min)",
+   "tekst": "Draai neus en voorspel voorwaartse beweging.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "square",
+   "kind": "uitleg",
+   "titel": "Core Mission - Fly a Square (11 min inclusief checkpoint)",
+   "tekst": "Ontwerp vier zijden, simuleer, fysieke test indien vrijgegeven.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "circle",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Fly a Circle",
+   "tekst": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "figure-eight",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Fly a Figure Eight",
+   "tekst": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "_uitleg": "Vaste antwoorden voor Buzz. Per antwoord: trefwoorden (kleine letters, deel van een zin mag), antwoord, handleiding (pagina#kopje in handleiding/) en label. Buzz kiest het antwoord met de meeste trefwoorden die in de vraag voorkomen; lange trefwoorden tellen zwaarder. Aanpassen kan met een teksteditor, geen herstart nodig.",
+  "antwoorden": [
+    {
+      "id": "verbinden",
+      "trefwoorden": [
+        "verbinden lukt niet",
+        "kan niet verbinden",
+        "niet verbinden",
+        "geen drone gevonden",
+        "drone niet gevonden",
+        "verbinding mislukt",
+        "drone verschijnt niet",
+        "geen verbinding"
+      ],
+      "antwoord": "Verbinden lukt niet? Probeer dit, in deze volgorde: 1) Staat de drone aan (lampje knippert) en is de accu vol? 2) Zit de Crazyradio goed in de pc? Haal hem eruit en steek hem er weer in. 3) Klopt het radio-adres bij Instellingen? 4) Zet de drone uit en weer aan en klik op Verbinden.",
+      "handleiding": "05-verbinden.md#geen-drone-in-de-lijst",
+      "label": "Verbinden: geen drone in de lijst?"
+    },
+    {
+      "id": "stijgt_niet_op",
+      "trefwoorden": [
+        "stijgt niet op",
+        "stijgt niet",
+        "opstijgen lukt niet",
+        "drone vliegt niet",
+        "wil niet opstijgen",
+        "takeoff werkt niet",
+        "komt niet van de grond",
+        "propellers draaien niet"
+      ],
+      "antwoord": "De drone stijgt niet op? Controleer: 1) Is de drone gearmd (Armen)? 2) Is de accu vol genoeg? 3) Zit het Flow deck goed onder de drone en ligt hij op een egale vloer? 4) Staat er een rode melding in het paneel? Die zegt wat er mis is. Zet de drone anders uit en aan.",
+      "handleiding": "06-vliegen.md#voor-de-start",
+      "label": "Vliegen: voor de start"
+    },
+    {
+      "id": "accu",
+      "trefwoorden": [
+        "accu",
+        "batterij",
+        "accu leeg",
+        "opladen",
+        "laden",
+        "hoe lang vliegt",
+        "bijna leeg",
+        "accupercentage"
+      ],
+      "antwoord": "De accu (1S LiPo, 350 mAh) gaat maar een paar minuten mee. Het paneel toont de spanning en een schatting van het percentage. Bij het laden staat er 'Laden', als hij klaar is 'Vol'. Vlieg niet verder als het paneel 'accu bijna leeg' meldt: land en laad op. Laad nooit zonder toezicht.",
+      "handleiding": "03-accu-en-lampjes.md#laden",
+      "label": "Accu, aanzetten en lampjes"
+    },
+    {
+      "id": "noodstop",
+      "trefwoorden": [
+        "noodstop",
+        "nood stop",
+        "alles stoppen",
+        "drone gaat tekeer",
+        "drone reageert niet meer",
+        "motoren uit",
+        "kill"
+      ],
+      "antwoord": "Noodstop: druk op de rode knop Noodstop in het paneel (of op de noodstop van de controller). De motoren gaan direct uit en de drone valt. Gebruik hem alleen als landen niet meer kan. Normaal stoppen doe je met Landen of Stop.",
+      "handleiding": "02-veiligheid.md#de-noodstop",
+      "label": "Veiligheid: de noodstop"
+    },
+    {
+      "id": "script_fout",
+      "trefwoorden": [
+        "script stopt met fout",
+        "script foutcode",
+        "script crasht",
+        "script werkt niet",
+        "script geeft een fout",
+        "foutcode",
+        "traceback",
+        "script stopt"
+      ],
+      "antwoord": "Een script dat stopt met een fout: lees de laatste rode regel in de console. Die zegt in welke regel (line N) en wat er mis is. Vaak is het een typfout, een verkeerde inspringing of een drone die niet verbonden is. Verbeter de regel en start opnieuw. Plak de console in je vraag aan mij als je er niet uitkomt.",
+      "handleiding": "08-scripts.md",
+      "label": "Scripts"
+    },
+    {
+      "id": "resource_busy",
+      "trefwoorden": [
+        "resource busy",
+        "errno 16",
+        "radio in gebruik",
+        "crazyradio in gebruik",
+        "radio is bezet",
+        "usb bezet"
+      ],
+      "antwoord": "'Resource busy' betekent dat een ander programma de Crazyradio vasthoudt (een script dat nog loopt, of de cfclient). Wacht een paar seconden en klik op Opnieuw verbinden. Helpt dat niet: haal de Crazyradio uit de pc, steek hem er weer in en probeer opnieuw. Pas als laatste: start de app opnieuw.",
+      "handleiding": "10-problemen.md",
+      "label": "Problemen oplossen"
+    },
+    {
+      "id": "landen",
+      "trefwoorden": [
+        "hoe land ik",
+        "hoe landen",
+        "landen",
+        "drone landen",
+        "land de drone",
+        "hoe laat ik de drone landen"
+      ],
+      "antwoord": "Landen: klik op Landen in het paneel, of druk op Stop bij een script. De drone daalt dan rustig (dit kan een paar seconden duren, de console toont 'Landen…'). Alleen in een noodgeval gebruik je de Noodstop: dan valt de drone.",
+      "handleiding": "06-vliegen.md#landen",
+      "label": "Vliegen: landen"
+    }
+  ]
+}

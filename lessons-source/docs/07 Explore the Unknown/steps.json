@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-6",
+  "core_mission": "Make a Map",
+  "estimated_minutes": 25,
+  "steps": [
+    {
+      "id": "point",
+      "heading": "Stap 1 - Van afstand naar kaartpunt (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Bereken punt met bekende neusoriëntatie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan positie en afstand koppelen."
+      },
+      "coach": {
+        "hints": [
+          "Waar staat de drone zelf?",
+          "In welke richting wijst de neus?"
+        ],
+        "reflection": "Waarom geldt de eenvoudige som niet na elke rotatie?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "list",
+      "heading": "Stap 2 - Bewaar meerdere punten (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Voeg een tuple aan de lijst toe.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan append en coördinaten uitleggen."
+      },
+      "coach": {
+        "hints": [
+          "Hoeveel getallen heeft één punt?",
+          "Wat doet append met de lijst?"
+        ],
+        "reflection": "Waarom sla je meerdere metingen op?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "drift",
+      "heading": "Stap 3 - Bekijk een kaart ontstaan (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Verander meetpunten en drift.",
+      "visualization": "mapping",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan afwijking van contour herkennen."
+      },
+      "coach": {
+        "hints": [
+          "Vergelijk de groene punten met de gestippelde wand.",
+          "Verander één instelling tegelijk."
+        ],
+        "reflection": "Hoe kan een goede afstand toch op een verkeerde kaartpositie terechtkomen?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "map",
+      "heading": "13. Core Mission - Make a Map (8 min)",
+      "estimated_minutes": 8,
+      "activity": "Maak of lees een kleine puntenkaart.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Verklaart punt, lijst en beperking; bron van data benoemd."
+      },
+      "coach": {
+        "hints": [
+          "Welke positie en afstand horen bij dit punt?",
+          "Waar zie je gaten of verschuiving?"
+        ],
+        "reflection": "Wat zou echte SLAM proberen te verbeteren?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "patterns",
+      "heading": "Extra Challenge - Compare Search Patterns",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Welke delen van de ruimte worden niet gemeten?"
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "heading": "Advanced Challenge - Find Your Way Back",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Is de geschatte startpositie nog betrouwbaar?"
+        ]
+      }
+    }
+  ]
+}

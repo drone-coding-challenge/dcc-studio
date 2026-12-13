@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-1",
+  "core_mission": "First Flight Practice",
+  "estimated_minutes": 20,
+  "screen_time_total_minutes": 21,
+  "notes": "Streefbudget, geen deadline; 0 minuten = optioneel. Schermnotities zijn cursusontwerp, geen runtime-contract. Studio beslist over veiligheid en echte hardware.",
+  "steps": [
+    {
+      "id": "goals",
+      "heading": "1. Doel van deze les",
+      "estimated_minutes": 0.5,
+      "activity": "Welkom! Vandaag bestuur je voor het eerst zelf de Crazyflie. Na deze les kun je:",
+      "ui_notes": "Open de les met alleen de titel, missie en drie doelen. Volgende gaat naar de volgende pagina.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "mission",
+      "heading": "2. Wat ga je maken?",
+      "estimated_minutes": 0.5,
+      "activity": "Je vliegt met je eigen Crazyflie. Je begint met opstijgen en stilhangen, oefent de bewegingen één voor één en landt zelf. Tot slot probeer je een korte vlucht met alle bewegingen samen.",
+      "ui_notes": "Korte visuele route: aansluiten → oefenen → vliegen → landen. Afbeelding van Crazyflie, controller en laptop; geen bediening op dit scherm.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "equipment",
+      "heading": "3. Benodigdheden",
+      "estimated_minutes": 0.5,
+      "activity": "- Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.\n- Crazyradio 2.0 en 8BitDo Ultimate 2C Wired Controller met USB-kabel.\n- Cursuslaptop met DCC Studio en vooraf geteste firmware.\n- Speelmat met zichtbaar vloerpatroon en een door de docent vrijgegeven vlieggebied.",
+      "ui_notes": "Toon onderdelen als compacte kaartjes met herkenbare afbeeldingen uit de referentiebibliotheek.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "safety",
+      "heading": "4. Safety check",
+      "estimated_minutes": 1,
+      "activity": "Controleer de drone op de werkplek, met de motoren uit. Raak nooit draaiende propellers aan en probeer een vliegende drone niet te vangen. Bevestig elke controle pas nadat je die echt hebt gedaan.",
+      "ui_notes": "Verplichte fysieke checkboxen, standaard niet aangevinkt. Volgende pas na alle bevestigingen. Geen automatische vrijgave voor vlucht.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "checklist": [
+        "Frame en propellers zijn onbeschadigd; propellers zijn correct geplaatst.",
+        "Prop guards en Flow deck v2 zitten goed vast.",
+        "Accu zit vast; kabel kan geen propeller raken.",
+        "Motoren zijn uit; de drone staat stabiel en er is niets bij de propellers."
+      ],
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "usb",
+      "heading": "5. Sluit je controller en Crazyradio aan",
+      "estimated_minutes": 1,
+      "activity": "Steek de Crazyradio 2.0 in een USB-poort van de laptop. Sluit de USB-kabel van de controller aan op de controller en de laptop. Je hoeft geen Bluetooth te koppelen.",
+      "ui_notes": "Twee statusregels met grijze stip (wachten), groene stip (herkend en beschikbaar), rode stip (fout) en tekst. Crazyradio: passende USB-detectie én bruikbaarheid voor radioservice. Controller: juiste device en daadwerkelijke input, niet alleen aanwezigheid. Laat student kort een stick bewegen. Afbeeldingsbrief: technisch correcte laptop met Crazyradio in USB-poort en kabel vanaf de echte controller naar laptop; gebruik hardware-referenties. Geen fictieve connectoren. Volgende alleen bij betrouwbare bevestiging of expliciete sim-only route; verlies van device maakt status ongeldig.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "estop-training",
+      "heading": "6. Oefen de noodstop",
+      "estimated_minutes": 1,
+      "activity": "Als de vlucht niet meer veilig verloopt, moet je meteen kunnen ingrijpen. Gebruik de normale landing wanneer dat nog veilig kan. Bij direct gevaar gebruik je de afgesproken noodstop.\n\nOefen het nu, met de drone nog op de grond: druk op de **Noodstop**-knop in de app (rode knop). De stap gaat door zodra de app de noodstop ziet.",
+      "ui_notes": "Twee onafhankelijke oefenchecks (Space, controller-noodstop). Gebruik een geïsoleerde inputtrainer met geblokkeerde hardware-uitvoer; oefen geen motoractivering. Na elke echte knopinput groen met tekst en bevestiging. Druk vanuit checklist/iframe moet niet per ongeluk normale UI-acties veroorzaken. In vlucht moet noodstop onafhankelijk bereikbaar zijn; toetsfocus/modals/iframe testen. Y voorlopig; mapping valideren. Leg verschil vast tussen Studio emergency (missie afbreken en landen) en afzonderlijke motorstop/kill (valrisico). Geen oefening die live emergency vervangt.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "concepts",
+      "heading": "7. Nieuwe drone- en roboticaconcepten",
+      "estimated_minutes": 0.5,
+      "activity": "- Roll: kantelen naar links of rechts.\n- Pitch: kantelen naar voren of achteren.\n- Yaw: draaien om de verticale as.\n- Thrust: totale stuwkracht; beïnvloedt hoogte.\n- Hover mode: ondersteunde beweging en stilhangen.\n- Optical flow: beweging schatten uit vloerbeelden.\n- Body-frame: richtingen ten opzichte van de neus van de drone.\n- Ground effect: veranderde luchtstroming dicht bij de grond.",
+      "ui_notes": "Compact overzicht; termen worden op de volgende pagina's uitgelegd. Geen apart scherm Nieuwe Python.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "hover-trainer",
+      "heading": "9. Wat is Hover mode?",
+      "estimated_minutes": 1.5,
+      "activity": "Zonder positieondersteuning moet je zelf steeds corrigeren. In Hover mode probeert de Crazyflie zijn hoogte en horizontale positie te behouden. Als je een bewegingsstick loslaat, probeert hij af te remmen en ongeveer op zijn plek te blijven.",
+      "ui_notes": "Conceptsimulator met checkbox Hover mode, controllergestuurde verplaatsing, spoor en snelheidspijl; uit: doorbewegen/drift, aan: afremmen naar ongeveer stilstand. Geen perfecte onmiddellijke stop suggereren. Reset en tekststatus; laat beide modi ervaren, uitsluitend virtueel.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "floor",
+      "heading": "10. De Flow deck kijkt naar de vloer",
+      "estimated_minutes": 0.5,
+      "activity": "De Flow deck v2 kijkt met een optical-flow-sensor naar de vloer. Als patronen onder de drone verschuiven, kan hij zijn beweging schatten. Een afstandssensor helpt de hoogte boven de vloer te meten.",
+      "ui_notes": "Vergelijk twee vloervlakken met herkenbare kenmerken en een egaal vlak; toon bewegende featuremarkeringen onder virtuele drone. Gebruik offline illustratie of goedgekeurde AI-afbeelding; geen live camerabeeld van Flow deck suggereren.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "ground-effect",
+      "heading": "11. Ground effect",
+      "estimated_minutes": 0.5,
+      "activity": "Dicht bij de vloer verandert de luchtstroming onder de propellers. Dat noemen we ground effect. Daardoor kan de drone vlak boven de vloer anders reageren dan iets hoger.",
+      "ui_notes": "Eenvoudig zijaanzicht met luchtstroom dichtbij en verder van de vloer; 30–40 cm als voorlopige cursusrichtwaarde, geen universele grens.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "predict",
+      "heading": "12. Eerst voorspellen",
+      "estimated_minutes": 1,
+      "activity": "De drone staat met de blauwe LEDs naar jou toe en de antenne van je af. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.",
+      "ui_notes": "Per vraag 2–4 antwoordopties, één correct. Directe tekstfeedback goed/fout en korte verklaring. Herkansen zonder straf, alle vragen correct vóór verder. Geen vluchtstatus afleiden uit quiz.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "quiz": [
+        {
+          "question": "Wat gebeurt er als je in Hover mode vooruit stuurt?",
+          "choices": [
+            "De drone beweegt in de richting van zijn neus.",
+            "De drone draait op zijn plaats.",
+            "De drone landt."
+          ],
+          "correct_index": 0,
+          "feedback": "Vooruit is een richting ten opzichte van de neus van de drone."
+        },
+        {
+          "question": "Wat doet de drone wanneer je yaw naar links geeft?",
+          "choices": [
+            "Hij beweegt alleen zijwaarts.",
+            "Hij draait linksom om zijn verticale as.",
+            "Hij stijgt automatisch op."
+          ],
+          "correct_index": 1,
+          "feedback": "Yaw verandert de oriëntatie, niet rechtstreeks de horizontale positie."
+        },
+        {
+          "question": "Wat verwacht je wanneer je de bewegingssticks loslaat in Hover mode?",
+          "choices": [
+            "Hij versnelt verder.",
+            "Hij schakelt zijn motoren uit.",
+            "Hij probeert af te remmen en ongeveer op zijn plek te blijven."
+          ],
+          "correct_index": 2,
+          "feedback": "Hover mode probeert beweging te stabiliseren; enige drift blijft mogelijk."
+        },
+        {
+          "question": "Welke vloer helpt optical flow het meest?",
+          "choices": [
+            "Een vlakke, goed verlichte mat met herkenbare details.",
+            "Een gladde effen vloer zonder patroon.",
+            "Een donkere spiegelende vloer."
+          ],
+          "correct_index": 0,
+          "feedback": "Optical flow heeft zichtbare, onderscheidbare vloerfeatures nodig."
+        }
+      ],
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "flight-area",
+      "heading": "13. Bereid het vlieggebied voor",
+      "estimated_minutes": 1,
+      "activity": "Rol een speelmat van 1,4 × 2 m vlak uit. De klas heeft naar verwachting vier matten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.",
+      "ui_notes": "Verplichte checkboxen; schets één mat en 2 × 2-opstelling. Geen automatische toestemming op grond van oppervlak alleen. Docent bevestigt zone. Geen herhaalde USB-stap.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "checklist": [
+        "Mat ligt vlak, met herkenbaar patroon en voldoende licht.",
+        "Toegewezen zone, vrije ruimte rondom en boven de drone zijn door de docent gecontroleerd.",
+        "Geen personen, tassen, kabels of losse voorwerpen in de vliegzone.",
+        "Startplek en veilige observatieplek zijn afgesproken; geen gelijktijdige vlucht in een gedeelde zone zonder docentakkoord."
+      ],
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "controller-map",
+      "heading": "14. Leer de controller kennen",
+      "estimated_minutes": 1,
+      "activity": "Bekijk de interactieve controller. Beweeg een stick of druk op een knop en kijk welke functie oplicht.",
+      "ui_notes": "Interactieve afbeelding van 8BitDo Ultimate 2C Wired Controller. Werkelijke inputs lichten knop/stick op; balkjes tonen analoge waarden. Oefenstatus Arm/Disarm uitsluitend virtueel; A/B/Y geen hardware-uitvoer. Exacte stick, richting, deadzone en knoppen uit één gevalideerde mappingconfiguratie; geen hardcoded dubbele bron. B landt gecontroleerd vóór disarm. Niet-gemapte knoppen tonen geen toegewezen functie. Illustratie met hardware-referentie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "connect",
+      "heading": "15. Verbind je eigen Crazyflie",
+      "estimated_minutes": 1,
+      "activity": "Zet je drone aan en wacht tot de opstart klaar is. In Mission Control zie je welke drones online of beschikbaar zijn. Zoek jouw setnummer en verbind alleen die drone. Studio kan uiteindelijk meerdere drones beheren, maar voor deze les gebruik je er precies één.",
+      "ui_notes": "Toon online/beschikbaar/verbonden/onbekend met tekst, set-ID en selectie. Geen connect-all of andere set besturen vanuit studenttutorial. Na succesvolle verbinding automatisch testscherm openen, NIET automatisch motoren starten. Expliciete testknop plus bevestiging, docentvoorwaarden, onafhankelijke stop. Bestaande motor-testresultaten tonen per motor; vermogenslog bewijst geen werkelijke draaiing of identiteit. Student/docent bevestigt zichtbaar juiste drone en normale test, bij fout blokkeren en veilig afhandelen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "flow-check",
+      "heading": "16. Controleer de Flow deck",
+      "estimated_minutes": 0.5,
+      "activity": "Controleer in Studio of de Flow deck v2 herkend wordt en of de benodigde sensor- en positiegegevens beschikbaar zijn. Hover mode helpt alleen wanneer de drone bruikbare informatie heeft. Bij een waarschuwing ga je niet vliegen; vraag hulp.",
+      "ui_notes": "Live deckstatus, actuele telemetry, ondersteunde hovermodus en estimator/preflightstatus. Deck aanwezig alleen is onvoldoende. Geen fallback naar onbeheerde raw flight. Volgende pas bij gevalideerde readiness.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "preflight",
+      "heading": "17. Laatste controle vóór opstijgen",
+      "estimated_minutes": 1,
+      "activity": "Leg de drone op de startplek, neus van je af. Controleer de onderstaande punten en kijk naar de actuele status in Studio. Bijvoorbeeld: accuspanning 4,20 V. Dat is een voorbeeld, niet jouw gemeten waarde. Studio bepaalt met de geteste cursusconfiguratie of de accu voldoende geladen is om op te stijgen.",
+      "ui_notes": "Combineer verplichte handmatige checkboxen met live preflightregels: toegewezen drone verbonden, actuele sensordata, Flow deck/hover-ready, controller neutraal/actief, firmwarestatus, link, accuspanning en gevalideerde grens, op grond. Toon actuele waarden, geen vaste 4,2 V als werkelijkheid. Onderscheid onbekend, fout en goed. Hercontrole vlak vóór takeoff; statusverlies trekt toestemming in. Alle voorwaarden en docentvrijgave verplicht.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "checklist": [
+        "Ik sta op de afgesproken observatieplek en kan mijn eigen drone goed zien.",
+        "Vlieggebied is nog steeds vrij en de docent geeft toestemming.",
+        "Controllersticks staan neutraal; ik weet waar normale landing en noodstop zitten.",
+        "Drone staat vlak op de startplek; er is niets bij de propellers."
+      ],
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "takeoff",
+      "heading": "18. Je eerste take-off",
+      "estimated_minutes": 0.5,
+      "activity": "Kijk naar de drone. Druk op de in Studio aangegeven take-offknop (beoogd A). De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.",
+      "ui_notes": "Alleen bewuste knopinput na hercontrole start. Fasegebonden begeleiding: alleen takeoff, hover, altijd normale landing/noodstop; horizontale, yaw- en hoogte-input nog niet vrijgegeven. Toon begrijpelijke echte foutmelding. Timer 10 s start pas bij betrouwbare bevestiging van airborne én stabiele hover. Automatische volgende pagina alleen bij geldige toestand en neutrale sticks; pauzeer bij afwijking, landing of fout. Geen timer die takeoff of vlucht afdwingt.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "hover",
+      "heading": "19. Hoveren",
+      "estimated_minutes": 0.5,
+      "activity": "Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp.",
+      "ui_notes": "30 s oefentimer met stabiele hoverconditie; uitsluitend hover, landing en noodstop. Timer pauze/reset bij fout, beweging buiten gevalideerde grenzen, ongeldige data of landing; na herstel opnieuw vrijgeven. Buzz pas na veilige landing; geen herstart tijdens vlucht.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Is de drone veilig geland voordat je opnieuw start?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "pitch-flight",
+      "heading": "20. Vooruit en achteruit",
+      "estimated_minutes": 0.5,
+      "activity": "Duw de vooruitstick rustig naar voren. De Crazyflie beweegt met de neus vooruit. Laat los en wacht tot hij ongeveer stilhangt. Trek dezelfde stick voorzichtig naar achteren om terug te bewegen. Houd de drone in de afgesproken zone.",
+      "ui_notes": "30 s oefenvenster. Alleen gevalideerde voor-/achterwaartse as actief, overige bewegingsassen neutraal afgevangen; normale landing/noodstop altijd. Toon live input en gemeten richting, observeer beide richtingen. Volgende alleen na timer én betrouwbare oefenbevestiging, of docentbevestiging bij onbetrouwbare data.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "roll-flight",
+      "heading": "21. Links en rechts",
+      "estimated_minutes": 0.5,
+      "activity": "Beweeg de zijwaartse stick rustig naar links. De drone schuift naar links zonder zijn neus te draaien. Laat los, laat hem stabiliseren en beweeg daarna voorzichtig naar rechts.",
+      "ui_notes": "30 s; alleen zijwaartse as actief, andere bewegingen geblokkeerd, landing/noodstop altijd. Toon input en gemeten richting; beide richtingen beoefenen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "yaw-flight",
+      "heading": "22. Draaien met yaw",
+      "estimated_minutes": 0.5,
+      "activity": "Beweeg de yaw-stick rustig naar links en daarna naar rechts. De drone draait om zijn verticale as. Laat los na een kleine draai. Kijk waar de neus nu heen wijst.",
+      "ui_notes": "30 s; alleen yaw actief, horizontale en verticale input geblokkeerd, landing/noodstop altijd. Toon relatieve yaw en richting met wraparound correct afgehandeld.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "height-flight",
+      "heading": "23. Hoogte aanpassen",
+      "estimated_minutes": 0.5,
+      "activity": "Beweeg de hoogtestick voorzichtig omhoog en daarna omlaag. De drone stijgt of daalt binnen de afgesproken hoogtezone. Laat de stick los om de hoogte ongeveer vast te houden. Blijf niet vlak boven de vloer hangen. Bekijk de gemeten hoogte in Studio.",
+      "ui_notes": "30 s streefvenster; alleen verticale input actief, toon hoogte en richting. Gevalideerde minimum/maximum oefenhoogte, normale landing/noodstop altijd. Niet onder minimale oefenhoogte sturen behalve normale landing. Beide richtingen beoefenen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "land",
+      "heading": "24. Land je drone",
+      "estimated_minutes": 0.5,
+      "activity": "Je hebt je eerste vlucht gemaakt! Druk op de aangegeven landingsknop (beoogd B). De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en Studio bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.",
+      "ui_notes": "Alleen normale landing/noodstop. B vraagt landing aan, disarm pas na bevestigde landing via veilige hostprocedure. Toon landen → op grond → motoren uit/veilig. Geen automatische landing uitsluitend vanuit pagina-overgang; bij lage accu/veiligheidsfout blijft onafhankelijke safety leidend. Volgende pas bij bevestigde veilige eindstatus.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "recap",
+      "heading": "25. Je eerste vlucht in het kort",
+      "estimated_minutes": 0.5,
+      "activity": "- Je controleert de drone, vloer, verbinding en accu vóór iedere vlucht.\n- Je stijgt gecontroleerd op en laat de drone hoveren.\n- Je geeft korte rustige inputs en laat daarna de stick los.\n- Je let op de neusrichting en blijft binnen de vliegzone.\n- Je gebruikt normale landing als het kan en de noodstop wanneer nodig.",
+      "ui_notes": "Gewone bullets, geen afvinklijst. Toon resultaat van eerste vlucht en eventuele niet uitgevoerde fysieke onderdelen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "core-flight",
+      "heading": "26. Opdracht - First Flight Practice",
+      "estimated_minutes": 2,
+      "activity": "Vlieg nu met alle geoefende bewegingen beschikbaar. Voer de stappen rustig uit en laat de drone tussen de bewegingen stabiliseren. Begin vanuit een opnieuw gecontroleerde startplek. De opdracht toont welke bewegingen je al hebt gedaan. Je kunt opnieuw beginnen wanneer de drone veilig geland is.",
+      "ui_notes": "Voortgangslijst: nog niet gedaan (neutraal/grijs of rood met label), bezig, groen behaald, onbekend/handmatige bevestiging. Detecteer input én consistente gemeten beweging, verse data, geldige toestand, grenzen; alleen input is geen bewijs. Herstart wist uitsluitend opdrachtvoortgang op grond met motoren uit, geen auto-takeoff. Na alle kernitems en veilige landing eenmalige confetti/Buzz-succes (niet in vlucht). Safety en fysieke docentobservatie apart.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "progress_items": [
+        "Gecontroleerd opstijgen",
+        "Hoveren met neutrale sticks",
+        "Vooruit en achteruit",
+        "Links en rechts",
+        "Yaw links en rechts",
+        "Omhoog en omlaag",
+        "Gecontroleerd landen en motoren uit"
+      ],
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "result",
+      "heading": "30. Resultaat en volgende level",
+      "estimated_minutes": 0.5,
+      "activity": "Je weet nu hoe een drone reageert op de controller. Je begrijpt wat roll, pitch, yaw, thrust, Hover mode, optical flow en ground effect betekenen.",
+      "ui_notes": "Toon samenvatting, kernresultaat en optionele resultaten afzonderlijk; sim-only resultaat nooit als fysieke vlucht markeren. Volgende level pas na veilige eindstatus of expliciet sim-only traject. Geen verplichte verdieping.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de huidige stap en de status in Studio; vraag de docent bij een veiligheidswaarschuwing."
+        ],
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "experiments",
+      "heading": "27. Experimenteer (optioneel)",
+      "required": false,
+      "ui_notes": "Zelfde voortgangspatroon als kernopdracht, per experiment reset na veilige landing. Telemetry vergelijkt alleen observeerbare input/beweging; student verklaart verschil handmatig. Overslaan zonder blokkade.",
+      "progress_items": [
+        "Kleine en grotere input vergelijken",
+        "Yaw veranderen en opnieuw vooruit sturen",
+        "Stick loslaten en afremmen observeren"
+      ],
+      "coach": {
+        "hints": [
+          "Wat verwacht je dat de drone doet?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "depth",
+      "heading": "28. Verdieping (optioneel)",
+      "required": false,
+      "ui_notes": "Keuzekaarten met eigen progressie, reset en resultaat. Positie op fysieke markering niet betrouwbaar uit relatieve Flow-odometrie alleen; docent bevestigt indien nodig. Geen verplichting.",
+      "progress_items": [
+        "Hover boven doel",
+        "Vier richtingen met gelijkblijvende oriëntatie",
+        "Oriëntatievariant verklaren"
+      ],
+      "coach": {
+        "hints": [
+          "Wat verwacht je dat de drone doet?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "challenge",
+      "heading": "29. Challenge - First Flight Challenge (optioneel)",
+      "required": false,
+      "ui_notes": "Zelfde progressie en reset als kernopdracht. Telemetry kan relatieve bewegingen herkennen, maar startgebied en botsingsvrijheid vereisen observatie of gevalideerde positiebron. Confetti na veilige landing en bevestigde challenge. Optioneel; de Core Mission is de verplichte First Flight Practice.",
+      "progress_items": [
+        "Take-off en hover",
+        "Voorwaartse en zijwaartse beweging",
+        "Gecontroleerde yaw",
+        "Terug naar startgebied",
+        "Veilige landing"
+      ],
+      "coach": {
+        "hints": [
+          "Wat verwacht je dat de drone doet?"
+        ],
+        "pause_during_flight": true
+      }
+    }
+  ]
+}

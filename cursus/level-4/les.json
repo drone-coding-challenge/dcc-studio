@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-4",
+ "titel": "Don't Crash",
+ "missie": "",
+ "steps": [
+  {
+   "id": "if",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Een beslissing zonder drone (8 min)",
+   "tekst": "Test drie afstanden en gelijkheid.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "missing",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Omgaan met ontbrekende informatie (7 min)",
+   "tekst": "Test None en geldige waarden.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "loop",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Herhaald meten en beslissen (10 min)",
+   "tekst": "Doorloop meetreeks, wijzig één waarde.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "behavior",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Van een beslissing naar gedrag (12 min)",
+   "tekst": "Lees vrijgegeven starter en test grens in sim.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "compare",
+   "kind": "uitleg",
+   "titel": "Stap 5 - Vergelijk verwachting en werkelijkheid (5 min)",
+   "tekst": "Bespreek afremweg en vertraging.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stop",
+   "kind": "uitleg",
+   "titel": "Core Mission - Don't Crash (8 min)",
+   "tekst": "Test normale grens en ontbrekende data.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "distance",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Keep Your Distance",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "center",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Stay in the Middle",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

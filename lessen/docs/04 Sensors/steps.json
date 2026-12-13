@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-3",
+  "core_mission": "Sensor Detective",
+  "estimated_minutes": 30,
+  "steps": [
+    {
+      "id": "directions",
+      "heading": "Stap 1 - Leer de vijf richtingen kennen (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Wijs richtingen aan en bekijk fictieve of stationaire metingen.",
+      "visualization": "sensors",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Motoren uit; vijf richtingen herkennen."
+      },
+      "coach": {
+        "hints": [
+          "Waar is de voorkant?",
+          "Welke sensor wijst omhoog?"
+        ],
+        "reflection": "Waarom draait het sensorlabel mee met de drone?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "read",
+      "heading": "Stap 2 - Lees een waarde met Python (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Gebruik print en verander een voorbeeldwaarde.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan meting in meter uitleggen."
+      },
+      "coach": {
+        "hints": [
+          "Wat schrijft print in de console?",
+          "Hoeveel centimeter is een halve meter?"
+        ],
+        "reflection": "Waarom moet je opnieuw uitlezen?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "multiple",
+      "heading": "Stap 3 - Meet in meerdere richtingen (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Voeg een consolelabel toe.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan waarden aan richtingen koppelen."
+      },
+      "coach": {
+        "hints": [
+          "Welke sensornaam staat tussen aanhalingstekens?",
+          "Welke waarde verandert als het object wordt verplaatst?"
+        ],
+        "reflection": "Waarom zijn meerdere richtingen nuttig?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "missing",
+      "heading": "Stap 4 - Niet iedere meting is perfect (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Vergelijk metingen en herken None.",
+      "visualization": "sensors",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Herkent ontbrekende data en meetruis."
+      },
+      "coach": {
+        "hints": [
+          "Is None een getal?",
+          "Een sensor kan geen bruikbare terugmelding krijgen."
+        ],
+        "reflection": "Waarom betekent None niet dat de omgeving vrij is?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "detective",
+      "heading": "13. Core Mission - Sensor Detective (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Herken objectrichtingen via dashboard/console.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Verklaart richting, eenheid en onzekerheid."
+      },
+      "coach": {
+        "hints": [
+          "Welke waarde verandert ten opzichte van de vorige?",
+          "Benoem onzekerheid wanneer de data niet genoeg zeggen."
+        ],
+        "reflection": "Wat kan de sensor niet zien?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "compare",
+      "heading": "Extra Challenge - Vergelijk afstanden",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Wat betekent het teken van het verschil?"
+        ]
+      }
+    },
+    {
+      "id": "free-space",
+      "heading": "Advanced Challenge - Waar is de meeste ruimte?",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Welke meting ontbreekt en waarom is dat belangrijk?"
+        ]
+      }
+    }
+  ]
+}

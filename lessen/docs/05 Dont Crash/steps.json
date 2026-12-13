@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-4",
+  "core_mission": "Don't Crash",
+  "estimated_minutes": 50,
+  "steps": [
+    {
+      "id": "if",
+      "heading": "Stap 1 - Een beslissing zonder drone (8 min)",
+      "estimated_minutes": 8,
+      "activity": "Test drie afstanden en gelijkheid.",
+      "visualization": "threshold",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan boolean en inspringing uitleggen."
+      },
+      "coach": {
+        "hints": [
+          "Is de afstand kleiner dan of gelijk aan de grens?",
+          "Welke regels staan ingesprongen?"
+        ],
+        "reflection": "Waarom telt gelijkheid mee?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "missing",
+      "heading": "Stap 2 - Omgaan met ontbrekende informatie (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Test None en geldige waarden.",
+      "visualization": "threshold",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Onbekend leidt tot stop in oefenlogica."
+      },
+      "coach": {
+        "hints": [
+          "Welke controle moet vóór de vergelijking plaatsvinden?",
+          "None is geen afstand."
+        ],
+        "reflection": "Wat gebeurt er als je de volgorde omdraait?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "loop",
+      "heading": "Stap 3 - Herhaald meten en beslissen (10 min)",
+      "estimated_minutes": 10,
+      "activity": "Doorloop meetreeks, wijzig één waarde.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan begrensde loop en break uitleggen."
+      },
+      "coach": {
+        "hints": [
+          "Welke waarde wordt bij de volgende iteratie gelezen?",
+          "Wat gebeurt er na break?"
+        ],
+        "reflection": "Waarom meet je opnieuw?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "behavior",
+      "heading": "Stap 4 - Van een beslissing naar gedrag (12 min)",
+      "estimated_minutes": 12,
+      "activity": "Lees vrijgegeven starter en test grens in sim.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Herkent herhaalde meting en begrensde actie."
+      },
+      "coach": {
+        "hints": [
+          "Waar leest het programma opnieuw de sensor?",
+          "Waar eindigt de loop?"
+        ],
+        "reflection": "Waarom is één lange beweging riskant?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "compare",
+      "heading": "Stap 5 - Vergelijk verwachting en werkelijkheid (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Bespreek afremweg en vertraging.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan afwijking verklaren; hardware apart vrijgegeven."
+      },
+      "coach": {
+        "hints": [
+          "Stopt een bewegend object onmiddellijk?",
+          "Hoe oud kan een meting zijn?"
+        ],
+        "reflection": "Waarom is studentcode geen veiligheidslaag?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "stop",
+      "heading": "13. Core Mission - Don't Crash (8 min)",
+      "estimated_minutes": 8,
+      "activity": "Test normale grens en ontbrekende data.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Gesimuleerd correct stoppen; echte proef apart bevestigd."
+      },
+      "coach": {
+        "hints": [
+          "Test boven, op en onder de grens.",
+          "Wat is het veilige resultaat bij onbekende data?"
+        ],
+        "reflection": "Wat verandert als de grens groter wordt?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "distance",
+      "heading": "Extra Challenge - Keep Your Distance",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Waarom is een bandbreedte nuttig?"
+        ]
+      }
+    },
+    {
+      "id": "center",
+      "heading": "Advanced Challenge - Stay in the Middle",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Welke zijmeting heb je nodig voor je keuze?"
+        ]
+      }
+    }
+  ]
+}

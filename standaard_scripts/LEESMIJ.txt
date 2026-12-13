@@ -1,0 +1,37 @@
+Standaard scripts
+=================
+Elk .py-bestand in deze map staat in het tabblad Scripts van het Control Panel, op elke laptop.
+Voeg een script toe, pas er een aan of haal er een weg: na opslaan zie je het meteen in het paneel
+(ververs de pagina), en na `git push` + `./update.sh` staat het op alle laptops.
+
+Namen: alleen letters, cijfers, - en _, eindigend op .py. Een cijfer ervoor houdt de volgorde.
+Past een student een standaard script aan, dan wordt dat een eigen kopie op zijn laptop. Met
+"Terugzetten" in het paneel komt het standaard script weer terug. Eigen kopieën verdwijnen
+bij schoon starten.
+
+Aanpassen
+---------
+Bovenin elk vliegscript staat een blok "Pas dit aan" met getallen zoals HOOGTE, SNELHEID en
+afstanden. Meestal hoef je alleen die te veranderen. Houd de hoogte onder 1,2 m en de snelheid
+tussen 0,1 en 0,3 m/s. Let op: een script stuurt de drone zelf aan, de grenzen van het paneel
+(obstakelstop, maximale hoogte) gelden dan niet. De noodstop werkt wel.
+
+Brushless: elk vliegscript armt eerst met send_arming_request(True) en wacht 1 seconde.
+Laat die regels staan als je een nieuw script maakt.
+
+Kleine oefenscripts
+-------------------
+10 t/m 14 zijn korte vliegscripts met elk één beweging (op en neer, heen en terug, draaien, zigzag,
+trap omhoog). 15 is een Python-oefening zonder drone. Begin met 02 en 10, daarna de rest.
+
+Niveau
+------
+Elk script heeft in de beschrijving bovenin een regel "Niveau: makkelijk.", "Niveau: normaal." of
+"Niveau: expert.". Studenten kiezen bij Instellingen > Coderen een modus (Makkelijk, Normaal, Expert) en
+zien alleen de scripts tot dat niveau. Zonder die regel telt een script als normaal. Eigen scripts en
+aangepaste kopieën zijn altijd zichtbaar.
+
+Lessen
+------
+De lessen staan in de map lessen/ (zie lessen/README.md) en verwijzen met "@open naam.py" naar scripts
+uit deze map.

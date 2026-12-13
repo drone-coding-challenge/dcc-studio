@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "tours": {
+    "basis": {
+      "titel": "Rondleiding",
+      "uitnodiging": "Wil je een rondleiding door Crazyfly Coding? Het duurt een paar minuten. Je kunt hem later opnieuw starten via Instellingen.",
+      "slot_titel": "Klaar",
+      "slot_tekst": "Dat was de rondleiding. Je kunt hem altijd opnieuw starten via Instellingen.",
+      "daarna": "controller",
+      "daarna_vraag": "Wil je ook uitleg over de controller? Daarbij doet de drone niets.",
+      "stappen": [
+        {
+          "id": "welkom",
+          "doel": "geen",
+          "soort": "kijk",
+          "positie": "midden",
+          "titel": "Hoi!",
+          "tekst": "Ik ben Buzz. Ik laat je zien waar alles zit. Je kunt altijd stoppen met Escape."
+        },
+        {
+          "id": "noodstop",
+          "doel": "noodstop",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "De Noodstop",
+          "tekst": "Druk op de spatiebalk en alle motoren gaan uit. Dit werkt altijd, ook nu."
+        },
+        {
+          "id": "status",
+          "doel": "status",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "De verbinding met de server",
+          "tekst": "Hier zie je of de app met de server praat. Hier zie je ook of je in de simulatie werkt."
+        },
+        {
+          "id": "tab-scripts",
+          "doel": "tab_scripts",
+          "soort": "klik",
+          "positie": "onder",
+          "titel": "Scripts",
+          "tekst": "Klik op Scripts om te zien waar je code schrijft."
+        },
+        {
+          "id": "editor",
+          "doel": "editor",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "De editor",
+          "tekst": "Hier typ je Python. De bouwstenen helpen als je begint."
+        },
+        {
+          "id": "uitvoeren",
+          "doel": "uitvoerknoppen",
+          "soort": "kijk",
+          "positie": "boven",
+          "titel": "Simuleren",
+          "tekst": "Met de knop Simuleren test je veilig op het scherm. De knop Uitvoeren stuurt een echte drone. Die gebruiken we nu niet."
+        },
+        {
+          "id": "tab-panel",
+          "doel": "tab_panel",
+          "soort": "klik",
+          "positie": "onder",
+          "titel": "Panel",
+          "tekst": "Klik op Panel om terug te gaan naar de drones."
+        },
+        {
+          "id": "drones",
+          "doel": "dronelijst",
+          "soort": "kijk",
+          "positie": "rechts",
+          "titel": "De drones",
+          "tekst": "Hier verschijnen de drones die je kunt gebruiken. Gebruik alleen de drone met jouw nummer. In de kaart van je drone zie je de accu en hoe goed de verbinding is."
+        },
+        {
+          "id": "kaart",
+          "doel": "kaart_3d",
+          "soort": "kijk",
+          "positie": "rechts",
+          "titel": "De drone in beeld",
+          "tekst": "Hier zie je waar de drone is, in 3D."
+        },
+        {
+          "id": "accuband",
+          "doel": "bovenbalk",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "De accuband",
+          "tekst": "Is de accu van een drone bijna leeg, dan komt er onder deze balk een band. Laad de accu dan op of vervang hem."
+        },
+        {
+          "id": "logboek",
+          "doel": "logboek",
+          "soort": "kijk",
+          "positie": "rechts",
+          "titel": "Het logboek",
+          "tekst": "Hier staat wat er gebeurt. Lees het als iets niet lukt."
+        },
+        {
+          "id": "handleiding",
+          "doel": "handleiding",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "De handleiding",
+          "tekst": "Hier staat uitleg over de app en de drone. Klik erop als je iets wilt opzoeken."
+        },
+        {
+          "id": "les-knop",
+          "doel": "les_knop",
+          "soort": "klik",
+          "positie": "onder",
+          "titel": "Les",
+          "tekst": "Klik op Les. Daar staan de opdrachten stap voor stap."
+        },
+        {
+          "id": "les-paneel",
+          "doel": "les_paneel",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "Het Les-paneel",
+          "tekst": "Elke stap controleert zelf of het gelukt is. Soms vink je zelf iets af."
+        },
+        {
+          "id": "buzz",
+          "doel": "buzz_huisje",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "Buzz en zijn huisje",
+          "tekst": "Hier woont Buzz. Klik op het huisje of druk op Alt+B om hem te laten rusten. Dan geeft hij geen tips meer.",
+          "optioneel": true
+        },
+        {
+          "id": "instellingen-knop",
+          "doel": "instellingen_knop",
+          "soort": "klik",
+          "positie": "onder",
+          "titel": "Instellingen",
+          "tekst": "Klik op Instellingen. Hier stel je de kamer, de vlucht en de veiligheid in."
+        },
+        {
+          "id": "set-kamer",
+          "doel": "set_kamer",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "Kamer",
+          "tekst": "Hier vertel je hoe groot de kamer is waarin je vliegt.",
+          "open": "settings",
+          "punten": [
+            {
+              "naam": "Lengte (x)",
+              "uitleg": "Hoe lang de kamer is, in meters."
+            },
+            {
+              "naam": "Breedte (y)",
+              "uitleg": "Hoe breed de kamer is, in meters."
+            },
+            {
+              "naam": "Afstand tot rand",
+              "uitleg": "Hoe ver de drone minstens van de muur blijft."
+            }
+          ]
+        },
+        {
+          "id": "set-vlucht",
+          "doel": "set_vlucht",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "Vlucht",
+          "tekst": "Hier stel je in hoe de drone de kamer afzoekt.",
+          "open": "settings",
+          "optioneel": true,
+          "punten": [
+            {
+              "naam": "Maximale vliegtijd",
+              "uitleg": "Na zoveel seconden landt de drone vanzelf."
+            },
+            {
+              "naam": "Zoekpatroon",
+              "uitleg": "Op welke manier de drone de kamer afzoekt."
+            },
+            {
+              "naam": "Snelheid",
+              "uitleg": "Hoe snel de drone vooruit vliegt. Rustig is makkelijker."
+            },
+            {
+              "naam": "Stoppen bij dekking",
+              "uitleg": "Als zoveel procent van de kamer is gezien, stopt de missie."
+            }
+          ]
+        },
+        {
+          "id": "set-coderen",
+          "doel": "set_coderen",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "Coderen",
+          "tekst": "Hier kies je hoe veel hulp je krijgt bij het schrijven van code.",
+          "open": "settings",
+          "punten": [
+            {
+              "naam": "Modus voor het coderen",
+              "uitleg": "Makkelijk toont bouwstenen en minder scripts. Expert toont alles."
+            }
+          ]
+        },
+        {
+          "id": "set-veiligheid",
+          "doel": "set_veiligheid",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "Veiligheid",
+          "tekst": "Deze instellingen houden de drone veilig. Verander dit alleen met je docent.",
+          "open": "settings",
+          "punten": [
+            {
+              "naam": "Maximale hoogte",
+              "uitleg": "Hoger dan dit gaat de drone niet. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Maximale snelheid",
+              "uitleg": "Sneller dan dit gaat de drone niet. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Niet dichter bij een obstakel dan",
+              "uitleg": "De drone houdt minstens zoveel afstand van dingen. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Wegschuiven van een obstakel",
+              "uitleg": "Hoe snel de drone van een obstakel wegschuift. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Maximale stijgsnelheid",
+              "uitleg": "Hoe snel de drone omhoog mag gaan. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Afstand tussen drones",
+              "uitleg": "Hoe ver drones van elkaar blijven. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Automatisch landen onder",
+              "uitleg": "Is de accu zo leeg, dan landt de drone zelf. Verander dit alleen met je docent."
+            },
+            {
+              "naam": "Opstijgen vanaf",
+              "uitleg": "Onder deze accuspanning stijgt de drone niet op. Verander dit alleen met je docent."
+            }
+          ]
+        },
+        {
+          "id": "set-drones",
+          "doel": "set_drones",
+          "soort": "kijk",
+          "positie": "links",
+          "titel": "De drones in de lijst",
+          "tekst": "Hier staat welke drone waar staat. Verander dit alleen met je docent.",
+          "open": "settings"
+        },
+        {
+          "id": "set-controller",
+          "doel": "set_controller",
+          "soort": "kijk",
+          "positie": "onder",
+          "titel": "Controller",
+          "tekst": "Hier kies je welke knop wat doet op de controller. Verander dit alleen met je docent.",
+          "open": "settings",
+          "optioneel": true
+        },
+        {
+          "id": "einde",
+          "doel": "geen",
+          "soort": "kijk",
+          "positie": "midden",
+          "titel": "Dat was het!",
+          "tekst": "Je kunt de rondleiding later opnieuw starten via Instellingen. Veel plezier!"
+        }
+      ]
+    },
+    "controller": {
+      "titel": "Controller",
+      "uitnodiging": "Wil je uitleg over de controller? Je drone doet daarbij niets.",
+      "slot_titel": "Klaar",
+      "slot_tekst": "Dat was de uitleg over de controller. Je kunt hem opnieuw starten via Instellingen.",
+      "stappen": [
+        {
+          "id": "veilig",
+          "doel": "geen",
+          "soort": "bevestig",
+          "positie": "midden",
+          "titel": "Eerst veilig",
+          "tekst": "Tijdens deze uitleg doet de drone niets met de controller. Toch moet de drone uit staan of stil op de grond liggen.",
+          "knop": "De drone staat uit of ligt stil op de grond"
+        },
+        {
+          "id": "aansluiten",
+          "doel": "geen",
+          "soort": "wacht",
+          "positie": "midden",
+          "titel": "Sluit de controller aan",
+          "tekst": "Steek de controller met de usb-kabel in de laptop. Druk daarna op een knop. Zodra hij is herkend, gaat de uitleg vanzelf verder."
+        },
+        {
+          "id": "uitleg",
+          "doel": "geen",
+          "soort": "demo",
+          "positie": "midden",
+          "titel": "Wat doet elke stick en knop?",
+          "tekst": "Kijk naar de controller. Elk onderdeel licht op, met wat het doet."
+        },
+        {
+          "id": "oefenen",
+          "doel": "geen",
+          "soort": "oefen",
+          "positie": "midden",
+          "titel": "Probeer het zelf",
+          "tekst": "Druk op knoppen en beweeg de sticks. De getekende controller doet mee. Oefenmodus: de drone reageert niet."
+        },
+        {
+          "id": "noodstop-controller",
+          "doel": "geen",
+          "soort": "kijk",
+          "positie": "midden",
+          "titel": "De Noodstop op de controller",
+          "tekst": "{noodstop} zet alle motoren direct uit. Dat werkt altijd, ook in deze oefenmodus. De drone valt dan naar beneden: gebruik hem alleen als het echt nodig is."
+        }
+      ]
+    }
+  }
+}

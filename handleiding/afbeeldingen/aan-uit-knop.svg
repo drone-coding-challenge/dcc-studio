@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" font-family="Inter, Arial, sans-serif" font-size="15">
+  <title>Crazyflie van boven: de aan/uit-knop rechtsvoor naast motor M1</title>
+  <!-- voorkant -->
+  <line x1="320" y1="92" x2="320" y2="42" stroke="#5e6ad2" stroke-width="4"/>
+  <polygon points="307,46 320,22 333,46" fill="#5e6ad2"/>
+  <text x="342" y="44" fill="#5e6ad2" font-weight="600">VOORKANT (antenne)</text>
+  <!-- propellers -->
+  <g fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 5">
+    <circle cx="200" cy="150" r="58"/><circle cx="440" cy="150" r="58"/>
+    <circle cx="440" cy="370" r="58"/><circle cx="200" cy="370" r="58"/>
+  </g>
+  <!-- armen en printplaat -->
+  <g stroke="#8a8f98" stroke-width="10" stroke-linecap="round">
+    <line x1="200" y1="150" x2="440" y2="370"/><line x1="440" y1="150" x2="200" y2="370"/>
+  </g>
+  <rect x="275" y="215" width="90" height="90" rx="12" fill="#3a3d44" stroke="#8a8f98" stroke-width="2"/>
+  <rect x="312" y="200" width="16" height="20" rx="4" fill="#8a8f98"/>
+  <!-- motoren -->
+  <g fill="#8a8f98"><circle cx="200" cy="150" r="16"/><circle cx="440" cy="150" r="16"/>
+    <circle cx="440" cy="370" r="16"/><circle cx="200" cy="370" r="16"/></g>
+  <!-- lampjes -->
+  <circle cx="405" cy="182" r="8" fill="#e5484d"/>
+  <circle cx="235" cy="182" r="8" fill="#30a46c"/>
+  <circle cx="405" cy="338" r="8" fill="#3e63dd"/>
+  <circle cx="235" cy="338" r="8" fill="#3e63dd"/>
+  <!-- aan/uit-knop -->
+  <rect x="346" y="226" width="14" height="14" rx="3" fill="#f5a524" stroke="#fff" stroke-width="2"/>
+  <line x1="360" y1="233" x2="500" y2="233" stroke="#f5a524" stroke-width="3"/>
+  <text x="506" y="230" fill="#f5a524" font-weight="700" font-size="17">AAN/UIT-KNOP</text>
+  <text x="506" y="250" fill="#8a8f98" font-size="13">rechtsvoor, naast M1</text>
+  <text x="506" y="266" fill="#8a8f98" font-size="13">1 keer kort indrukken</text>
+</svg>

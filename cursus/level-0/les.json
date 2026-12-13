@@ -1,0 +1,450 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-0",
+ "titel": "Level 0 - Build & Connect",
+ "missie": "Bouw je Crazyflie op, maak verbinding en zorg dat je live informatie van jouw drone op het scherm krijgt.",
+ "steps": [
+  {
+   "id": "doel-van-deze-les",
+   "kind": "uitleg",
+   "titel": "Doel van deze les",
+   "tekst": "Na deze les kun je:\n\n- de belangrijkste onderdelen van de Crazyflie 2.1 Brushless herkennen\n- de drone correct opbouwen en veilig inschakelen\n- via Crazyradio verbinding maken en live informatie van de drone bekijken\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "wat-ga-je-maken",
+   "kind": "uitleg",
+   "titel": "Wat ga je maken?",
+   "tekst": "Aan het einde van deze les heb je een complete en verbonden Crazyflie-set.\n\nJe gaat in deze les nog niet vliegen. Eerst zorgen we dat de hardware, radioverbinding en software correct werken. De standaard cursus set bestaat uit een cursuscomputer, een Crazyflie 2.1 Brushless, een Flow Deck, een Crazyradio 2.0 en een accu.\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/learning-goals-01.png",
+     "alt": "Learning goals van les 0"
+    },
+    {
+     "type": "image",
+     "src": "media/drone-coding-challenge-course-kit.png",
+     "alt": "Complete cursusset met Crazyflie, Flow Deck, Crazyradio, accu en cursuscomputer"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "benodigdheden",
+   "kind": "uitleg",
+   "titel": "Benodigdheden",
+   "tekst": "### Hardware\n\nEen nieuwe Crazyflie 2.1 moet je nog in elkaar zetten maar dit is al voor jou gedaan, wel is het goed om te weten dat een losse Crazyflie 2.1 Brushless-set bestaat uit:\n\n- Crazyflie 2.1 Brushless control board\n- 350 mAh LiPo-accu\n- 4 brushless motoren\n- CW- en CCW-propellers\n- prop guards\n- korte zwarte motorschroeven\n- foam battery pad\n- expansion pins\n- battery holder deck\n- Micro-USB-kabel\n- schroevendraaier\n- propeller tool\n\nVoor deze les voegen we hier extra aan toe:\n\n- Flow Deck V2\n- Crazyradio 2.0\n- Cursuscomputer\n- Controller\n- koffer waar alles netjes in zit\n  \nNaast bovenstaande onderdelen zitten er ook onderdelen in de koffer voor de volgende lessen. Alles in de koffer heeft zijn eigen plekje, haal je ergens iets uit probeer het dan ook terug te doen op dezelfde plek en op de zelfde manier als dat je het eruit hebt gehaald. Ben je dit vergeten? Dan kun je even naar de onderstaande afbeelding kijken.\n\n### Software\n\nVooraf aanwezig op de cursuscomputer:\n\n- Linux\n- De app met het Panel\n- Crazyradio USB-toegang\n- gekozen cursusfirmware en app-release\n\n> [Setup en recovery (docent/ontwikkelaar)](../../setup/README.md)\n\n### Uit eerdere lessen\n\nDit is het startpunt van de cursus, je hebt dus nog geen eerdere kennis uit vorige lessen die je nodig bent.\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "safety",
+   "kind": "checklist",
+   "titel": "Safety check",
+   "tekst": "Drones en onderdelen van drones, zoals propellers en LiPo-accu's, kunnen gevaarlijk zijn voor mensen en de omgeving wanneer er niet veilig mee wordt gewerkt. Een draaiende propeller kan verwondingen veroorzaken en een beschadigde accu kan brandgevaar opleveren.\n\nDaarom is het belangrijk om vóór iedere test of vlucht bewust de volgende veiligheidschecks door te nemen. Deze controles helpen om fouten vroeg te herkennen en incidenten te voorkomen:\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "de accu is losgekoppeld tijdens montage",
+    "de drone is uit tijdens het monteren of verwijderen van expansion decks",
+    "beschadigde of opgezwollen accu's worden niet gebruikt en geef je aan een docent",
+    "je raakt nooit een draaiende propeller aan",
+    "je bouwt, test en configureert waar mogelijk zonder draaiende propellers",
+    "prop guards worden gebruikt",
+    "de accu wordt losgekoppeld wanneer de drone niet wordt gebruikt",
+    "de drone ligt volledig stil op een vlakke ondergrond tijdens startup en calibratie"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-1",
+   "kind": "uitleg",
+   "titel": "Controleer de onderdelen",
+   "tekst": "Leg de onderdelen overzichtelijk neer. Controleer of alles aanwezig en onbeschadigd is. Bij een nieuwe Brushless-set horen onder andere:\n\n- control board\n- 4 brushless motoren\n- accu\n- propellers\n- prop guards of landing legs\n- schroeven\n- foam battery pad\n- battery holder deck\n- expansion pins\n- Micro-USB-kabel\n- schroevendraaier\n- propeller tool\n\nVoor onze cursus heb je daarnaast de Flow Deck V2 en Crazyradio 2.0.\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-2",
+   "kind": "checklist",
+   "titel": "Monteer de motoren",
+   "tekst": "Plaats iedere motor boven de montagegaten. De motorkabel loopt langs de arm van de Crazyflie. Bevestig iedere motor met **3 korte zwarte schroeven** in de hoekgaten van de motor zoals te zien is op de onderstaande video. draai ze vast maar niet te strak aan. \n\nVoor je de motor kabel aansluit op de connector mag deze ongeveer 360 graden gedraaid worden zodat de draden netjes zitten. Vervolgens kun je de connector in de printplaat steken. Let op dat de connector er maar op 1 manier in past, past hij niet druk dan niet door maar draai hem een extra slag, ook is het verstandig de connector op de printplaat vast te houden, dit zorgt ervoor dat de connector niet van de printplaat gedrukt kan worden.\n\nControleer:\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/motor-montage.png",
+     "alt": "Stap voor motor montage"
+    },
+    {
+     "type": "image",
+     "src": "media/motor-connector.png",
+     "alt": "Stap voor motor connector montage"
+    },
+    {
+     "type": "video",
+     "src": "media/install-motor-cable.mp4",
+     "alt": "install motor cable"
+    },
+    {
+     "type": "video",
+     "src": "media/install-motor-screws.mp4",
+     "alt": "install motor screws"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "alle vier motoren zitten vlak",
+    "iedere motor heeft drie schroeven",
+    "kabels lopen netjes langs de armen",
+    "connectoren zitten volledig aangesloten"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-3",
+   "kind": "checklist",
+   "titel": "Monteer de propellers",
+   "tekst": "Nu de motoren gemonteerd zijn, kunnen we de propellers plaatsen. De motor zorgt voor de draaiende beweging, maar het is de propeller die lucht naar beneden verplaatst en daarmee de stuwkracht (thrust) creëert die nodig is om te vliegen.\n\nZorg dat de accu nog niet is aangesloten. Zoek twee propellers van ieder type en controleer de markeringen:\n\n- `55-35R` = CW (Clockwise)\n- `55-35` = CCW (Counterclockwise)\n\nLeg de Crazyflie met de voorkant van je af op tafel. Kijk naar de draairichtingspijlen die op de printplaat bij de motoren staan. Deze geven aan welk type propeller op welke arm hoort. Gebruik bij twijfel de onderstaande afbeelding en de markeringen op de echte printplaat. Let ook op de boven- en onderkant van de propeller. De bovenzijde van het blad is bol (convex). De opgedrukte markering helpt je om de propeller te herkennen.\n\nPlaats de propeller recht boven de motoras. Ondersteun de motor tijdens het plaatsen en druk voorzichtig op het middelste gedeelte van de propeller (de hub), niet op de uiteinden van de bladen. Forceer niets wanneer de propeller niet goed past. Druk de propellor naar beneden tot de onderkant van de propellor de motor raakt.\n\n#### Een propeller verwijderen\n\nIn de Crazyflie-set zit een klein hulpmiddel, de propeller tool. Hiermee kun je een propeller verwijderen zonder hard aan de bladen te trekken. Gebruik dit bijvoorbeeld wanneer je een beschadigde propeller wilt vervangen of wanneer je en verkeerde propellor hebt geïnstalleerd. Zorg dat de accu losgekoppeld voor je begint. Plaats de propeller tool tussen de motor en de propeller, houd de motor vast en kantel de propeller tool (als een hefboom). De propellor schuif je nu van de as of.\n\nControleer:\n\n> Een verkeerd gemonteerde propeller kan ervoor zorgen dat de Crazyflie bij het opstijgen meteen omslaat. Controleer dit dus nu, niet pas tijdens de eerste vlucht.\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/cw-ccw-propellers.png",
+     "alt": "vier motoren twee draairichtingen"
+    },
+    {
+     "type": "image",
+     "src": "media/propeller-installatie.png",
+     "alt": "propeller recht op de motoras plaatsen"
+    },
+    {
+     "type": "image",
+     "src": "media/propeller-verwijderen.png",
+     "alt": "Propeller tool voor verwijderen propeller"
+    },
+    {
+     "type": "video",
+     "src": "media/install-prop.mp4",
+     "alt": "install prop"
+    },
+    {
+     "type": "video",
+     "src": "media/detach-prop.mp4",
+     "alt": "detach prop"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "twee CW- en twee CCW-propellers op de juiste motorposities",
+    "alle propellers zitten met de juiste zijde omhoog",
+    "de propellers zitten stevig en recht op de motorassen",
+    "geen propeller is gebogen, gescheurd of beschadigd"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-4",
+   "kind": "checklist",
+   "titel": "Monteer de prop guards",
+   "tekst": "Een prop guard is een kunststof beschermbeugel rondom een propeller. Bij een lichte botsing kan de guard voorkomen dat de propeller rechtstreeks een obstakel raakt. Ook helpt hij de propellers en de omgeving te beschermen. Een prop guard maakt de drone echter niet ongevaarlijk: een draaiende propeller blijft gevaarlijk.\n\nDe Crazyflie wordt geleverd met landing legs (landingspootjes) en prop guards. Voor deze cursus gebruiken we standaard de prop guards, omdat bescherming belangrijker is dan de kleine gewichtsbesparing van de landing legs.\n\nMonteer iedere guard vanaf de onderzijde van de drone:\n\n1. Haak het kleine kunststof gedeelte om de ronde bevestiging onder de motor.\n2. Zorg dat het rechte gedeelte van de guard in lijn ligt met de arm.\n3. Klik dit gedeelte voorzichtig vast op de arm.\n\n**De langere zilveren schroeven** uit de verpakking kunnen worden gebruikt om de guards extra vast te zetten. Bitcraze raadt dit niet standaard aan: bij een botsing kan een losklikkende guard helpen voorkomen dat de printplaat beschadigd raakt. Voor onze cursus monteren we de guards daarom voorlopig zonder deze extra schroeven.\n\nControleer met de accu losgekoppeld:\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/prop-guard-installatie.png",
+     "alt": "Instructie installeren prop guard"
+    },
+    {
+     "type": "video",
+     "src": "media/install-prop-guards.mp4",
+     "alt": "install prop guards"
+    },
+    {
+     "type": "video",
+     "src": "media/detach-prop-guards.mp4",
+     "alt": "detach prop guards"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "alle vier de guards zitten goed vast",
+    "de propellers kunnen vrij bewegen zonder de guards te raken",
+    "er zitten geen motorkabels tussen de clips",
+    "de guards zijn niet gebarsten of vervormd"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-5",
+   "kind": "uitleg",
+   "titel": "Plaats de foam battery pad",
+   "tekst": "De accu komt boven op de centrale printplaat te liggen. Omdat de Crazyflie tijdens het vliegen kantelt en versnelt, is het belangrijk dat de accu niet kan verschuiven.\n\nDaarvoor gebruiken we de foam battery pad. Dit is een klein zelfklevend stukje schuim of rubber dat drie functies heeft:\n\n- het geeft grip aan de accu\n- het houdt de accu op zijn plaats samen met de battery holder\n- het vormt een beschermende laag tussen de accu en de elektronica\n\nPlaats de pad boven op de Crazyflie, tussen de twee expansion connectors. Verwijder bij een nieuwe pad de beschermfolie van de plakzijde en positioneer de pad voordat je hem aandrukt. Houd de connectoren vrij.\n\nZit er al een pad op jouw Crazyflie? Dan hoef je deze niet te vervangen zolang hij nog goed vastzit en onbeschadigd is.\n\n---",
+   "media": [
+    {
+     "type": "video",
+     "src": "media/battery-foam.mp4",
+     "alt": "battery foam"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-6",
+   "kind": "uitleg",
+   "titel": "Plaats de expansion pins",
+   "tekst": "Een van de handige eigenschappen van de Crazyflie is dat je extra hardware kunt toevoegen zonder de drone opnieuw te hoeven ontwerpen. Deze uitbreidingen noemen we **expansion decks**. Je kunt bijvoorbeeld extra afstandssensoren, een buzzer of een camera toevoegen.\n\nDe expansion connectors aan beide kanten van de centrale elektronica vormen de verbinding tussen de Crazyflie en deze uitbreidingen. Via de metalen pins kunnen de decks voeding en signalen ontvangen of gegevens uitwisselen met de drone. De pins hebben dus niet alleen een mechanische, maar ook een elektrische functie.\n\nBij de Brushless-set worden korte en lange pinstrips meegeleverd. Welke pins je gebruikt en vanaf welke kant je ze monteert, hangt af van de decks die je wilt plaatsen. In de standaardmontage van Bitcraze worden de langere pins vanaf de onderkant ingestoken.\n\nVoor de cursus moet de opstelling plaats bieden aan:\n\n- de Flow Deck V2 onder de Crazyflie\n- de accu en battery holder deck boven de Crazyflie\n\nZorg dat de accu en USB-kabel losgekoppeld zijn. Controleer de lengte en positie van de pins aan de hand van de gemarkeerde cursusconfiguratie. Houd de pins recht tegenover de aansluitingen en druk ze gelijkmatig op hun plaats. Als ze niet makkelijk passen, stop dan en controleer de uitlijning.\n\n> De exacte combinatie van pins wordt tijdens de hardwarevalidatie vastgelegd. Laat een docent de configuratie controleren wanneer deze nog niet is gemarkeerd.\n\n---",
+   "media": [
+    {
+     "type": "video",
+     "src": "media/install-pin-headers.mp4",
+     "alt": "install pin headers"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-7",
+   "kind": "checklist",
+   "titel": "Monteer de Flow Deck V2",
+   "tekst": "Om straks op een vaste plek te kunnen blijven zweven, moet de Crazyflie weten of hij ten opzichte van de vloer beweegt. De Flow Deck V2 helpt hem daarbij. Op dit deck zitten twee verschillende sensoren:\n\n- **Optical flow sensor:** kijkt naar het patroon van de vloer en meet hoe dit patroon verschuift. Dit werkt ongeveer zoals een optische computermuis.\n- **Time-of-Flight (ToF) afstandssensor:** gebruikt licht om de afstand tot de ondergrond te meten.\n\nDe flight controller combineert deze informatie met de metingen van de andere sensoren. Hierdoor kan de drone zijn beweging en hoogte beter inschatten en tijdens het hoveren kleine afwijkingen corrigeren.\n\nEen effen vloer zonder herkenbare structuur kan lastig zijn voor optical flow. Ook kunnen ongunstige lichtomstandigheden en bepaalde oppervlakken de metingen beïnvloeden. We gaan de werking van deze sensoren in latere lessen verder onderzoeken.\n\n#### De juiste oriëntatie\n\nOp een expansion deck staan kleine oriëntatiesymbolen. De pijl geeft de voorkant aan. Een stip staat voor de bovenzijde, een kruis voor de onderzijde.\n\nControleer vóór montage of de accu en USB-kabel losgekoppeld zijn. Leg de Flow Deck V2 zo dat de sensoren naar de vloer gericht zijn en de pijl naar de voorkant van de Crazyflie wijst. Lijn de connectoren zorgvuldig uit met de pins. Controleer of er geen pin naast de connector terechtkomt en druk het deck gelijkmatig vast.\n\n> Let op: een verkeerd om gemonteerd expansion deck kan de elektronica beschadigen. Monteer of verwijder nooit een deck terwijl de Crazyflie voeding krijgt via de accu of USB.\n\nControleer:\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "de pijl op het deck wijst naar de voorkant",
+    "beide sensoren zijn naar beneden gericht en niet afgedekt",
+    "alle pins zitten recht in de connectoren",
+    "het deck zit stevig en niet scheef"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-8",
+   "kind": "uitleg",
+   "titel": "Plaats de accu en battery holder",
+   "tekst": "De Crazyflie gebruikt een kleine lithium-polymeeraccu (LiPo). Deze kan relatief veel energie leveren voor zijn gewicht. De capaciteit van de standaardaccu is 350 mAh. De afkorting mAh staat voor milliampère-uur en geeft aan hoeveel elektrische lading een accu kan opslaan. Het is niet hetzelfde als de accuspanning en ook geen directe aanduiding van de vliegtijd.\n\nControleer voor het plaatsen altijd of de accu onbeschadigd is. Gebruik geen accu die opgezwollen, lek of zichtbaar beschadigd is. Geef deze aan de docent.\n\nLeg de accu boven op de foam battery pad, tussen de expansion pins. Plaats de battery holder deck voorzichtig op de pins zodat de accu niet meer kan verschuiven. De holder moet de accu op zijn plek houden, maar mag deze niet pletten.\n\nLeid de accukabel zo dat deze niet tussen de pins klem komt en niet in het bereik van de propellers kan komen. Trek niet aan de draden om de connector te verwijderen; pak de kunststof connector zelf vast.\n\nSluit de accu nog niet aan. Eerst voeren we een volledige hardwarecontrole uit.\n\n---",
+   "media": [
+    {
+     "type": "video",
+     "src": "media/battery-install.mp4",
+     "alt": "battery install"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "hardware-checkpoint",
+   "kind": "checklist",
+   "titel": "Checkpoint - Hardware",
+   "tekst": "De Crazyflie is nu mechanisch opgebouwd. Voordat je de elektronica inschakelt, controleer je of alle onderdelen correct geplaatst zijn. Een kleine montagefout die je nu ontdekt, kan later een beschadigde drone of een mislukte eerste vlucht voorkomen.\n\nOok als jouw Crazyflie al gemonteerd in de koffer zat, voer je deze controle uit.\n\nLaat bij twijfel een instructeur controleren. Voor de volgende stappen hoeven de motoren niet te draaien. Verwijder de propellers met de accu en USB losgekoppeld, zo nodig met hulp van de docent. Zonder propellers is testen en configureren veiliger.\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [
+    "alle vier motoren zitten correct vast en de motorkabels zijn aangesloten",
+    "CW/CCW-propellers zitten op de juiste posities en zijn onbeschadigd",
+    "de prop guards zitten goed vast en de propellers lopen vrij",
+    "de foam battery pad en expansion pins zitten op hun plek",
+    "de Flow Deck V2 zit correct en recht gemonteerd",
+    "de accu en battery holder zitten veilig",
+    "de accukabel kan geen propeller raken",
+    "er zijn geen zichtbare beschadigingen",
+    "de accu is nog losgekoppeld"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-9",
+   "kind": "veiligheid",
+   "titel": "Eerste keer inschakelen",
+   "tekst": "Als je een computer aanzet, wordt eerst de hardware gecontroleerd en start het besturingssysteem op. De Crazyflie doet ook iets vergelijkbaars. Hij start zijn software (firmware), controleert de elektronica en kalibreert zijn sensoren.\n\nPlaats de Crazyflie zonder propellers op een vlakke, stabiele ondergrond met voldoende vrije ruimte eromheen. Zorg dat de USB-kabel niet is aangesloten en houd je handen uit de buurt van de motoren. Sluit de accu aan zonder de connector te forceren. Druk kort op de powerknop aan de voorkant bij M1 om de Crazyflie in te schakelen.\n\nTijdens het opstarten doorloopt de Crazyflie verschillende stappen:\n\n```text\nPOWER ON\n   ↓\nSELF TEST\n   ↓\nSENSOR CALIBRATION\n   ↓\nREADY\n```\n\n- **Self test:** de Crazyflie controleert of belangrijke onderdelen naar verwachting reageren.\n- **Sensor calibration:** de flight controller bepaalt referentiewaarden voor de sensoren. Laat de drone hierbij volledig stil en vlak liggen.\n- **Ready:** de normale opstartprocedure is voltooid. Dit betekent nog niet dat je in deze les mag vliegen.\n\nAls je de drone beweegt terwijl hij kalibreert, kan de kalibratie langer duren of niet slagen.\n\n#### LED-statussen\n\nOp de Crazyflie zitten status-LEDs. Deze geven ook zonder verbinding met de computer informatie over de toestand van de drone.\n\nVolgens de Brushless-handleiding van Bitcraze kun je onder andere de volgende toestanden herkennen:\n\n| LED | Gedrag | Betekenis |\n|---|---|---|\n| M2 en M3, blauw | Continu aan | Normale ingeschakelde toestand |\n| M1, rood | Circa twee keer per seconde knipperen | Normale werking na kalibratie |\n| M1, rood | Ongeveer elke twee seconden knipperen | Sensoren zijn nog niet gekalibreerd |\n| M4, rood/groen | Flikkeren | Radioverkeer |\n| M1, rood | Continu aan | Accu bijna leeg |\n| M1, rood | Groepen van vijf korte pulsen | Self-test mislukt |\n\nGroen bij M4 duidt op ontvangen gegevens, rood op verzonden gegevens. De LED-statussen kunnen tegelijk optreden: de blauwe LEDs kunnen bijvoorbeeld aan blijven terwijl M4 flikkert.\n\nControleer de signalen op je eigen Crazyflie. Is de accu bijna leeg of geeft de drone een fout aan? Schakel hem uit en vraag de docent om hulp. Probeer niet verder te gaan door instellingen te veranderen.\n\n---",
+   "media": [
+    {
+     "type": "video",
+     "src": "media/power-on-button.mp4",
+     "alt": "power on button"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "stap-10",
+   "kind": "automatisch",
+   "titel": "Sluit de Crazyradio aan",
+   "tekst": "De Crazyflie en de cursuscomputer moeten informatie met elkaar kunnen uitwisselen. Omdat we straks willen vliegen zonder kabel aan de drone, gebruiken we een draadloze verbinding via de Crazyradio 2.0.\n\nDe Crazyradio is een USB-radio die op de 2,4 GHz-band communiceert. De computer kan via deze verbinding opdrachten versturen en tegelijkertijd gegevens van de drone ontvangen.\n\n```text\nCursuscomputer ↔ Crazyradio 2.0 ↔ Crazyflie\n```\n\nControleer of de antenne van de Crazyradio goed is bevestigd en steek de Crazyradio in een vrije USB-poort van de cursuscomputer.\n\nOpen **het Panel** in de app. Hier zie je de bekende cursusdrones, verbindingsstatus en informatie over je eigen drone. De interface wordt voor de cursus vooraf ingesteld.\n\nVoor deze les hebben we geen gamecontroller nodig. Sluit deze nog niet aan en gebruik geen functies die motoren kunnen activeren.\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-drones-leeg.png",
+     "alt": "Het Panel: de lijst met drones links, zoals die er bij een nieuwe verbinding uitziet (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": "usb_detected",
+   "veilig_doorgaan": true,
+   "meter": [
+    "radio_count"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [
+    {
+     "tekst": "Zie je op de Crazyradio een lampje branden? Steek hem anders opnieuw in de usb-poort, het liefst direct in de laptop en niet via een hub.",
+     "na_s": 20,
+     "doel": "zoek_knop"
+    }
+   ]
+  },
+  {
+   "id": "stap-11",
+   "kind": "automatisch",
+   "titel": "Verbind jouw Crazyflie",
+   "tekst": "Iedere cursusset heeft een zichtbaar setnummer. Iedere Crazyflie heeft ook een eigen, vooraf ingesteld radio-adres. het Panel gebruikt het setregister om de juiste drone te herkennen. Je hoeft geen adressen, kanalen of firmware-instellingen te wijzigen.\n\n1. Controleer of jouw Crazyflie normaal is opgestart.\n2. Vergelijk het setnummer op de drone met het setnummer in het Panel.\n3. Controleer of jouw drone beschikbaar is en maak verbinding met jouw eigen set.\n4. Controleer de verbindingsstatus en radio-LED bij M4.\n\nAndere drones kunnen zichtbaar zijn, maar je werkt alleen met jouw eigen toegewezen drone. Is die niet beschikbaar of klopt het nummer niet? Vraag de docent om hulp en selecteer niet zomaar een andere drone.\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-drones-verbonden.png",
+     "alt": "Het Panel: de kaart van een drone in de lijst met drones, met beschikbaarheid en verbinding (simulatie)"
+    }
+   ],
+   "event": "assigned_drone_connected",
+   "veilig_doorgaan": true,
+   "meter": [
+    "status",
+    "link"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [
+    {
+     "tekst": "Klik op de grote knop bij Drones en kijk of er een kaart verschijnt. Gebruik alleen de drone met jouw nummer.",
+     "na_s": 20,
+     "doel": "verbind_knop"
+    }
+   ]
+  },
+  {
+   "id": "stap-12",
+   "kind": "automatisch",
+   "titel": "Controleer de verbinding en telemetry",
+   "tekst": "Nu de verbinding werkt, kunnen we voor het eerst zien wat de Crazyflie zelf meet. Deze gegevens worden als telemetry naar de cursuscomputer verstuurd. Sommige waarden komen rechtstreeks uit sensoren, andere waarden worden door de flight controller berekend.\n\nOpen de telemetryweergave van jouw drone in het Panel. Zoek de volgende informatie:\n\n- **Battery status:** laat zien hoe het met de accuvoeding van de Crazyflie gaat. Bij gebruik zie je dat de spanning kan veranderen.\n- **Link quality:** een indicatie van de kwaliteit van de radioverbinding, meestal weergegeven als percentage. Dit is geen afstandsmeting.\n- **Connection status:** geeft aan of de client verbonden is met de Crazyflie.\n- **Attitude:** de oriëntatie van de drone, oftewel hoe hij gekanteld of gedraaid is.\n\n#### De stand van de Crazyflie bekijken\n\nDe stand van een drone wordt vaak beschreven met drie begrippen: roll, pitch en yaw. Deze geven aan om welke as de drone draait.\n\n- **Roll:** zijwaarts kantelen, naar links of rechts.\n- **Pitch:** naar voren of achteren kantelen.\n- **Yaw:** draaien om de verticale as, waardoor de voorkant een andere richting op wijst.\n\nVoor deze test mogen de motoren niet geactiveerd worden. Voer de bewegingstest alleen uit met verwijderde propellers.\n\nKantel de Crazyflie rustig een klein stukje naar voren en daarna opzij. Kijk op het scherm welke gegevens veranderen. Zet de drone terug op de tafel en kijk opnieuw naar de weergave.\n\nJe kunt de beweging dus op het scherm volgen zonder dat de drone vliegt. In volgende lessen gaan we deze informatie ook vanuit Python gebruiken.\n\n---",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/paneel-meting-leeg.png",
+     "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+    }
+   ],
+   "event": "telemetry_received",
+   "veilig_doorgaan": true,
+   "meter": [
+    "telemetry_age",
+    "vbat",
+    "link",
+    "roll",
+    "pitch",
+    "yaw"
+   ],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "verbinding-checkpoint",
+   "kind": "checklist",
+   "titel": "Checkpoint - Verbinding",
+   "tekst": "Je hebt nu de hele keten getest: de Crazyflie, de radio en de software op de cursuscomputer. Het is belangrijk dat niet alleen de verbinding tot stand komt, maar ook dat de informatie daadwerkelijk wordt bijgewerkt.\n\nControleer:\n\nWerkt iets niet? Probeer eerst vast te stellen of het probleem bij de drone, de Crazyradio of de software zit. Gebruik daarvoor onderdeel 17 of vraag de docent om hulp. Ga nog niet vliegen.\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [
+    "radio_count",
+    "status",
+    "vbat",
+    "link",
+    "roll",
+    "pitch"
+   ],
+   "items": [
+    "de Crazyflie is normaal opgestart en de sensoren zijn gekalibreerd",
+    "de Crazyradio wordt herkend door de cursuscomputer",
+    "het Panel is geopend",
+    "jouw eigen genummerde Crazyflie is beschikbaar",
+    "je bent verbonden met de juiste Crazyflie",
+    "de radio-LED bij M4 reageert",
+    "batterijstatus en link quality zijn zichtbaar",
+    "de attitudeweergave verandert wanneer de drone veilig wordt bewogen"
+   ],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "opdracht",
+   "kind": "uitleg",
+   "titel": "Opdracht",
+   "tekst": "Tot nu toe heb je alle stappen met uitleg doorlopen. Nu ga je zelfstandig de verbinding met de Crazyflie opnieuw opzetten. Het doel is niet om de drone opnieuw uit elkaar te halen, maar om te controleren of je weet wat je nodig hebt om hem veilig te gebruiken.\n\nVerbreek de verbinding in het Panel, schakel de Crazyflie uit en koppel de accu los. Laat de hardware in de veilige testconfiguratie waarin deze zich nu bevindt.\n\nDoorloop daarna de volgende stappen:\n\n```text\nHardware controleren\n↓\nAccu aansluiten\n↓\nCrazyflie inschakelen\n↓\nStartup en kalibratie controleren\n↓\nCrazyradio aansluiten\n↓\nhet Panel openen\n↓\nEigen setnummer controleren\n↓\nVerbinding maken\n↓\nTelemetry controleren\n```\n\n### Succescriteria\n\nDe opdracht is geslaagd wanneer:\n\n- je kunt uitleggen of de hardware veilig is opgebouwd\n- de drone normaal opstart en kalibreert\n- je zelfstandig verbinding kunt maken met jouw Crazyflie\n- je batterijstatus, link quality en attitude kunt aanwijzen\n- je kunt uitleggen hoe je de voor- en achterkant herkent\n\n---",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

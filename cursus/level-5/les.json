@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "lesson_id": "level-5",
+ "titel": "A to B",
+ "missie": "",
+ "steps": [
+  {
+   "id": "setup",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Begrijp de opstelling (5 min)",
+   "tekst": "Teken bekende omweg en states.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "conditions",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Kies met meerdere voorwaarden (7 min)",
+   "tekst": "Test voorwaarden en ontbrekende data.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "states",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Deel de missie op (7 min)",
+   "tekst": "Lees starter en doorloop states.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "test",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Test en vergelijk (6 min)",
+   "tekst": "Test normale en geblokkeerde route.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "mission",
+   "kind": "uitleg",
+   "titel": "Core Mission - A to B (10 min)",
+   "tekst": "Pas regel aan, bereik B in sim en test afbreken.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "choose",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Kies links of rechts",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  },
+  {
+   "id": "two",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Two Obstacles",
+   "tekst": "",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": []
+  }
+ ]
+}

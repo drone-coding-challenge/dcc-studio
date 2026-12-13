@@ -1,0 +1,72 @@
+/* Zijpaneel "Les". Alleen variabelen uit theme.css: donker en licht volgen vanzelf. */
+/* Eén breedte voor het paneel, de marge van de inhoud en de plek die Buzz vrijlaat (web/buzz-panel.js leest de echte breedte) */
+:root { --les-w: 380px; }
+.cur { position: fixed; top: calc(var(--topbar-h) + var(--accu-h, 0px)); right: 0; bottom: 0; width: var(--les-w); max-width: 100vw; z-index: 50; display: flex; flex-direction: column;
+       background: var(--panel); color: var(--text); border-left: 1px solid var(--border); }
+.cur.hidden { display: none; }
+/* Open vanaf ongeveer 1100 px: de hoofdinhoud krijgt rechts evenveel marge, zodat niets erachter verdwijnt. Daaronder ligt het paneel eroverheen. */
+@media (min-width: 1100px) { body.les-open #view-panel, body.les-open #view-scripts { margin-right: var(--les-w); } }
+.cur-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.cur-title { font-size: var(--fs-14); font-weight: 600; }
+.cur-badge { flex: 1; font-size: var(--fs-11); color: var(--muted); text-align: right; }
+.cur-top { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.cur-rail { display: flex; flex-wrap: wrap; gap: 6px; }
+.cur-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid var(--border-strong); background: none; color: var(--on-accent); font-size: 9px; line-height: 1; cursor: pointer; }
+.cur-dot:hover:not(:disabled) { border-color: var(--text); }
+.cur-dot:disabled { opacity: .4; cursor: default; }
+.cur-dot.current { box-shadow: 0 0 0 2px var(--accent-line); }
+.cur-dot.done { background: var(--ok); border-color: var(--ok); }
+.cur-dot.skipped { border-style: dashed; }
+.cur-main { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; overflow-anchor: none; }
+.cur-card { display: flex; flex-direction: column; gap: 10px; }
+.cur-card h2 { margin: 0; font-size: var(--fs-14); }
+.cur-text { font-size: var(--fs-13); line-height: 1.5; }
+.cur-text p, .cur-text ul, .cur-text h4 { margin: 0 0 6px; }
+.cur-text hr { border: 0; border-top: 1px solid var(--border-strong); margin: 8px 0; }
+.cur-text code { font-family: var(--mono); background: var(--panel-2); padding: 0 4px; border-radius: var(--r-6); }
+.cur-media { max-width: 100%; border: 1px solid var(--border); border-radius: var(--r-6); background: var(--bg); }
+.cur-checks { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-13); }
+.cur-hints { font-size: var(--fs-12); color: var(--muted); }
+.cur-meter { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 10px; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-6); font-family: var(--mono); font-size: var(--fs-11); }
+.cur-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cur-state { font-size: var(--fs-12); color: var(--muted); min-height: 1.2em; }
+.cur-auto { font-size: var(--fs-12); color: var(--muted); }
+.cur-msg { margin: 0; font-size: var(--fs-12); color: var(--warn-text); min-height: 0; }
+.cur-empty { padding: 16px; font-size: var(--fs-13); }
+.cur-list { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.cur-les { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cur-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-6); padding: 8px 10px; cursor: pointer; font-family: var(--font); }
+.cur-row:hover { background: var(--hover); border-color: var(--border-strong); }
+.cur-num { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--accent); color: var(--on-accent); font-size: var(--fs-10); font-weight: 600; line-height: 1.1; }
+.cur-rowbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.cur-rowtitle { font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cur-track { display: block; height: 3px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.cur-fill { height: 100%; width: 0; background: var(--ok); }
+.cur-count { flex: none; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.cur-media { cursor: zoom-in; }
+.cur-zoom { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: var(--bg); padding: 24px; cursor: zoom-out; }
+.cur-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: default; border-radius: var(--r-6); }
+.cur-zoom-x { position: absolute; top: 12px; right: 12px; cursor: pointer; }
+.cur-tip { margin: 0; padding: 8px 10px; font-size: var(--fs-12); color: var(--text); background: var(--panel-2); border: 1px solid var(--accent-line); border-radius: var(--r-6); cursor: pointer; }
+.cur-doel { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Visuele feedback: het vinkje groeit even, en een afgeronde les laat het paneel kort oplichten */
+@keyframes cur-pop { 0% { transform: scale(1); } 45% { transform: scale(1.6); } 100% { transform: scale(1); } }
+@keyframes cur-fin { 0% { box-shadow: inset 0 0 0 0 var(--accent); } 35% { box-shadow: inset 0 0 0 3px var(--accent); } 100% { box-shadow: inset 0 0 0 0 var(--accent); } }
+.cur-dot.pop { animation: cur-pop .5s ease-out; }
+.cur-tick { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: var(--ok); color: var(--on-accent); font-size: 11px; line-height: 1; vertical-align: middle; }
+.cur-tick.skipped { background: none; border: 1px dashed var(--border-strong); color: var(--muted); }
+.cur-tick.hidden { display: none; }
+.cur-tick.pop { animation: cur-pop .5s ease-out; }
+.cur-count.cur-klaar { color: var(--ok); font-weight: 700; }
+.cur-resume { align-self: flex-start; }
+.cur-close { min-width: 60%; padding: 10px 16px; font-size: var(--fs-14); font-weight: 700; }
+.cur-close:not(:disabled) { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
+.cur.cur-fin { animation: cur-fin 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .cur-dot.pop, .cur-tick.pop, .cur.cur-fin { animation: none; } }
+
+/* Waarschuwing voor een lege accu: een band onder de bovenbalk, boven alle tabbladen */
+.accu-warn { position: relative; z-index: 45; display: flex; flex-direction: column; }
+.accu-row { display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-size: var(--fs-13); color: var(--text); background: var(--panel); border-bottom: 3px solid var(--warn); border-left: 6px solid var(--warn); }
+.accu-row.empty { border-bottom-color: var(--err); border-left-color: var(--err); background: var(--err-a12); }
+.accu-text { flex: 1; }

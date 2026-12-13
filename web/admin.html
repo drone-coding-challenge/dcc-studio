@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Crazyfly Coding</title>
+  <link rel="icon" href="data:,">
+  <script src="/web/theme.js"></script>
+  <link rel="stylesheet" href="/web/theme.css">
+  <link rel="stylesheet" href="/web/style.css">
+  <link rel="stylesheet" href="/web/admin.css">
+</head>
+<body>
+<div class="adm">
+  <header class="adm-top">
+    <a id="back" class="btn btn-ghost" href="/">← Terug naar het panel</a>
+    <b>Admin</b>
+    <span id="version-text" class="muted small mono"></span>
+    <div id="drone-status" class="drone-status" aria-label="Status van de drones"></div>
+    <span class="grow-1"></span>
+    <button id="theme-toggle" class="btn btn-ghost theme-toggle" title="Licht of donker">◐</button>
+    <button id="logout" class="btn btn-sm hidden">Uitloggen</button>
+  </header>
+
+  <main class="adm-main">
+    <!-- inloggen of eerste wachtwoord kiezen -->
+    <section id="auth" class="card narrow hidden">
+      <h2 id="auth-title">Inloggen</h2>
+      <p id="auth-note" class="muted"></p>
+      <form id="auth-form">
+        <label class="f"><span>Wachtwoord</span><input id="auth-pw" type="password" autocomplete="current-password"></label>
+        <label class="f hidden" id="auth-pw2-row"><span>Herhaal wachtwoord</span><input id="auth-pw2" type="password" autocomplete="new-password"></label>
+        <div id="auth-error" class="errors hidden"></div>
+        <button class="btn btn-primary" id="auth-btn">Inloggen</button>
+      </form>
+    </section>
+
+    <div id="panels" class="hidden">
+      <nav class="tabs" role="tablist" aria-label="Onderdelen van Admin">
+        <button id="tabbtn-algemeen" class="tab active" role="tab" aria-selected="true" data-tab="algemeen">Algemeen</button>
+        <button id="tabbtn-buzz" class="tab" role="tab" aria-selected="false" data-tab="buzz">Buzz</button>
+      </nav>
+      <div id="tab-algemeen" role="tabpanel">
+      <section class="card">
+        <h2>Handleiding</h2>
+        <p class="muted">De knop <i>Handleiding</i> bovenin het paneel opent deze pagina. Standaard is dat de eigen handleiding (<span class="mono">/handleiding/</span>, werkt zonder internet). Een webadres mag ook.</p>
+        <label class="f"><span>Adres</span><input id="manual_url" spellcheck="false" placeholder="/handleiding/"></label>
+      </section>
+
+      <section class="card">
+        <h2>Functies</h2>
+        <div class="f row">
+          <span>Mapping (missie en live kaart)</span>
+          <button id="mapping_enabled" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="muted small">Aan: in het paneel verschijnen de missie (kamer in kaart brengen) en de live kaart.</p>
+        <div class="f row">
+          <span>Meerdere drones gebruiken</span>
+          <button id="multi_drone" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="muted small">Uit: het paneel werkt met één drone. Aan: twee of meer drones (tot 9; kiezen met de toetsen 1 t/m 9). Uitzetten kan pas als de extra drones zijn losgekoppeld; hun instellingen blijven bewaard.</p>
+        <div class="f row">
+          <span>Opstijgen op IMU (Flow deck pas vanaf 15 cm)</span>
+          <button id="takeoff_imu" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="muted small">Uit (standaard): de drone stijgt op met het Flow deck aan. Aan: de eerste 15 cm alleen met de IMU en de hoogtemeter, voor vloeren of licht waarbij het Flow deck op de grond te weinig ziet. Daarbij kan de drone wel meer wegdrijven.</p>
+      </section>
+
+      <section class="card">
+        <h2>Grenzen voor studenten</h2>
+        <p class="muted">Studenten stellen deze waarden zelf in (Instellingen en de schuifjes in het paneel), maar nooit voorbij het plafond hieronder. De maximale hoogte kan nooit boven 1,2 m, wat je hier ook invult.</p>
+        <div class="grid2">
+          <label class="f"><span>Maximale hoogte, plafond (m, hoogstens 1.2)</span><input id="limit_max_height" type="number" min="0.3" max="1.2" step="0.05"></label>
+          <label class="f"><span>Maximale snelheid, plafond (m/s, hoogstens 1.0)</span><input id="limit_max_speed" type="number" min="0.05" max="1" step="0.05"></label>
+          <label class="f"><span>Afstand tot een obstakel, kleinste waarde (m, minstens 0.15)</span><input id="limit_obstacle_min" type="number" min="0.15" max="1" step="0.05"></label>
+          <label class="f"><span>Automatisch landen onder, laagste waarde (V, minstens 3.0)</span><input id="limit_battery_min" type="number" min="3" max="3.8" step="0.05"></label>
+          <label class="f"><span>Opstijgen vanaf, laagste waarde (V, minstens 3.3)</span><input id="limit_battery_takeoff_min" type="number" min="3.3" max="4.2" step="0.05"></label>
+        </div>
+        <p class="muted small">Zet je een plafond lager dan wat een student al had ingesteld, dan zakt die waarde automatisch mee.</p>
+      </section>
+
+      <section class="card">
+        <h2>Drone-verbinding</h2>
+        <p class="muted">Het radio-adres bestaat uit het nummer van de Crazyradio (0 is de eerste die je insteekt, 1 de tweede), het kanaal, de snelheid en het adres van de drone.
+          Wijzigen kan alleen als alle drones op de grond staan.</p>
+        <div id="drones"></div>
+        <div id="drones-msg" class="msg hidden"></div>
+        <button id="save-drones" class="btn btn-sm">Radio-adressen opslaan</button>
+      </section>
+
+      <section class="card">
+        <h2>Systeem</h2>
+        <div class="grid2">
+          <label class="f"><span>Luister op adres <em>(herstart nodig)</em></span><input id="bind_host" spellcheck="false"></label>
+          <label class="f"><span>Poort <em>(herstart nodig)</em></span><input id="port" type="number" min="1" max="65535"></label>
+          <label class="f"><span>Map met scripts</span><input id="scripts_dir" spellcheck="false"></label>
+          <label class="f"><span>Maximale scripttijd (s, 0 = onbeperkt)</span><input id="script_max_seconds" type="number" min="0"></label>
+        </div>
+        <div class="f row"><span>Browser automatisch openen bij starten</span>
+          <button id="auto_open_browser" class="switch" role="switch" aria-checked="false"><i></i></button></div>
+        <div class="f row"><span>Browser in volledig scherm (stoppen met F11)</span>
+          <button id="fullscreen" class="switch" role="switch" aria-checked="false"><i></i></button></div>
+        <div class="f row"><span>Schoon starten na opstarten laptop (wist instellingen, vluchten en eigen scripts)</span>
+          <button id="clean_start" class="switch" role="switch" aria-checked="false"><i></i></button></div>
+        <p class="muted small">Staat het adres op 127.0.0.1, dan is het panel alleen bereikbaar vanaf deze computer. Wil je erbij vanaf een andere pc, zet het dan op 0.0.0.0. Scripts kunnen dan door iedereen met toegang worden uitgevoerd, dus doe dat alleen op een netwerk dat je vertrouwt.</p>
+      </section>
+
+      <div class="savebar">
+        <div id="save-msg" class="msg hidden"></div>
+        <button id="save" class="btn btn-primary">Instellingen opslaan</button>
+      </div>
+
+      <section class="card" id="pw-card">
+        <h2>Wachtwoord wijzigen</h2>
+        <p id="pw-fixed" class="muted small" hidden>Het wachtwoord is centraal ingesteld en kan hier niet worden gewijzigd.</p>
+        <p id="pw-managed" class="muted small" hidden>Dit wachtwoord geldt voor alle laptops. Na het wijzigen kopieer je het bestand <span class="mono">deploy/admin_preset.json</span> naar de andere laptops en start je het paneel daar opnieuw (<span class="mono">sudo systemctl restart crazyfly-coding</span>).</p>
+        <div id="pw-form">
+        <div class="grid2">
+          <label class="f"><span>Huidig wachtwoord</span><input id="pw-old" type="password" autocomplete="current-password"></label>
+          <label class="f"><span>Nieuw wachtwoord (minstens 8 tekens)</span><input id="pw-new" type="password" autocomplete="new-password"></label>
+        </div>
+        <div id="pw-msg" class="msg hidden"></div>
+        <button id="pw-save" class="btn btn-sm">Wachtwoord wijzigen</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Wissen, bijwerken en uitzetten</h2>
+        <p class="muted">Voor het einde van de les. Haalt de nieuwste versie van GitHub op, wist alle instellingen, eerdere vluchten en
+          eigen scripts van deze laptop en zet de laptop daarna uit. Het admin-wachtwoord en de standaard scripts blijven.
+          Lukt het ophalen niet (bijvoorbeeld zonder internet), dan wordt er niets gewist en kun je kiezen om toch te wissen en uit te zetten.
+          Drones moeten op de grond staan.</p>
+        <div id="refresh-msg" class="msg hidden"></div>
+        <div class="btn-row">
+          <button id="refresh" class="btn btn-danger btn-sm">Wissen, bijwerken en uitzetten</button>
+          <button id="refresh-offline" class="btn btn-sm hidden">Toch wissen en uitzetten (zonder bijwerken)</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Paneel afsluiten</h2>
+        <p class="muted">Sluit het hele paneel af. Dit kan alleen hier. Drones moeten op de grond staan.
+          Opnieuw starten kan met het icoon op het bureaublad.</p>
+        <div id="shutdown-msg" class="msg hidden"></div>
+        <button id="shutdown" class="btn btn-danger btn-sm">Paneel afsluiten</button>
+      </section>
+      </div>
+      <div id="tab-buzz" role="tabpanel" class="hidden">
+      <section class="card">
+        <h2>Buzz</h2>
+        <div class="f row">
+          <span>Buzz aan</span>
+          <button id="buzz_enabled" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="muted small">Buzz zweeft over het paneel. Studenten klikken op hem en stellen een vraag. Hij is een los onderdeel (map <span class="mono">external/</span>, installeren met <span class="mono">bash tools/buzz_installeren.sh</span>); het paneel werkt ook zonder hem.</p>
+        <div class="btn-row-inline">
+          <button id="buzz-check" class="btn btn-sm">Controleren</button>
+          <span id="buzz-check-result" class="small"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Karakter en hulp</h2>
+        <div class="grid2">
+          <label class="f"><span>Karakter van Buzz</span><select id="buzz_preset"><option value="balanced">Gebalanceerd</option><option value="calm">Rustig</option><option value="playful">Speels</option></select></label>
+          <label class="f"><span>Hoever Buzz mag helpen <em>(0 = alleen vragen stellen, 5 = bijna het antwoord)</em></span><input id="buzz_hint_level" type="number" min="0" max="5"></label>
+        </div>
+        <p class="muted small">Het karakter bepaalt hoe vaak en hoe groot Buzz beweegt en hoe hij praat. Buzz krijgt de vraag, de les of het onderdeel waar de student is, de console, de foutmeldingen, de status van de drone en zijn eerdere hints mee. Het script en de geselecteerde regels gaan alleen mee als de student dat bij de vraag aanvinkt. Buzz geeft alleen tekst terug en voert niets uit.</p>
+      </section>
+
+      <section class="card">
+        <h2>Gedrag van het figuurtje</h2>
+        <div class="f row">
+          <span>Reageert op de muis en is te verslepen</span>
+          <button id="buzz_reactions" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Zeldzame verrassingen en "Welkom terug"</span>
+          <button id="buzz_surprises" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Doet zelf scenes (dansje, kiekeboe, eureka en meer)</span>
+          <button id="buzz_autonomous" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Kijkt naar de muis</span>
+          <button id="buzz_follow_cursor" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Knippert met zijn ogen</span>
+          <button id="buzz_blink" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Zwaait en zegt hoi bij het openen van het paneel</span>
+          <button id="buzz_welcome" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Mag uit zichzelf iets zeggen (bij fouten en als een script klaar is)</span>
+          <button id="buzz_ev_talk" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="grid2">
+          <label class="f"><span>Hoe vaak hij zelf iets doet <em>(0 = nooit, 1 = normaal, 2 = vaak)</em></span><input id="buzz_activity" type="number" min="0" max="2" step="0.1"></label>
+          <label class="f"><span>Hoe groot zijn bewegingen zijn <em>(0 tot 1,5)</em></span><input id="buzz_motion" type="number" min="0" max="1.5" step="0.1"></label>
+          <label class="f"><span>Seconden tussen twee keer praten uit zichzelf</span><input id="buzz_talk_gap" type="number" min="10" max="3600" step="10"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Uiterlijk en beweging</h2>
+        <div class="grid2">
+          <label class="f"><span>Grootte <em>(0,4 tot 1,25)</em></span><input id="buzz_scale" type="number" min="0.4" max="1.25" step="0.05"></label>
+          <label class="f"><span>Kanteling in graden <em>(-14 tot 14)</em></span><input id="buzz_tilt" type="number" min="-14" max="14" step="1"></label>
+          <label class="f"><span>Zweefsnelheid <em>(0 tot 3)</em></span><input id="buzz_hover_speed" type="number" min="0" max="3" step="0.1"></label>
+          <label class="f"><span>Zweefhoogte in pixels <em>(0 tot 12)</em></span><input id="buzz_hover_amplitude" type="number" min="0" max="12" step="0.5"></label>
+          <label class="f"><span>Rotorsnelheid <em>(0 tot 5)</em></span><input id="buzz_rotor_speed" type="number" min="0" max="5" step="0.05"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Geluid</h2>
+        <div class="f row">
+          <span>Geluid aan <em>(de browser start geluid pas na een klik op de pagina)</em></span>
+          <button id="buzz_sound" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Geluidjes bij scenes en gebeurtenissen (confetti, fout, drone verbonden)</span>
+          <button id="buzz_sound_cues" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="grid2">
+          <label class="f"><span>Stem</span><select id="buzz_sound_voice"><option value="blips">Blipjes (vrolijk, geen taal)</option><option value="speech">Voorleesstem van de browser</option></select></label>
+          <label class="f"><span>Volume <em>(0 tot 1)</em></span><input id="buzz_sound_volume" type="number" min="0" max="1" step="0.05"></label>
+          <label class="f"><span>Toonhoogte <em>(0,5 tot 2)</em></span><input id="buzz_sound_pitch" type="number" min="0.5" max="2" step="0.1"></label>
+        </div>
+        <div class="row"><button id="buzz-sound-test" class="btn btn-sm" type="button">Geluid testen</button><span class="muted small">Speelt een geluidje met het volume en de toonhoogte hierboven.</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Wat Buzz doet bij gebeurtenissen</h2>
+        <div class="f row">
+          <span>Script start: gedachtewolkje</span>
+          <button id="buzz_ev_start" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Script klaar: confetti over het scherm en een feestje</span>
+          <button id="buzz_ev_ok" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Fout in de console: uitroeptekens en hulp aanbieden</span>
+          <button id="buzz_ev_error" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Script gestopt: rookwolkjes</span>
+          <button id="buzz_ev_stop" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Drone verbonden: vonken</span>
+          <button id="buzz_ev_drone" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Drone geland: wakker worden en sterretjes</span>
+          <button id="buzz_ev_landed" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="f row">
+          <span>Te veel heen en weer slepen: duizelig</span>
+          <button id="buzz_ev_dizzy" class="switch" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="muted small">Tijdens het vliegen is Buzz altijd stil.</p>
+      </section>
+
+      <section class="card">
+        <h2>Scenes</h2>
+        <div class="grid2">
+          <label class="f"><span>Kortste wachttijd tussen scenes in seconden <em>(0 = volgens karakter)</em></span><input id="buzz_scene_min" type="number" min="0" max="3600" step="5"></label>
+          <label class="f"><span>Langste wachttijd in seconden <em>(0 = volgens karakter)</em></span><input id="buzz_scene_max" type="number" min="0" max="3600" step="5"></label>
+        </div>
+        <p class="muted small">Kans per scene: laat leeg voor de standaard, zet op 0 om een scene uit te zetten, hoger betekent vaker.</p>
+        <input id="buzz_scene_weights" type="hidden">
+        <div id="scene-table" class="scene-table"><span class="muted small">De scenes verschijnen hier zodra Buzz geïnstalleerd en aan is.</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Taalmodel</h2>
+        <div class="grid2">
+          <label class="f"><span>Bron van de antwoorden</span><select id="buzz_provider"><option value="ollama">Ollama (taalmodel)</option><option value="mock">Vaste antwoorden (testen zonder model)</option></select></label>
+          <label class="f"><span>Model in Ollama</span><input id="buzz_model" spellcheck="false" placeholder="qwen3.5:2b"></label>
+          <label class="f"><span>Adres van Ollama</span><input id="buzz_ollama_url" spellcheck="false"></label>
+          <label class="f"><span>Poort van het brein <em>(herstart nodig)</em></span><input id="buzz_port" type="number" min="1024" max="65535"></label>
+        </div>
+        <p class="muted small">Antwoorden komen van een taalmodel in Ollama op deze laptop, zonder internet. Een antwoord kan 10 tot 30 seconden duren. Model installeren: <span class="mono">ollama pull qwen3.5:2b</span>.</p>
+      </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module" src="/web/admin.js"></script>
+</body>
+</html>

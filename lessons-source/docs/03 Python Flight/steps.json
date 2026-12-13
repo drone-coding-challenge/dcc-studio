@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-2",
+  "core_mission": "Fly a Square",
+  "estimated_minutes": 40,
+  "steps": [
+    {
+      "id": "flow",
+      "heading": "Stap 1 - Van drie instructies naar je eerste programma (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Voorspel volgorde, wijzig wachttijd en probeer de flow.",
+      "visualization": "flow",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan volgorde uitleggen; fysieke vlucht apart bevestigd."
+      },
+      "coach": {
+        "hints": [
+          "Welke instructie komt na opstijgen?",
+          "Kijk naar de waarde tussen de haakjes bij wait."
+        ],
+        "reflection": "Wat verandert wel en niet bij een langere wachttijd?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "variables",
+      "heading": "Stap 2 - Geef een waarde een naam (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Wijzig variabele en lees console.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan waarde en naam onderscheiden."
+      },
+      "coach": {
+        "hints": [
+          "Welke regel geeft de variabele een waarde?",
+          "Gebruik print om de waarde te bekijken."
+        ],
+        "reflection": "Waarom is een naam handiger dan hetzelfde getal meerdere keren?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "directions",
+      "heading": "Stap 3 - Beweeg vooruit, achteruit, links en rechts (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Voorspel een beweging en pas afstand aan.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan richtingen aan neus koppelen."
+      },
+      "coach": {
+        "hints": [
+          "Waar wijst de neus?",
+          "Is het argument een afstand of een snelheid?"
+        ],
+        "reflection": "Welke beweging verandert alleen de positie?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "vectors",
+      "heading": "Stap 4 - Schuin vliegen met twee snelheden (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Experimenteer met tekens en twee snelheidscomponenten.",
+      "visualization": "vectors",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan gecombineerde richting voorspellen."
+      },
+      "coach": {
+        "hints": [
+          "Zet eerst een component op nul.",
+          "Verander slechts één teken."
+        ],
+        "reflection": "Waarom is de resultante schuin?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "yaw",
+      "heading": "Stap 5 - Draaien en opnieuw vooruit (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Draai neus en voorspel voorwaartse beweging.",
+      "visualization": "yaw",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan body-frame en wereldrichting onderscheiden."
+      },
+      "coach": {
+        "hints": [
+          "Welke richting wijst de neus na de draai?",
+          "Vooruit volgt de neus, niet de schermrand."
+        ],
+        "reflection": "Wat is het verschil tussen draaien en zijwaarts bewegen?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "square",
+      "heading": "13. Core Mission - Fly a Square (11 min inclusief checkpoint)",
+      "estimated_minutes": 11,
+      "activity": "Ontwerp vier zijden, simuleer, fysieke test indien vrijgegeven.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vier zijden en verklaarde volgorde; sim/hardware afzonderlijk."
+      },
+      "coach": {
+        "hints": [
+          "Welke vier richtingen heb je geleerd?",
+          "Welke afstand hoort bij iedere zijde?",
+          "Teken eerst de route en vergelijk eindpunten."
+        ],
+        "reflection": "Waarom kan de echte drone afwijken?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "circle",
+      "heading": "Extra Challenge - Fly a Circle",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Welke twee bewegingen vinden tegelijkertijd plaats?"
+        ]
+      }
+    },
+    {
+      "id": "figure-eight",
+      "heading": "Advanced Challenge - Fly a Figure Eight",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Wat moet omkeren tussen de twee cirkels?"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+Sjabloon nieuw issue: #NNN | Titel | Status: open  -  Doel: ...  |  Scope: ...  |  Klaar als: ...  |  Test: ...
+
+#001 | Buzz (AI-assistent) ontbreekt | Status: open
+Omschrijving: De README meldt dat Buzz er tijdelijk niet in zit en later wordt toegevoegd. De code (gui/buzz.py, api-routes, web/buzz-*.js) en tools/buzz_installeren.sh verwijzen er wel naar, maar het onderdeel zelf staat niet in external/.
+Bestand: README.md (kopje "Buzz, de AI-assistent"), gui/buzz.py, tools/buzz_installeren.sh
+
+#002 | Vaste drone per laptop ontbreekt | Status: open
+Omschrijving: Een laptop kan nog geen vaste drone krijgen; README en code noemen dit als later te maken.
+Bestand: config.py (regel 26), README.md (kopje "Drone zoeken en verbinden")
+
+#003 | Nog niet getest met echte drones | Status: open
+Omschrijving: README zegt dat alles in simulatie is getest; de eerste echte vlucht moet nog met één drone en 30 s vliegtijd.
+Bestand: README.md (kopje "Grenzen"/vlieginstructies)
+
+#004 | Richting van de neus in het 3D-model niet gecontroleerd | Status: open
+Omschrijving: README zegt dat PITCH_SIGN op -1 moet als de neus de verkeerde kant op kantelt; dit is nog niet met een echte drone gecontroleerd.
+Bestand: web/drone3d.js (regel 10), README.md
+
+#005 | Installatie en updates wijzen naar de originele repository | Status: klaar
+Omschrijving: nieuwe_laptop.sh, laptop_bijwerken.sh en README gebruiken de URL van het originele project (github.com/BasDijkstra1/CrazyflieDroneCoding) en de mapnaam crazyflie_mapping; voor het nieuwe project moeten die worden aangepast. README bevat ook de placeholder <adres-van-de-repository>.
+Bestand: README.md, nieuwe_laptop.sh, laptop_bijwerken.sh
+
+#006 | Geen LICENSE-bestand | Status: open
+Omschrijving: Er staat geen LICENSE of NOTICE in het project; de licentie van het originele project en van web/vendor (three.js) is niet vastgelegd.
+Bestand: (root), web/vendor/three.module.js
+Let op: de repository is publiek terwijl het originele project geen LICENSE heeft.
+
+#007 | Officieel Saxion-logobestand toevoegen in de topbalk | Status: open
+Omschrijving: De plek voor het logo (.logo-slot, met vrije ruimte rondom) staat klaar maar is leeg. Zet het officiële bestand in assets/shared/logos/saxion/, laat het tonen in de plek en zorg dat de server die map levert (gui/server.py serveert nu alleen /web/ en /data/).
+Bestand: web/index.html, web/admin.html, web/theme.css, gui/server.py, assets/shared/logos/saxion/
+
+#008 | Kleuren voor de assen X/Y/Z bepalen | Status: open
+Omschrijving: De gids legt de kleuren van X, Y en Z niet vast. De huidige rood/groen/blauw (AXIS_COLORS) botst met de rollen stop en veilig; kies kleuren zodra een scherm ze toont en leg ze vast in theme.css.
+Bestand: web/charts.js (regel 4), web/theme.css
+
+#009 | Cursus: gebeurtenisnamen met * en opmerkingen te valideren door docent | Status: open
+Omschrijving: Tabblad Les (0.5) gebruikt voorgestelde gebeurtenisnamen (gui/lesson_events.py) en drempels (2 s stabiel, 10 s doorgaan); de docent moet ze bevestigen. lessons-source/ en cursus/ staan in .gitignore tot de docent toestemming geeft.
+Bestand: gui/lesson_events.py, gui/cursus.py, web/cursus.js, tools/maak_cursus.py
+
+#010 | Plaatsaanduidingen zoals [AFBEELDING TOEVOEGEN: ...] zichtbaar in de lessen | Status: klaar (0.6.3)
+Omschrijving: De bron van de docent bevat plaatsaanduidingen die in het Les-paneel zichtbaar waren. maak_cursus.py filtert ze nu weg en check_lessen.py faalt als er een overblijft.
+Bestand: tools/maak_cursus.py, tools/check_lessen.py
+
+#011 | Losse --- onder "Controleer:" wordt niet als lijn getoond | Status: klaar (0.9.2)
+Omschrijving: In de lestekst (Markdown) staat soms een losse regel --- onder "Controleer:"; het Les-paneel toont die niet als horizontale lijn.
+Bestand: web/cursus.js (markdown), cursus/*/les.json
+
+#012 | test_browser.py en tools/maak_handleiding_plaatjes.py gebruiken de oude lesknoppen | Status: klaar (0.9.2)
+Omschrijving: Ze zoeken .les-card, #les-prev, #les-count en #les-list, die sinds 0.5.2 uit het tabblad Scripts zijn. Vervang door een test van het Les-paneel.
+Bestand: test_browser.py, tools/maak_handleiding_plaatjes.py
+
+#013 | In Scripts staat nog de tekst "De lessen staan in lessen/" | Status: klaar (0.9.2)
+Omschrijving: Een tekst in het tabblad Scripts verwijst nog naar de oude lessenfunctie.
+Bestand: web/index.html, web/scripts.js
+
+#014 | test_panel.py en test_browser.py falen deels op Windows | Status: open
+Doel: Uitzoeken of de fouten "noodstop stopt het script direct", "paneel stopt netjes (afsluitcode 0)" en de time-out op #deck-ring (nepdrone verbinden) alleen door Windows komen.
+Scope: alleen testen en meten; geen codewijziging zonder overleg.
+Klaar als: dezelfde tests draaien op een Ubuntu-laptop en de uitkomst is vastgelegd.
+Test: python test_panel.py en python test_browser.py op Ubuntu.
+
+#015 | Shellcheck en Buzz-tests niet uitgevoerd | Status: open
+Doel: shellcheck draaien op alle .sh-bestanden en de Buzz-tests in test_browser.py laten lopen.
+Scope: alleen controleren (shellcheck is hier niet geinstalleerd, external/dcc-buzz ontbreekt).
+Klaar als: shellcheck geeft geen fouten of de meldingen staan in dit bestand; Buzz-tests draaien met Buzz geinstalleerd.
+Test: shellcheck *.sh tools/*.sh; python test_browser.py met Buzz.
+
+#016 | update.sh: gedrag bij lokale wijzigingen in cursus/ | Status: open
+Doel: Beslissen of lokale wijzigingen in gevolgde bestanden (zoals cursus/) bij een update bewust overschreven mogen worden.
+Scope: ontwerpkeuze; update.sh gebruikt "git checkout -f -B" voor een eerste update. data/ staat in .gitignore en blijft staan.
+Klaar als: de keuze is besloten en in de handleiding vermeld.
+Test: update.sh op een laptop met een gewijzigd cursus/-bestand.
+
+#017 | "Supervisor not defined" bij armen (0.9.7) | Status: open
+Doel: Armen werkt op alle cflib-versies.
+Scope: cf_script.arm/arm_cf/_cf_request probeert cf.supervisor en dan cf.platform; gui/drone_link.py en alle standaardscripts gebruiken dit.
+Klaar als: de fout is op de laptop waar hij optrad niet meer te zien.
+Test: oorzaak niet bewezen (de simulator heeft beide objecten, de fout is niet nagebootst). Opnieuw testen op een laptop waar het gebeurde: verbinden, armen, script 02.
+
+#018 | FOUTMELDINGEN.md: oorzaak voor oude meldingen (0.9.7) | Status: open
+Doel: Kolom oorzaak invullen voor de meldingen die al op main stonden.
+Scope: FOUTMELDINGEN.md sectie 3 heeft alleen locatie en tekst; oorzaak staat alleen bij de nieuwe meldingen.
+Klaar als: elke regel een oorzaak heeft.
+Test: nalezen.
+
+#019 | test_alles: xbox_controller_via_usb faalt op Windows (0.9.7) | Status: open
+Doel: Controleren of de test slaagt op Ubuntu.
+Scope: de test gebruikt os.mkfifo en het paneel os.killpg (ScriptRunner._kill_group); beide bestaan niet op Windows, dus ook "controllerknop start en stopt het open script" faalt daar. Geen codefout op Ubuntu.
+Klaar als: de test slaagt op Ubuntu.
+Test: python test_alles.py op de Ubuntu-pc.
+
+#020 | Handmatig testen van de 0.9.7-wijzigingen | Status: open
+Doel: De punten uit FOUTMELDINGEN.md sectie 4 met een echte drone afgaan (landen bij Stop, balk Opnieuw verbinden, Resource busy, Laden/Vol).
+Scope: alleen testen.
+Klaar als: alle punten afgevinkt.
+Test: zie FOUTMELDINGEN.md sectie 4.
+
+#021 | Virtuele vlucht met controller (0.9.8) | Status: open
+Doel: Virtuele vlucht met controller: tutorial volgen in een virtuele omgeving. Tijdens de virtuele vlucht mag de echte drone NOOIT aan gaan (harde blokkade op motor- en vliegcommando's naar de radio).
+Scope: de stap "Oefen roll, pitch, yaw en thrust" (axis-trainer) is uit level 1 gehaald omdat er geen virtuele drone is.
+Klaar als: virtuele omgeving bestaat en de blokkade op radiocommando's is getest.
+Test: virtuele vlucht starten met een echte drone aan; geen enkel motor- of vliegcommando bereikt de radio.
+
+#022 | Handmatig testen lesstof 0.9.8 | Status: open
+Doel: in het Les-paneel controleren: (1) lijst begint met Les 1 = Fly en toont geen Build and Connect; (2) oude voortgang van level 1 is er nog; (3) stap "Oefen de noodstop" blijft staan tot je op Noodstop drukt (hardware en --sim), een eerdere noodstop telt niet mee; (4) handleiding hoofdstuk 1 toont de aan/uit-knop en "Decks monteren".
+Scope: alleen testen.
+Klaar als: alle vier gezien.
+Test: zie Doel.
+
+#023 | Handmatig testen Les-paneel 0.9.9 (--sim) | Status: open
+Doel: controleren: (1) elke les opent bij stap 1, ook met voortgang; (2) knop "Verder bij stap X" bovenaan de kaart gaat naar de eerste open stap en verdwijnt als je er bent; (3) na herladen opent de lessenlijst, niet de laatste les; (4) groen vinkje bij de titel en in het bolletje, met animatie bij afronden en zonder bij terugkijken, voor checklist, automatische stap (usb/verbinden/noodstop) en uitleg na Volgende; (5) laatste stap: grote knop "Les afsluiten", grijs met "Nog X stappen open" + knop naar de eerste open stap; na klikken confetti, Buzz feest (in dock alleen confetti), geluid, na 2 s terug naar de lijst met ✓ bij de les; (6) lessenlijst: ✓ bij voltooide les, "3 van 12" bij halve; (7) verbinding weg in een eerdere stap: paneel gaat terug naar die stap, nooit vooruit.
+Scope: alleen testen; niet in een browser bekeken.
+Klaar als: alle zeven gezien.
+Test: python start_interface.py --sim, Les-paneel openen.
+
+#024 | Handmatig testen 0.9.10 | Status: open
+Doel: (1) lessen noemen "de app", geen oude appnaam (Les-paneel doorlezen: eerste les, noodstop-stap, accustap); (2) /admin: inloggen met het vaste wachtwoord lukt op een laptop met een oud eigen wachtwoord; (3) Admin-pagina toont "centraal ingesteld en kan hier niet worden gewijzigd" en geen wijzigformulier; (4) met deploy/admin_preset.json geldt het preset-wachtwoord.
+Scope: alleen testen.
+Klaar als: alle vier gezien.
+Test: python start_interface.py, /admin.
+
+#025 | Handmatig testen statusbalk en dronekaart 0.9.11 | Status: klaar
+Doel: in --sim en met een echte drone: (1) label per drone in de bovenbalk in Panel, Scripts, Les, Handleiding, Instellingen en op /admin; (2) kleuren kloppen met de tabel in de samenvatting (storingen nadoen met de keuzelijst "Storing nadoen…": crash, accu, verbinding); (3) hover en klik geven één zin plus handleidinglink; (4) "Script actief" tijdens Uitvoeren met een echte drone; (5) Scripts linksonder: kaart per drone, 2-3 regels logboek dat meescrolt tenzij je omhoog scrolt, "In gebruik door script" tijdens een script; (6) meerdere drones: kaarten onder elkaar, scrollbaar.
+Afgehandeld in 0.9.11: niet gearmd is groen OK; alleen als armen echt niet kan is het rood.
+Scope: alleen testen; niet in een browser bekeken.
+Klaar als: alles gezien.
+Test: python start_interface.py --sim.

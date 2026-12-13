@@ -1,0 +1,31 @@
+{
+ "_uitleg": "Eigen hints per stap, sleutel 'les/stap-id' (bijvoorbeeld level-1/usb). Elke hint: tekst, na_s (seconden), doel (naam uit HINT_DOELEN in gui/lesson_events.py). Ze komen vóór de standaardhints. Daarna: python tools/maak_cursus.py.",
+ "level-0/stap-10": [
+  {
+   "tekst": "Zie je op de Crazyradio een lampje branden? Steek hem anders opnieuw in de usb-poort, het liefst direct in de laptop en niet via een hub.",
+   "na_s": 20,
+   "doel": "zoek_knop"
+  }
+ ],
+ "level-0/stap-11": [
+  {
+   "tekst": "Klik op de grote knop bij Drones en kijk of er een kaart verschijnt. Gebruik alleen de drone met jouw nummer.",
+   "na_s": 20,
+   "doel": "verbind_knop"
+  }
+ ],
+ "level-1/usb": [
+  {
+   "tekst": "Zie je op de Crazyradio een lampje branden? Steek hem anders opnieuw in de usb-poort, het liefst direct in de laptop en niet via een hub.",
+   "na_s": 20,
+   "doel": "zoek_knop"
+  }
+ ],
+ "level-1/connect": [
+  {
+   "tekst": "Zet de drone aan en wacht tot de lampjes knipperen. Klik dan op Zoeken en kijk bij Drones of er een kaart verschijnt.",
+   "na_s": 20,
+   "doel": "zoek_knop"
+  }
+ ]
+}

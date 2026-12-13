@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "level-5",
+  "core_mission": "A to B",
+  "estimated_minutes": 35,
+  "steps": [
+    {
+      "id": "setup",
+      "heading": "Stap 1 - Begrijp de opstelling (5 min)",
+      "estimated_minutes": 5,
+      "activity": "Teken bekende omweg en states.",
+      "visualization": "states",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan route en stopmoment aanwijzen."
+      },
+      "coach": {
+        "hints": [
+          "Waar moet de robot stoppen?",
+          "Is er een bevestigde omweg?"
+        ],
+        "reflection": "Wat is het verschil tussen doel en route?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "conditions",
+      "heading": "Stap 2 - Kies met meerdere voorwaarden (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Test voorwaarden en ontbrekende data.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan elif en and/or uitleggen."
+      },
+      "coach": {
+        "hints": [
+          "Welke voorwaarde wordt eerst bekeken?",
+          "Wanneer zijn beide voorwaarden waar?"
+        ],
+        "reflection": "Waarom is een vrije zijmeting niet genoeg?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "states",
+      "heading": "Stap 3 - Deel de missie op (7 min)",
+      "estimated_minutes": 7,
+      "activity": "Lees starter en doorloop states.",
+      "visualization": "states",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan overgang en afbreekroute herkennen."
+      },
+      "coach": {
+        "hints": [
+          "Welke state komt na detectie?",
+          "Wat moet gelden om door te gaan?"
+        ],
+        "reflection": "Waarom splits je de missie op?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "test",
+      "heading": "Stap 4 - Test en vergelijk (6 min)",
+      "estimated_minutes": 6,
+      "activity": "Test normale en geblokkeerde route.",
+      "visualization": "states",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kan normale uitkomst en stop verklaren."
+      },
+      "coach": {
+        "hints": [
+          "In welke state blijft de robot staan?",
+          "Is stoppen hier een fout of gewenst gedrag?"
+        ],
+        "reflection": "Wat kan fysiek afwijken?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "mission",
+      "heading": "13. Core Mission - A to B (10 min)",
+      "estimated_minutes": 10,
+      "activity": "Pas regel aan, bereik B in sim en test afbreken.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Normaal geval en stopgeval; hardware apart."
+      },
+      "coach": {
+        "hints": [
+          "Welke regel wil je wijzigen?",
+          "Test eerst met geblokkeerde route."
+        ],
+        "reflection": "Hoe weet de robot wanneer hij de missie vervolgt?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "choose",
+      "heading": "Extra Challenge - Kies links of rechts",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Zijn er twee bevestigde routes of alleen twee meetwaarden?"
+        ]
+      }
+    },
+    {
+      "id": "two",
+      "heading": "Advanced Challenge - Two Obstacles",
+      "required": false,
+      "coach": {
+        "hints": [
+          "Wanneer mag de robot terug naar de vorige state?"
+        ]
+      }
+    }
+  ]
+}
