@@ -55,7 +55,12 @@ async def handle_command(hub, ws, msg):
                 hub.log(explain(e), "error")
         threading.Thread(target=run, daemon=True, name=getattr(func, "__name__", "actie")).start()
 
-    if kind == "hold_height" and drone:
+    if kind == "tutorial_usb":
+        attempt = hub.set_usb_attempt(ws, msg.get("active") is True)
+        await ws.send_json({"type": "tutorial_usb", "request": msg.get("request"), **attempt})
+    elif hub.gamepad.usb_training_active() and kind in ("move", "takeoff", "arm", "hold_height"):
+        return   # ook de controllerfallback uit andere browservensters blijft geblokkeerd
+    elif kind == "hold_height" and drone:
         drone.set_hold_height(bool(msg.get("on")))
     elif kind == "tour":
         hub.gamepad.set_tour(bool(msg.get("active")))      # tijdens de rondleiding doet de controller niets met de drone
@@ -189,6 +194,7 @@ async def websocket(request):
                 except Exception as e:
                     hub.log(f"Commando mislukt. {explain(e)}", "error")
     finally:
+        hub.set_usb_attempt(ws, False)
         hub.clients.discard(ws)
         if not hub.clients:
             hub.gamepad.set_tour(False)          # rondleiding weg met de browser; de controller wacht nog tot alles los is

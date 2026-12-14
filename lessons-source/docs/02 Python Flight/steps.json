@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "lesson_id": "lesson-2",
+  "core_mission": "Fly a Square",
+  "estimated_minutes": 40,
+  "screen_time_total_minutes": 40,
+  "notes": "Streefbudget, geen deadline. De ui_notes en checkpoint.criteria beschrijven gewenste automatische of handmatige beoordeling; type manual blijft voorlopig conform bestaande metadata totdat een runtime-contract is afgesproken. Optionele schermen volgen op de kernmissie vóór afsluiting. Studio beslist over veiligheid en echte hardware.",
+  "steps": [
+    {
+      "id": "goals",
+      "heading": "1. Doel van deze les",
+      "estimated_minutes": 0.5,
+      "activity": "Welkom! In Les 1 bestuurde je zelf de Crazyflie. Nu gaat jouw code dat doen.",
+      "ui_notes": "Titel, missie en drie doelen. Volgende vrij beschikbaar.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vrije uitleg"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "mission",
+      "heading": "2. Wat ga je maken?",
+      "estimated_minutes": 0.5,
+      "activity": "Je maakt eerst een programma van drie regels. Daarna leer je de bewegingen die je al met de controller hebt geoefend, één voor één in Python te programmeren. Uiteindelijk vliegt je Crazyflie een vierkant dat je zelf hebt geprogrammeerd.",
+      "ui_notes": "Korte visuele route: code → simulator → echte drone → vierkant. Laat de virtuele Crazyflie en het pad zien, niet de uiteindelijke oplossing.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vrije uitleg"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "equipment",
+      "heading": "3. Benodigdheden",
+      "estimated_minutes": 0.5,
+      "activity": "- Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.\n- Crazyradio 2.0, cursuslaptop met DCC Studio en gevalideerde cursusrelease.\n- Een gecontroleerde speelmat en vrijgegeven vlieggebied, als je fysiek vliegt.",
+      "ui_notes": "Compacte hardwarekaartjes uit bestaande referentiebibliotheek. Hergebruik actuele USB-/setstatus uit Les 1. Zonder hardware expliciet sim-only; geen fysieke voltooiing.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vrije uitleg; hardwarestatus afzonderlijk"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "safety",
+      "heading": "4. Safety check",
+      "estimated_minutes": 1,
+      "activity": "Een programma kan de drone laten bewegen terwijl je niet aan de sticks zit. Daarom controleer je de drone en de ruimte opnieuw vóór echte vlucht. Kijk tijdens een vlucht naar de drone, niet alleen naar het scherm.",
+      "ui_notes": "Hergebruik Les 1 checklist en actuele preflightcomponent. Fysieke checks niet automatisch aanvinken. Bij sim-only toon duidelijk dat fysieke checks nog niet uitgevoerd zijn; alleen virtuele oefeningen vrijgeven. Noodstop en normale landing onafhankelijk bereikbaar; geen verouderde Les 1-vrijgave overnemen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Handmatige veiligheid; sim-only afzonderlijk"
+      },
+      "checklist": [
+        "Propellers, prop guards, Flow deck v2 en accu zijn gecontroleerd.",
+        "Ik gebruik uitsluitend mijn eigen toegewezen drone en het vrijgegeven vlieggebied.",
+        "De mat ligt vlak, er is voldoende licht en de zone is vrij.",
+        "Ik ken de normale landing en de onafhankelijke noodstop uit Les 1."
+      ],
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "target",
+      "heading": "5. Simulator of echte drone?",
+      "estimated_minutes": 1,
+      "activity": "In Studio kies je waar je jouw programma wilt uitvoeren.",
+      "ui_notes": "Doelselector bij Run, prominent label en aparte status. Simulator standaard. Bevestig werkelijk gekozen simulatorbackend; geen automatische Run of hardwarewisseling. Houd resultaten gescheiden.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: simdoel geselecteerd en gereed"
+      },
+      "coach": {
+        "hints": [
+          "Welke omgeving kun je gebruiken zonder dat de motoren draaien?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "editor",
+      "heading": "6. Maak kennis met Python Studio",
+      "estimated_minutes": 1,
+      "activity": "Python Studio is de plek waar je code schrijft en uitvoert.",
+      "ui_notes": "Begeleide spotlight op editor, Run/Stop, console, simulator en doelkeuze. Easy Mode zichtbaar; geen imports of templateboilerplate in leerlinggedeelte. Open eerste voorbeeld na bewuste studentactie; bevestig zichtbare editor en simdoel. Geen automatische overschrijving van bestaande code.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: juiste editor en eerste oefening geopend"
+      },
+      "coach": {
+        "hints": [
+          "Waar zie je wat Python vertelt als een programma niet werkt?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "concepts",
+      "heading": "7. Nieuwe Python- en roboticaconcepten",
+      "estimated_minutes": 0.5,
+      "activity": "Vandaag maak je kennis met:",
+      "ui_notes": "Compact begrippenoverzicht; geen losse theoriequiz of verplichte programmeercursus vooraf.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vrije uitleg"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "flow",
+      "heading": "8. Drie regels, één vlucht",
+      "estimated_minutes": 2,
+      "activity": "Bekijk je eerste programma:",
+      "visualization": "flow",
+      "ui_notes": "Hergebruik flowvisualisatie; markeer actieve regel en instructiekaart, hoogte-tijddiagram met constante horizontale positie. Laat leerling zelf de drie stappen doorlopen; nog geen echte code-uitvoering vanuit visualisatie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: drie instructies in volgorde doorlopen"
+      },
+      "coach": {
+        "hints": [
+          "Welke regel komt als eerste?",
+          "Wat gebeurt er na wait?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "first-run",
+      "heading": "9. Voer je eerste programma uit",
+      "estimated_minutes": 2,
+      "activity": "Open het voorbeeld met de drie regels in de editor. Controleer of Simulator als uitvoerdoel is geselecteerd en klik op Run.",
+      "ui_notes": "Toon de actieve Python-regel voor zover betrouwbare runnerinstrumentatie mogelijk is; naast editor hoogtegrafiek en simstatus. Beoordeel uitgevoerde functie-events én simtoestand en tijd tussen bevestigde takeoff en landing. Niet alleen aanwezigheid van tekst of run-finished. Stop/afbreken houdt voortgang onvoltooid. Geen echte motoractie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: geldige simrun met takeoff, wachttijd en landing"
+      },
+      "progress_items": [
+        "Programma bewust gestart",
+        "Virtuele drone opgestegen",
+        "Ongeveer drie seconden gewacht",
+        "Gecontroleerd geland en programma beëindigd"
+      ],
+      "coach": {
+        "hints": [
+          "Controleer het gekozen uitvoerdoel.",
+          "Kijk welke instructie als laatste wordt uitgevoerd."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "functions",
+      "heading": "10. Functies en argumenten",
+      "estimated_minutes": 1,
+      "activity": "Een functie is een stukje gedrag met een naam. Met `take_off()` vraag je de drone om op te stijgen. De haakjes horen bij de functieaanroep.",
+      "ui_notes": "Markeer functienaam, haakjes, argument en eenheid in een interactieve codekaart. Tooltip vanuit gevalideerde SDK-signature; geen imports tonen. Geen theoretische definities van eigen functies vereist.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Vrije uitleg"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "wait-change",
+      "heading": "11. Verander de wachttijd",
+      "estimated_minutes": 2,
+      "activity": "Je drone wacht nu drie seconden. Pas het programma aan zodat hij vijf seconden blijft hoveren.",
+      "ui_notes": "Bewaar de vorige code en runversie. Live analyse kan de leerling wijzen op het relevante argument, maar voltooiing pas na expliciete simrun met uitgevoerde duur en gemeten hoverinterval binnen gevalideerde tolerantie. Accepteer gelijkwaardige uitdrukkingen en variabelen. Fout/geen run: toon wat ontbreekt. Geen exacte regex-match of timer alleen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: gewijzigde semantische duur en succesvolle simrun"
+      },
+      "progress_items": [
+        "Wachttijd aangepast",
+        "Aangepaste code uitgevoerd",
+        "Vijf seconden hoveren",
+        "Gecontroleerd einde"
+      ],
+      "coach": {
+        "hints": [
+          "Welke functie bepaalt hoelang de drone wacht?",
+          "Kijk naar het getal tussen de haakjes."
+        ],
+        "reflection": "Wat verandert aan de vlucht en wat blijft hetzelfde?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "variables",
+      "heading": "12. Geef een waarde een naam",
+      "estimated_minutes": 2,
+      "activity": "Soms wil je een waarde op één plek kunnen aanpassen. Daarvoor gebruiken we een variabele.",
+      "ui_notes": "Toon voorbeeld als bewuste nieuwe oefening; bewaar vorige studentcode. Markeer de relatie tussen definitie en gebruik met pijl, niet alleen dezelfde tekst. Beoordeel relevante variabele/dataflow én werkelijk uitgevoerde wachttijd van vier seconden. Accepteer andere namen en equivalente berekeningen; niet een losse ongebruikte variabele.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: gebruikte variabele bepaalt uitgevoerde wachttijd"
+      },
+      "progress_items": [
+        "Variabele met nieuwe waarde gebruikt",
+        "Wachtinstructie gebruikt die waarde",
+        "Aangepaste vlucht getest"
+      ],
+      "coach": {
+        "hints": [
+          "Welke regel geeft de variabele een waarde?",
+          "Welke waarde gebruikt wait als flight_time verandert?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "console",
+      "heading": "13. Bekijk een waarde in de console",
+      "estimated_minutes": 1,
+      "activity": "Je kunt Python ook gebruiken zonder dat er iets vliegt. Met print laat je een waarde in de console zien.",
+      "ui_notes": "Open korte motorloze Python-oefening in aparte workspace/snapshot. Console laat werkelijke output zien; test gebruik van variabele en output van 6 in een nieuwe run. Accepteer equivalente naam of formulering met een herkenbare waarde; alleen print('6') zonder variabele voldoet niet aan dit specifieke leerdoel.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: variabele gebruikt, actuele console-uitvoer klopt"
+      },
+      "coach": {
+        "hints": [
+          "Wat staat er nu in de variabele?",
+          "Print de naam, niet de naam tussen aanhalingstekens."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "debug",
+      "heading": "14. Een fout maken hoort erbij",
+      "estimated_minutes": 1,
+      "activity": "Python moet kunnen begrijpen wat je schrijft. Bekijk deze kleine fout in een oefening zonder drone:",
+      "ui_notes": "Geïsoleerde motorloze oefening, geen dronebackend. Toon echte syntaxdiagnostic met regelmarkering en korte uitleg. Laat student corrigeren; volg de overgang van fout naar geldige run met betekenisvolle uitvoer. Geen verplicht expres fout uitvoeren op hardware.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: syntaxfout hersteld en correcte nieuwe run"
+      },
+      "coach": {
+        "hints": [
+          "Kijk naar de haakjes op de aangegeven regel.",
+          "Welke haak hoort bij de eerste haak?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "first-hardware",
+      "heading": "15. Je eerste echte Python-vlucht",
+      "estimated_minutes": 2,
+      "activity": "Je hebt nu gezien hoe een kort programma in de simulator werkt. Als je docent de echte vlucht vrijgeeft, probeer je het eenvoudige opstijgen, wachten en landen met je eigen Crazyflie. Gebruik een eerder getest kort programma, niet de oefening met de syntaxfout.",
+      "ui_notes": "Hergebruik Les 1 actuele preflight, toegewezen set en veiligheidschecks; toon exacte codeversie die als simrun is getest. Selecteer een bekende veilige korte oefening via studentactie, behoud alle workspaceversies. Geen automatische takeoff, geen aanpassing aan code om van backend te wisselen. Toon hardware vluchtstatus, actuele hoogte, interval, landing en motorstatus; fysieke waarneming apart. Als geen veilige vrijgave: expliciet sim-only, geen fysieke completion. Na run terug naar veilige toestand; simulator opnieuw bewust kiezen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Gemengd: gevalideerde hardware-uitvoering en handmatige bevestiging, of expliciete sim-only route"
+      },
+      "coach": {
+        "hints": [
+          "Is dit dezelfde code die je in de simulator hebt getest?",
+          "Is je eigen drone klaar en heeft de docent toestemming gegeven?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "directions",
+      "heading": "16. Vooruit vliegen",
+      "estimated_minutes": 2,
+      "activity": "In Les 1 duwde je een stick naar voren om te bewegen. Nu geef je een afstand mee aan een functie.",
+      "ui_notes": "Bovenaanzicht met neus, schaal en voorspeld doel; live gemeten pad na Run. Twee gesimuleerde uitvoeringen of één aantoonbaar aangepaste oefenrun, met forward-beweging van 0,3 m en veilige beëindiging. Voorbeelden zijn simwaarden, geen fysieke autorisatie. Beoordeel werkelijk afgelegde richting en afstand met tolerantie, niet alleen functienaam.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: gewijzigde afstand en gemeten voorwaartse beweging"
+      },
+      "coach": {
+        "hints": [
+          "Welke kant wijst de neus op?",
+          "Een halve meter schrijf je in Python met een punt."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "backward",
+      "heading": "17. Achteruit vliegen",
+      "estimated_minutes": 1,
+      "activity": "Met `backward(afstand)` beweeg je achteruit zonder te draaien. De neus wijst nog dezelfde kant op.",
+      "ui_notes": "Toon richtingpijl in beide richtingen en start-/eindpunt. Accepteer equivalente bewegingen; bevestig twee tegengestelde verplaatsingen met ongeveer gelijke afstand, geen verplichte exacte broncode. Bij fout toon ontbrekende richting.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: vooruit en achteruit, nabij startpunt, veilig beëindigd"
+      },
+      "coach": {
+        "hints": [
+          "Welke functie beweegt in de tegengestelde richting?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "lateral",
+      "heading": "18. Links en rechts vliegen",
+      "estimated_minutes": 2,
+      "activity": "Met `left(afstand)` en `right(afstand)` schuif je zijwaarts. De drone draait daarbij niet om zijn verticale as. Links en rechts zijn altijd gezien vanuit de neus van de drone.",
+      "ui_notes": "Zijwaartse pijl en live yaw-indicator. Check gemeten zijwaartse beweging in beide richtingen, ongeveer gelijkblijvende yaw en gecontroleerd einde. Voorwaartse beweging telt niet als zijwaartse; body-frame versus wereldframe correct verwerken.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: beide zijwaartse richtingen zonder bewuste yaw"
+      },
+      "coach": {
+        "hints": [
+          "Moet de drone draaien om opzij te bewegen?",
+          "Kijk naar de neus in het bovenaanzicht."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "direction-practice",
+      "heading": "19. Combineer de vier richtingen",
+      "estimated_minutes": 1,
+      "activity": "Je kent nu vier functies om de drone te verplaatsen. Maak een korte route waarin je minimaal één voorwaartse en één zijwaartse beweging gebruikt. Kies de volgorde zelf. Begin met opstijgen en eindig met landen.",
+      "ui_notes": "Herbruikbare checklist uit Les 1 met afzonderlijke gedragscriteria. Toon traject en begin-/eindpunt; geen voorbeeldoplossing voor de vierkantmissie. Accepteer meerdere routes.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: beide bewegingscomponenten in afzonderlijke stappen en gecontroleerd einde"
+      },
+      "progress_items": [
+        "Opstijgen",
+        "Voorwaartse beweging",
+        "Zijwaartse beweging",
+        "Landen"
+      ],
+      "coach": {
+        "hints": [
+          "Welke twee verschillende richtingen heb je nodig?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "speed",
+      "heading": "20. Afstand, snelheid en tijd",
+      "estimated_minutes": 1,
+      "activity": "Afstand vertelt hoe ver je gaat, snelheid hoe snel je beweegt en tijd hoelang.",
+      "ui_notes": "Kleine interactieve afstand-snelheid-tijdvisualisatie als Studio-requirement: twee sliders voor snelheid en duur, getekende pijl, berekende afstand. Laat student minimaal één van beide variëren en voorspelling bevestigen. Waarden uitsluitend didactisch; geen fysieke limieten.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: betekenisvolle variatie en juiste korte voorspelling"
+      },
+      "quiz": [
+        {
+          "question": "Een virtuele drone beweegt constant 0,2 m/s gedurende 2 seconden. Hoe ver komt hij ongeveer?",
+          "choices": [
+            "0,1 m",
+            "0,4 m",
+            "2,2 m"
+          ],
+          "correct_index": 1,
+          "feedback": "Bij constante snelheid is afstand snelheid maal tijd: 0,2 × 2 = 0,4 m."
+        }
+      ],
+      "coach": {
+        "hints": [
+          "Vermenigvuldig de snelheid met de tijd."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "vectors",
+      "heading": "21. Twee snelheden: vx en vy",
+      "estimated_minutes": 2,
+      "activity": "Net als bij een joystick kun je tegelijk vooruit en opzij sturen. We gebruiken daarvoor twee snelheidscomponenten.",
+      "visualization": "vectors",
+      "ui_notes": "Hergebruik vectorlab in Studio. Top-view Crazyflie, neus zichtbaar, vaste tekenconventie uit gevalideerde SDK, componentpijlen, resultante, numerieke waarden en eenheid. Controleer drie verschillende betekenisvolle situaties: één as, beide assen, teken omgekeerd; alleen sliderfocus telt niet. Geen code of motorcommando vanuit visualisatie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: drie vereiste vectorconfiguraties geprobeerd"
+      },
+      "coach": {
+        "hints": [
+          "Wat gebeurt er als één component nul is?",
+          "Keer alleen het teken van vy om."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "diagonal",
+      "heading": "22. Schuin vliegen met Python",
+      "estimated_minutes": 2,
+      "activity": "Met move geef je twee snelheden en een duur mee.",
+      "ui_notes": "Toon live vx/vy uit uitgevoerde SDK-opdracht en gemeten pad naast voorspelde vector. Check gelijktijdige componenten en richting, niet opeenvolgende orthogonale bewegingen. Vergelijk twee runversies; accepteer equivalente directe argumenten of variabelen. Geen fysieke test van iedere variant.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: correcte diagonale beweging en omgekeerde zijcomponent in nieuwe run"
+      },
+      "progress_items": [
+        "Beide snelheidscomponenten actief",
+        "Schuine beweging waargenomen",
+        "Teken gewijzigd, schuine richting omgekeerd",
+        "Gecontroleerd einde"
+      ],
+      "coach": {
+        "hints": [
+          "Welk teken hoort bij rechts in deze conventie?",
+          "Laat vx hetzelfde en verander vy."
+        ],
+        "reflection": "Waarom is schuin vliegen niet hetzelfde als eerst vooruit en daarna rechts?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "yaw",
+      "heading": "23. Draaien met yaw",
+      "estimated_minutes": 2,
+      "activity": "Yaw verandert de richting van de neus. Een draai van 90 graden is een kwartslag. Een draai van 360 graden is een volledige omwenteling.",
+      "visualization": "yaw",
+      "ui_notes": "Hergebruik yawlab met wereldassen en neusrichting, hoekmeter en links-/rechtsom label. Laat student twee richtingen in visualisatie proberen en in sim één geldige kwartslag uitvoeren. Check relatieve yaw met wraparound, positie ongeveer gelijk, gecontroleerd einde. Draaisnelheid blijft hostconfiguratie.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: visualisatie gebruikt en relatieve kwartslag bevestigd"
+      },
+      "coach": {
+        "hints": [
+          "Hoeveel graden is een kwartslag?",
+          "Welke functie draait linksom?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "yaw-move",
+      "heading": "24. Vooruit na een draai",
+      "estimated_minutes": 2,
+      "activity": "De richtingen van de drone draaien met zijn neus mee. De richting van de ruimte blijft hetzelfde. Dat noemen we het verschil tussen het droneframe (body-frame) en het wereldframe.",
+      "ui_notes": "Bovenaanzicht met wereldassen, beginoriëntatie, voorspelde pijl na draai en werkelijk simpad. Laat student richting kiezen vóór Run; beoordeel beide draaitakken en daaropvolgende body-frame voorwaartse beweging. Accepteer gelijkwaardige commando's, geen absolute schermrichting hardcoderen.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: beide verschillende eindrichtingen met correcte volgorde en gemeten gedrag"
+      },
+      "coach": {
+        "hints": [
+          "Welke kant wijst de neus na de draai?",
+          "Vooruit volgt de neus, niet de rand van het scherm."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "predict",
+      "heading": "25. Miniquiz - Begrijp je de bewegingen?",
+      "estimated_minutes": 1.5,
+      "activity": "Voorspel wat de code doet voordat je aan de eindopdracht begint. Kies per vraag één antwoord. Bij een fout krijg je uitleg en mag je opnieuw proberen.",
+      "ui_notes": "Zelfde quizcomponent als Les 1, 2–4 opties, één correct, directe uitleg en herkansing. Gate pas na alle juiste antwoorden. Quizresultaat geen hardwarevrijgave.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: vier vragen correct"
+      },
+      "quiz": [
+        {
+          "question": "Welke regel wordt als eerste uitgevoerd bij take_off(), wait(3), land()?",
+          "choices": [
+            "land()",
+            "take_off()",
+            "wait(3)"
+          ],
+          "correct_index": 1,
+          "feedback": "In dit eenvoudige programma voert Python de instructies van boven naar beneden uit."
+        },
+        {
+          "question": "flight_time = 5. Wat betekent wait(flight_time)?",
+          "choices": [
+            "Vijf seconden wachten.",
+            "Vijf meter vliegen.",
+            "Vijf graden draaien."
+          ],
+          "correct_index": 0,
+          "feedback": "Python gebruikt de waarde 5 van de variabele als duur in seconden."
+        },
+        {
+          "question": "Wat betekent vx = 0.2 en vy = -0.2 in onze droneconventie?",
+          "choices": [
+            "Schuin vooruit naar links.",
+            "Recht naar achteren.",
+            "Schuin vooruit naar rechts."
+          ],
+          "correct_index": 2,
+          "feedback": "Positieve vx is vooruit, negatieve vy is rechts."
+        },
+        {
+          "question": "Na een draai van 90 graden naar links geef je forward. Welke kant gaat de drone op?",
+          "choices": [
+            "De richting waarin zijn neus nu wijst.",
+            "Altijd de oorspronkelijke wereldrichting.",
+            "Hij blijft stil en draait nogmaals."
+          ],
+          "correct_index": 0,
+          "feedback": "Forward is relatief aan de actuele neus."
+        }
+      ],
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "square",
+      "heading": "26. Core Mission - Fly a Square",
+      "estimated_minutes": 5,
+      "activity": "Tijd om alles samen te brengen! Programmeer een klein vierkant waarbij je drone opstijgt, vier rechte zijden vliegt en weer ongeveer bij zijn startpunt landt. Houd voor de basis de neus in dezelfde richting.",
+      "ui_notes": "Hergebruik Les 1 voortgangslijst (open/bezig/behaald/onbekend), schaalbaar bovenaanzicht met startpunt, meetpad, geselecteerd doel. Geen volledige routecode vooraf. Toets werkelijk uitgevoerd traject: vier betekenisvolle rechte segmenten, opeenvolgende hoeken nabij 90 graden, gelijke zijdelengten binnen gevalideerde tolerantie, gesloten route, ongeveer gelijkblijvende yaw en veilige beëindiging. Accepteer rotatie van de hele route, beide richtingen en equivalente Python; vier functienamen of eindpunt alleen onvoldoende. Toon welk criterium nog ontbreekt. Hardware alleen na actuele preflight en expliciete bevestiging, met eigen tolerantie en docentobservatie voor botsingsvrijheid. Simresultaat apart. Reset alleen voortgang vanuit veilige eindstatus, behoud code tenzij expliciet reset. Confetti/Buzz na succes en veilige eindstatus, niet in vlucht.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Automatisch: gedragscriteria sim; fysieke proef apart handmatig/telemetry bevestigd"
+      },
+      "progress_items": [
+        "Gecontroleerd opstijgen",
+        "Vier opeenvolgende rechte zijden",
+        "Aangrenzende zijden ongeveer haaks en even lang",
+        "Ongeveer terug bij startpunt",
+        "Oriëntatie blijft ongeveer gelijk",
+        "Gecontroleerd landen en programma klaar"
+      ],
+      "coach": {
+        "hints": [
+          "Welke vier bewegingen ken je al?",
+          "Hoe zorg je ervoor dat alle zijden even lang zijn?",
+          "Teken het pad en kijk waar je eindigt."
+        ],
+        "reflection": "Waarom levert jouw route een vierkant op?",
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "result",
+      "heading": "30. Resultaat en volgende les",
+      "estimated_minutes": 0.5,
+      "activity": "Je hebt nu voor het eerst met Python een drone bestuurd. Je weet hoe instructies na elkaar worden uitgevoerd, hoe je een waarde verandert en hoe je bewegingen combineert.",
+      "ui_notes": "Toon kernresultaten, expliciet overgeslagen onderdelen, sim- en fysieke status afzonderlijk, optionele resultaten en één reflectievraag. Volgende les na kernbeleid en veilige eindstatus; geen verplichte verdieping. Link naar Les 3. Bewaar studentcode voor naslag.",
+      "checkpoint": {
+        "type": "manual",
+        "criteria": "Kernstatus en veilige eindtoestand; sim-only apart"
+      },
+      "coach": {
+        "hints": [
+          "Lees de opdracht en voorspel wat de drone doet."
+        ],
+        "reflection": "Wat kan je programma nu wel, en wat weet het nog niet?",
+        "pause_during_flight": true
+      }
+    }
+  ],
+  "optional": [
+    {
+      "id": "experiments",
+      "heading": "27. Experimenteer (optioneel)",
+      "required": false,
+      "ui_notes": "Optionele oefenkaart; hergebruik runvergelijking en progressielijst. Check wijziging en meetbare uitkomst; reflectie handmatig. Sim-only standaard, overslaan zonder blokkade.",
+      "progress_items": [
+        "Eén parameter doelbewust veranderd",
+        "Voorspelling en uitkomst vergeleken"
+      ],
+      "coach": {
+        "hints": [
+          "Verander één waarde tegelijk."
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "circle",
+      "heading": "28. Extra Challenge - Fly a Circle (optioneel)",
+      "required": false,
+      "ui_notes": "Nieuw concept voor Studio: bovenaanzicht, sliders voor snelheid en yaw-rate, pad en neus/tangent. Combinatiebeweging is nog geen goedgekeurde API; geen verzonnen functienaam. Als gevalideerde simondersteuning beschikbaar is, beoordeel volledige lus, ongeveer constante draairichting, positieve voorwaartse component en geringe zijcomponent. Anders alleen conceptvisualisatie met expliciet conceptresultaat. Niet fysiek verplicht.",
+      "progress_items": [
+        "Voorwaartse en draaiende beweging gecombineerd",
+        "Cirkelvormige route onderzocht",
+        "Invloed van snelheid of draaiing verklaard"
+      ],
+      "coach": {
+        "hints": [
+          "Wat gebeurt er als je sneller draait bij dezelfde voorwaartse snelheid?"
+        ],
+        "pause_during_flight": true
+      }
+    },
+    {
+      "id": "figure-eight",
+      "heading": "29. Advanced Challenge - Fly a Figure Eight (optioneel)",
+      "required": false,
+      "ui_notes": "Optionele uitbreiding van cirkelvisualisatie: twee opeenvolgende segmenten met tegengestelde yaw-rate; geen hardwareopdracht. Simcriteria: twee betekenisvolle gesloten lussen met gedeelde kruising, voorwaartse component, geen bewuste zijwaartse beweging, veilige beëindiging. Niet alleen vorm van een willekeurige acht beoordelen. Zonder gevalideerde combinatie-API alleen conceptoefening. Geen POI of nieuwe programmeerconcepten verplicht.",
+      "progress_items": [
+        "Twee lussen met tegengestelde draaiing",
+        "Herkenbare kruising",
+        "Neus volgt vliegrichting",
+        "Gecontroleerd einde in simulator indien beschikbaar"
+      ],
+      "coach": {
+        "hints": [
+          "Welke beweging blijft hetzelfde tussen de twee cirkels?",
+          "Wat moet van teken veranderen?"
+        ],
+        "pause_during_flight": true
+      }
+    }
+  ]
+}

@@ -14,7 +14,6 @@ import json
 import os
 import re
 import shutil
-import tempfile
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +23,8 @@ from gui import lesson_events as ev  # noqa: E402
 SRC = os.path.join(ROOT, "lessons-source", "docs")
 ALT_SRC = os.path.join(ROOT, "lessen", "docs")
 OUT = os.path.join(ROOT, "cursus")
+COURSE_COMMIT = os.path.join(ROOT, "lessons-source", "COURSE_COMMIT")
+STUDENT_LESSONS = {f"lesson-{n}" for n in range(1, 7)}
 
 # Welke stap meet welke gebeurtenis, en welke stappen mogen vanzelf doorgaan (veilig: alleen kijken/lezen).
 LEVEL0_EVENTS = {
@@ -179,7 +180,7 @@ def level0(path, out_dir):
             "steps": steps}
 
 
-def from_steps_json(path, out_dir):
+def from_legacy_steps_json(path, out_dir):
     src_dir = os.path.dirname(path)
     d = json.load(open(path, encoding="utf-8"))
     steps = []
@@ -197,6 +198,88 @@ def from_steps_json(path, out_dir):
                           (s.get("coach") or {}).get("hints", [])))
     return {"schema_version": 1, "lesson_id": d["lesson_id"], "titel": d.get("core_mission", d["lesson_id"]),
             "missie": "", "steps": steps}
+
+
+HEADING = re.compile(r"^(#{2,6}) (.+)$")
+TUTORIAL_COMPONENTS = {"goals": "goals", "mission": "mission", "equipment": "equipment",
+                       "safety": "safety-checklist", "usb": "hardware-status"}
+
+
+def student_sections(text, wanted):
+    """Splits alleen studentinhoud. Lagere tussenkoppen en codeblokken blijven bij hun sectie."""
+    _, marker, student = text.partition("\n# Studentles\n")
+    if not marker:
+        raise ValueError("Kop '# Studentles' ontbreekt")
+    sections = {}
+    reference = []
+    current = reference
+    level = None
+    fence = None
+    for line in student.splitlines():
+        if line.startswith(("```", "~~~")):
+            if fence is None:
+                fence = line[:3]
+            elif line.strip() == fence:
+                fence = None
+            current.append(line)
+            continue
+        heading = HEADING.fullmatch(line) if fence is None else None
+        if heading:
+            title = heading[2].strip()
+            depth = len(heading[1])
+            if title in wanted:
+                if title in sections:
+                    raise ValueError(f"Dubbele kop in studentles: {title}")
+                current = sections[title] = []
+                level = depth
+                continue
+            if level is not None and depth <= level:
+                current, level = reference, None
+        current.append(line)
+    if missing := wanted - sections.keys():
+        raise ValueError(f"Koppen ontbreken in studentles: {sorted(missing)}")
+    return sections, reference
+
+
+def from_steps_json(path, out_dir):
+    src_dir = os.path.dirname(path)
+    with open(path, encoding="utf-8") as file:
+        source = json.load(file)
+    with open(os.path.join(src_dir, "README.md"), encoding="utf-8") as file:
+        markdown = file.read()
+    lid = source["lesson_id"]
+    screens = source["steps"] + source.get("optional", [])
+    if (len(screens) != len({s["id"] for s in screens})
+            or len(screens) != len({s["heading"] for s in screens})):
+        raise ValueError(f"{lid}: dubbele scherm-ID of Markdown-kop")
+    # In de bron staan optionele schermen apart. Ze horen vóór het afsluitscherm.
+    result = next((i for i, screen in enumerate(screens) if screen["id"] == "result"), None)
+    if result is not None:
+        screens.append(screens.pop(result))
+    sections, reference = student_sections(markdown, {s["heading"] for s in screens})
+    steps = []
+    for screen in screens:
+        sid = screen["id"]
+        component = TUTORIAL_COMPONENTS.get(sid, "reference") if lid == "lesson-1" else "reference"
+        items = screen["checklist"] if component == "safety-checklist" else []
+        lines = sections[screen["heading"]]
+        if items:
+            labels = [line[6:] for line in lines if line.startswith("- [ ] ")]
+            if labels != items:
+                raise ValueError(f"{lid}/{sid}: checklist verschilt tussen Markdown en metadata")
+            lines = [line for line in lines if not line.startswith("- [ ] ")]
+        body = re.sub(r"\n---\s*$", "", "\n".join(lines).strip()).strip()
+        body, media = media_of(src_dir, out_dir, body)
+        event = "tutorial_usb" if component == "hardware-status" else None
+        kind = "checklist" if items else "uitleg"
+        title = re.sub(r"^\d+\. ", "", screen["heading"])
+        rendered = step(sid, kind, title, "", media, event=event)
+        rendered.update(component=component, tekst=body, items=items)
+        steps.append(rendered)
+    reference_text, reference_media = media_of(src_dir, out_dir, "\n".join(reference).strip())
+    return {"schema_version": 1, "lesson_id": lid, "titel": markdown.splitlines()[0].removeprefix("# "),
+            "missie": source["core_mission"], "steps": steps,
+            "naslag": reference_text, "naslag_media": reference_media}
 
 
 def koppel_plaatjes(les, lid, out_dir):
@@ -217,29 +300,40 @@ def koppel_plaatjes(les, lid, out_dir):
 
 
 def main():
+    modern = os.path.isfile(COURSE_COMMIT)
+    if modern:
+        with open(COURSE_COMMIT, encoding="utf-8") as file:
+            commit = file.read().strip()
+        if not re.fullmatch(r"[a-f0-9]{40}", commit):
+            raise ValueError("COURSE_COMMIT moet de volledige SHA van DCC Course bevatten")
+        print(f"DCC Course {commit}")
     jobs = []
+    imported = set()
     for name in sorted(os.listdir(SRC)):
         folder = os.path.join(SRC, name)
         if os.path.isfile(os.path.join(folder, "steps.json")):
-            jobs.append((os.path.join(folder, "steps.json"), from_steps_json))
+            path = os.path.join(folder, "steps.json")
+            with open(path, encoding="utf-8") as file:
+                lid = json.load(file)["lesson_id"]
+            if lid in STUDENT_LESSONS and modern:
+                if lid in imported or not name.startswith(f"0{lid[-1]} "):
+                    raise ValueError(f"{lid}: dubbele vermelding of verkeerde bronmap")
+                imported.add(lid)
+                jobs.append((path, from_steps_json))
+            elif not modern and re.fullmatch(r"level-[1-6]", lid):
+                jobs.append((path, from_legacy_steps_json))
         elif name.startswith("01 ") and os.path.isfile(os.path.join(folder, "README.md")):
             jobs.append((os.path.join(folder, "README.md"), level0))
+    if modern and imported != STUDENT_LESSONS:
+        raise ValueError(f"Vastgezette lessen ontbreken: {sorted(STUDENT_LESSONS - imported)}")
     ids = {}
     for path, fn in jobs:
         lid = "level-0" if fn is level0 else json.load(open(path, encoding="utf-8"))["lesson_id"]
         out_dir = os.path.join(OUT, lid)
-        gen_dir, bewaard = os.path.join(out_dir, "media", "gen"), None
-        if os.path.isdir(gen_dir):                      # plaatjes uit de eigen app (tools/maak_lesplaatjes.py) blijven bestaan
-            bewaard = tempfile.mkdtemp(prefix="cf_gen_")
-            shutil.move(gen_dir, os.path.join(bewaard, "gen"))
-        shutil.rmtree(out_dir, ignore_errors=True)
-        os.makedirs(out_dir)
-        if bewaard:
-            os.makedirs(os.path.join(out_dir, "media"), exist_ok=True)
-            shutil.move(os.path.join(bewaard, "gen"), gen_dir)
-            shutil.rmtree(bewaard, ignore_errors=True)
+        os.makedirs(out_dir, exist_ok=True)   # behoud handmatig beheerde en gegenereerde media
         les = fn(path, out_dir)
-        les["titel"] = clean(les["titel"])
+        if fn is not from_steps_json:
+            les["titel"] = clean(les["titel"])
         # videos: alleen als de README ze noemt is niet nodig; kopieer wat er in assets/video staat
         for base in (os.path.dirname(path), os.path.join(ALT_SRC, os.path.basename(os.path.dirname(path)))):
             vdir = os.path.join(base, "assets", "video")
@@ -261,9 +355,11 @@ def main():
         for k in EIGEN:
             if k.split("/")[0] == lid and k.split("/", 1)[1] not in [st["id"] for st in les["steps"]]:
                 print(f"  let op: eigen hints voor onbekende stap {k}")
-        with open(os.path.join(out_dir, "les.json"), "w", encoding="utf-8", newline="\n") as f:
+        tmp = os.path.join(out_dir, "les.json.tmp")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(les, f, ensure_ascii=False, indent=1)
             f.write("\n")
+        os.replace(tmp, os.path.join(out_dir, "les.json"))
         ids[lid] = [s["id"] for s in les["steps"]]
         print(f"{lid}: {len(les['steps'])} stappen, {sum(1 for s in les['steps'] if s['event'])} automatisch")
     lock = os.path.join(OUT, "ids.lock")

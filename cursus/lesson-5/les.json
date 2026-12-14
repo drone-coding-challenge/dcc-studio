@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "lesson_id": "lesson-5",
+ "titel": "Les 5 - Obstacle Avoidance: A → B",
+ "missie": "A to B",
+ "steps": [
+  {
+   "id": "setup",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Begrijp de opstelling (5 min)",
+   "tekst": "```text\n      ┌──────── omweg ────────┐\n      │                       │\nA ─── STOP    [ OBSTAKEL ]    └── B\n```\n\nDe docent toont de voorbereide route. We gebruiken één obstakel en een bekende omweg in de basis. De robot moet reageren op het obstakel, niet blind op een vast moment draaien. Markeer de toestanden op papier.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "conditions",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Kies met meerdere voorwaarden (7 min)",
+   "tekst": "```python\n# Gewone Python, voorbeeldwaarden\nfront = 0.4\nleft = 0.9\nlimit = 0.5\n\nif front is None or left is None:\n    print(\"Onbekend - stop\")\nelif front <= limit and left > limit:\n    print(\"Stop en onderzoek omweg\")\nelif front <= limit:\n    print(\"Stop\")\nelse:\n    print(\"Vervolg\")\n```\n\nJe kunt dit ook openen als [offline Python-oefening](../../code/examples/lesson-05-route-choice.py), zonder drone.\n\nDe waarden zijn oefendata, geen vlieggrenzen. Probeer met `None` en met twee kleine afstanden. Welke regel wordt gekozen en waarom? Een vrije zijmeting is nog geen toestemming voor een daadwerkelijke omweg.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "states",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Deel de missie op (7 min)",
+   "tekst": "Open het door de docent vrijgegeven routevoorbeeld. Herken de functieaanroepen voor stoppen, korte bewegingen en landen. Wijs aan waar het programma controleert of het veilig kan doorgaan. De omweg en terugkeer naar de route zijn voorbereid; jij past een keuze of parameter in simulatie aan.\n\nGebruik de [routevisualisatie](../../interactives/lesson-lab.html#states) om de voortgang te voorspellen. De docent configureert de fysieke grenzen. De simulator laat ook zien wat er gebeurt bij onbekende metingen of een geblokkeerde omweg.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "test",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Test en vergelijk (6 min)",
+   "tekst": "Start de missie in simulatie. Controleer of de robot vóór het obstakel stopt, een geldige omweg volgt, daarna B bereikt en landt. Test ook een geblokkeerde route: het verwachte resultaat is veilig stoppen, niet koste wat kost B bereiken. Bespreek waarom een fysieke drone kan afwijken.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "mission",
+   "kind": "uitleg",
+   "titel": "Core Mission - A to B (10 min)",
+   "tekst": "Voer de voorbereide missie uit en pas zelf een beslisregel aan. Toon in simulatie dat een enkel obstakel wordt gedetecteerd, de omweg wordt gevolgd en de missie wordt hervat. Toon ook dat de missie afbreekt bij een geblokkeerde route. Voer maximaal één gecontroleerde fysieke proef uit als de docent deze vrijgeeft.\n\n**Geslaagd wanneer:** je kunt de keuze en volgorde verklaren, de simulator bereikt B in het normale geval en stopt in het geblokkeerde geval. De eventuele fysieke proef bereikt de afgesproken doelzone zonder contact en landt gecontroleerd; leg dit afzonderlijk vast.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "choose",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Kies links of rechts",
+   "tekst": "Vergelijk in de simulator twee geldige zijmetingen én de beschikbare, vooraf gecontroleerde routes. Laat het programma een passende keuze maken. Als geen route beschikbaar is, stop. Verander de testopstelling en controleer beide keuzes.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "two",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Two Obstacles",
+   "tekst": "Gebruik twee obstakels in de simulator. Bedenk wanneer de robot weer in de toestand 'vlieg naar doel' mag komen. Voeg een begrensde herhaling of extra state toe. Geen verplichte fysieke uitvoering of algemene routeplanner.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  }
+ ],
+ "naslag": "## 1. Doel van deze les\n\nNa deze les kun je:\n- meerdere voorwaarden gebruiken om tussen verschillende gedragingen te kiezen;\n- uitleggen hoe een robot een missie kan opdelen in kleine toestanden (states);\n- met een voorbereid programma een eenvoudig obstakel ontwijken en de route vervolgen.\n\n## 2. Wat ga je maken?\n\nIn Les 4 stopte je drone vóór een wand. Nu wil je hem ook leren dat stoppen niet altijd het einddoel is. Soms is er een andere route mogelijk. Je drone krijgt een doel: van A naar B, met één obstakel onderweg.\n\n## 3. Benodigdheden\n\nDe set uit Les 4, DCC Studio, een simulatoromgeving met één obstakel en een door de docent gecontroleerd vliegveld. Een voorbereide route en startcode zijn onderdeel van deze les; je schrijft geen algemene routeplanner.\n\n> **Ontwerpstatus:** de fysieke route en SDK zijn nog niet gevalideerd. De gewone Python hieronder kun je onafhankelijk oefenen. De opdracht op hardware gebruikt uitsluitend vrijgegeven startcode.\n\n## 4. Safety check\n\n- [ ] Eigen set, prop guards, sensoren en noodstop gecontroleerd.\n- [ ] Vliegveld en route gecontroleerd door docent; er zijn geen mensen in de vliegzone.\n- [ ] Het obstakel is niet te smal voor betrouwbare detectie; de zijroute is vooraf gecontroleerd.\n- [ ] Simulatie afgerond, apart akkoord voor hardware. Bij onzekerheid, ontbrekende data of een geblokkeerde route stopt het programma.\n\nEen enkele afstandsmeting naast de drone vertelt niet of de volledige zijroute vrij is. Gebruik de meting alleen als onderdeel van een vooraf gevalideerde missie. De basisopdracht is geen algemene garantie tegen botsingen.\n\n## 5. Nieuwe Python\n\n`elif` betekent: anders, als deze volgende voorwaarde klopt. Met `and` moeten beide voorwaarden waar zijn; met `or` is minstens één voldoende. Python controleert voorwaarden van boven naar beneden.\n\n```python\n# Gewone Python\nfront_clear = False\nleft_clear = True\n\nif front_clear:\n    print(\"Vooruit\")\nelif left_clear:\n    print(\"Onderzoek zijroute\")\nelse:\n    print(\"Stop\")\n```\n\nDeze booleans zijn didactische voorbeelden, geen werkelijk veiligheidsbewijs. Voorspel de uitvoer en verander één waarde.\n\n## 6. Nieuwe drone- en roboticaconcepten\n\nEen **state** is een toestand van de missie. De robot kan bijvoorbeeld vliegen, stoppen, wachten op een geldige keuze of landen. De combinatie van toestanden en voorwaarden heet een state machine.\n\n```text\nVLIEG NAAR DOEL\n       ↓ obstakel\nSTOP EN MEET\n       ↓ gevalideerde route beschikbaar\nKIES OMWEG\n       ↓\nVOLG BEPERKTE OMWEG\n       ↓\nVERVOLG MISSIE\n       ↓\nLAND\n```\n\nWanneer de route niet beschikbaar is of gegevens onbetrouwbaar worden, moet de missie kunnen stoppen. Je hoeft geen volledige state machine te schrijven; het doel is de structuur herkennen.\n\n## 7. Eerst voorspellen\n\nBekijk de [state-visualisatie](../../interactives/lesson-lab.html#states). Wat moet er gebeuren wanneer het obstakel wordt gedetecteerd? Wat gebeurt er als zowel links als rechts geen bevestigde route beschikbaar is?\n\n## 8. Lesmateriaal\n\n## 9. Checkpoint\n\n- [ ] Ik kan uitleggen wat `elif`, `and` en `or` doen.\n- [ ] Ik herken de toestanden van de missie.\n- [ ] Ik begrijp dat stoppen ook een geldige uitkomst is.\n\n## 10. Opdracht\n\nWijzig in de simulatie één routekeuze of parameter van het voorbereide voorbeeld. Voorspel wat dit doet met de missie. Toon vervolgens het normale geval en het geblokkeerde geval.\n\n## 11. Experimenteer\n\nWelke state zou je toevoegen als de robot niet zeker weet waar hij is? Bespreek het verschil tussen een route volgen en een algemene route plannen.\n\n## 12. Verdieping (optioneel)\n\n## 14. Resultaat\n\nJe drone kan zijn oorspronkelijke missie aanpassen aan informatie onderweg. Je begrijpt het verschil tussen een losse reactie en een reeks reacties die samen een doel bereiken.\n\n## 15. Check jezelf\n\n1. Wat is een state?\n2. Waarom kan een robot beter stoppen dan blind doorvliegen?\n3. Wanneer wordt een `elif`-regel uitgevoerd?\n\n## 16. Problemen oplossen\n\nControleer eerst de voorwaarden in een gewone Python-oefening. Bekijk de state waarin de missie stopt; vraag waarom de overgang niet wordt gemaakt. Bij fysieke afwijking: stop en raadpleeg de docent. Voeg specifieke praktijkproblemen pas na tests toe.\n\n## 17. Volgende les\n\nIn [Les 6 - Explore the Unknown](../06%20Explore%20the%20Unknown/README.md) combineer je sensorinformatie met positie om een kaart te maken.",
+ "naslag_media": []
+}

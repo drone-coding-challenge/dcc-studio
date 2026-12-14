@@ -125,3 +125,9 @@ Afgehandeld in 0.9.11: niet gearmd is groen OK; alleen als armen echt niet kan i
 Scope: alleen testen; niet in een browser bekeken.
 Klaar als: alles gezien.
 Test: python start_interface.py --sim.
+
+#026 | Tutorial Foundation & Lesson 1 – Hardware Preparation | Status: open
+Doel: Les 1 openen met doelen, missie, benodigdheden, een fysieke checklist en een passieve USB-oefening.
+Scope: vastgezette cursusimport, eerste vijf schermen, Tutorial Lab, deterministische Buzz-hints en gescheiden voortgang.
+Klaar als: de ontwikkelversie alle vijf schermen doorloopt en de fysieke USB-check op de Ubuntu-cursuslaptop is bevestigd.
+Test: python tools/check_lessen.py, python -m unittest -v test_tutorial en de teststappen in TESTPLAN-HARDWARE.md. De fysieke USB-check staat open.

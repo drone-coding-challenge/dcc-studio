@@ -92,6 +92,7 @@ async function load() {
   $('pw-form').hidden = fixed;
   $('panels').classList.remove('hidden');
   $('logout').classList.remove('hidden');
+  $('tutorial-lab-link').classList.remove('hidden');
   loadDrones();
   buildSceneTable();
 }

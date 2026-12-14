@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "lesson_id": "lesson-6",
+ "titel": "Les 6 - Explore the Unknown",
+ "missie": "Make a Map",
+ "steps": [
+  {
+   "id": "point",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Van afstand naar kaartpunt (6 min)",
+   "tekst": "```python\n# Gewone Python: vereenvoudigd voorbeeld, neus langs +x\nx = 0.3\ny = 0.0\nfront = 0.5\n\nwall_x = x + front\nwall_y = y\nprint(wall_x, wall_y)\n```\n\nJe telt de afstand op bij de x-positie. Dit werkt in dit specifieke voorbeeld omdat de drone niet is gedraaid. Gebruik het niet als algemeen mappingalgoritme. Verander x en front en voorspel de uitkomst.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "list",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Bewaar meerdere punten (6 min)",
+   "tekst": "```python\n# Gewone Python: punten uit oefendata\npoints = []\npoints.append((0.8, 0.0))\npoints.append((0.8, 0.2))\npoints.append((0.8, 0.4))\nprint(points)\nprint(len(points))\n```\n\nEen aanvullende [offline Python-oefening](../../code/examples/lesson-06-map-points.py) combineert de berekening uit stap 1 met een lijst. Bekijk die als je wilt zien hoe meerdere geldige metingen worden omgezet in punten.\n\nEen paar waarden tussen haakjes is een tuple: hier de x- en y-coördinaat van één punt. De lijst bevat meerdere punten. Zet ze op een ruitjespapier. Welke vorm herken je? Voeg zelf een punt toe. Een ontbrekende meting wordt niet als obstakelpunt op nul opgeslagen.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "drift",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Bekijk een kaart ontstaan (5 min)",
+   "tekst": "Open de [mappingvisualisatie](../../interactives/lesson-lab.html#mapping). Voeg geleidelijk meetpunten toe. Verander de gesimuleerde drift en vergelijk de kaart met de echte contour in de afbeelding. Hoe herken je de wand? Waar zie je afwijkingen?\n\nDe conceptvisualisatie rekent met fictieve meetpunten; de volledige simulator verwerkt studentgedrag. Als de docent de mappingdemonstratie heeft vrijgegeven, bekijk dan een live of opgenomen kaart en vergelijk deze met de opstelling.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "map",
+   "kind": "uitleg",
+   "titel": "Core Mission - Make a Map (8 min)",
+   "tekst": "Verzamel of gebruik een voorbereide kleine set positie- en afstandsmetingen. Toon een herkenbare puntenkaart in Studio of met het offline oefenvoorbeeld. Leg uit welke informatie nodig was en waardoor een afwijking ontstaat. Een docent kan een vrijgegeven fysieke demonstratie tonen; de student hoeft geen nieuwe autonome missie te programmeren.\n\n**Geslaagd wanneer:** je kunt minstens één kaartpunt uit positie plus afstand verklaren, meetpunten bewaren en een kaart lezen; je benoemt minstens één beperking. Noteer of de data gesimuleerd, opgenomen of live gemeten zijn.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "patterns",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Compare Search Patterns",
+   "tekst": "Vergelijk in de simulator een eenvoudige rasterroute met een langs-de-wand-route uit de voorbereide voorbeelden. Welke delen worden gemeten? Welke gaten blijven over? Kies een patroon en onderbouw je keuze. Geen zelfstandig algoritme vereist.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "home",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Find Your Way Back",
+   "tekst": "Markeer de startpositie en vergelijk die na een gesimuleerde verkenning met de geschatte eindpositie. Onderzoek of je terug kunt keren naar het startgebied met de voorbereide navigatie. Leg uit waarom drift en een onvolledige kaart terugkeer onzeker maken. Geen verplichte fysieke terugkeer.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  }
+ ],
+ "naslag": "## 1. Doel van deze les\n\nNa deze les kun je:\n- uitleggen waarom een robot zowel zijn positie als afstandsmetingen nodig heeft om een kaart te maken;\n- een kleine lijst met meetgegevens lezen en uitbreiden;\n- verklaren waarom een gemaakte kaart kan afwijken van de werkelijke ruimte.\n\n## 2. Wat ga je maken?\n\nJe maakt een eenvoudige puntenkaart uit verzamelde meetgegevens. Je hoeft het mappingalgoritme niet zelf te schrijven. Studio heeft uiteindelijk een voorbereid voorbeeld waarmee je een kleine ruimte kunt meten en een kaart kunt bekijken.\n\n## 3. Benodigdheden\n\nDCC Studio, de set uit Les 5 als een fysieke demonstratie wordt vrijgegeven, een kleine afgebakende ruimte of simulator en de [mappingvisualisatie](../../interactives/lesson-lab.html#mapping). De gewone Python-oefeningen werken zonder drone.\n\n> **Ontwerpstatus:** de mapping en explorer in Studio bestaan als prototype, maar deze leskoppeling, leerling-SDK en fysieke voorbeeldmissie zijn niet gevalideerd. Gebruik de oefendata of simulator totdat de docent een passende release heeft bevestigd.\n\n## 4. Safety check\n\n- [ ] Bij hardware: controleer eigen set, decks, accu, prop guards, vloer, vliegzone en noodstop.\n- [ ] Gebruik alleen de voorbereide begrensde missie. Geen onbekende ruimtes met mensen of onverwachte objecten.\n- [ ] Bij onbetrouwbare positie, sensorinformatie of afwijkend gedrag: stop volgens de procedure.\n- [ ] Een kaart is informatie, geen bewijs dat een route veilig is.\n\n## 5. Nieuwe Python\n\nEen lijst is een verzameling waarden. Met `append()` voeg je iets toe. `len()` geeft het aantal elementen.\n\n```python\n# Gewone Python\ndistances = [0.8, 0.6]\ndistances.append(0.5)\nprint(distances)\nprint(len(distances))\n```\n\nVerander de toegevoegde waarde en voorspel de uitvoer. Een log is een overzicht van gemeten informatie dat je later kunt onderzoeken.\n\n## 6. Nieuwe drone- en roboticaconcepten\n\nEen kaart bestaat uit punten op bekende plaatsen. Als de drone een afstand van 0,5 meter vóór zich meet, weet hij nog niet waar die wand op een kaart staat. Daarvoor moet hij ook weten waar hij zelf is en welke kant hij op kijkt.\n\nCoördinaten geven een positie op een kaart aan. Voor deze oefening gebruiken we een vast wereldassenstelsel: x naar boven in het getekende bovenaanzicht, y naar links. De neus wijst in de positieve x-richting. In een echte vlucht verandert de neusoriëntatie; het mappingalgoritme moet daarom sensorrichtingen omrekenen naar het wereldassenstelsel.\n\n```text\n     +x\n      ↑\n      ● obstakelpunt\n      │ afstand\n      ▲ drone (x, y)\n      └────────────\n +y ←\n```\n\nDe Flow deck v2 helpt beweging schatten. Die schatting kan na verloop van tijd steeds verder afwijken (drift). De Multi-ranger meet maar in enkele richtingen. Een puntenkaart kan daardoor gaten of vervormingen bevatten.\n\nDit noemen we hier **exploratie en mapping**, niet volwaardige SLAM. SLAM probeert positie en kaart tegelijkertijd te schatten en te verbeteren. Dat is een volgende stap.\n\n## 7. Eerst voorspellen\n\nStel de drone op x = 0,3 m en y = 0,0 m, met de neus naar +x. De afstand naar voren is 0,5 m. Waar komt het obstakelpunt? Verplaats de drone en pas opnieuw dezelfde meetregel toe.\n\n## 8. Lesmateriaal\n\n## 9. Checkpoint\n\n- [ ] Ik begrijp dat afstand, positie en richting samen een kaartpunt bepalen.\n- [ ] Ik kan een punt toevoegen aan een lijst.\n- [ ] Ik kan verklaren waarom een kaart niet perfect is.\n\n## 10. Opdracht\n\nVoeg met behulp van de oefendata minimaal drie punten toe. Vergelijk met de puntenkaart. Pas één meting aan en verklaar het verschil. Open het voorbereide Studio-voorbeeld wanneer beschikbaar en wijzig in simulatie één vrijgegeven instelling of zoekpatroon.\n\n## 11. Experimenteer\n\nZet drift in de visualisatie op nul en daarna hoger. Welke kaart komt dichter bij de verwachte contour? Leg uit waarom een werkelijke robot niet altijd zijn precieze positie weet.\n\n## 12. Verdieping (optioneel)\n\n## 14. Resultaat\n\nJe hebt ervaren hoe een robot beweegt, meet, beslissingen neemt en informatie over zijn omgeving verzamelt. Dat is de basis van autonome robotica.\n\n## 15. Check jezelf\n\n1. Waarom is een afstand alleen niet genoeg om een kaart te maken?\n2. Wat doet `append()`?\n3. Wat is drift?\n4. Is deze puntenkaart hetzelfde als volwaardige SLAM?\n\n## 16. Problemen oplossen\n\nBij een onverwachte kaart controleer je de eenheden, referentierichtingen en herkomst van de data. Een ongeldige meting hoort niet als obstakelpunt te verschijnen. Test met oefendata en raadpleeg de docent bij fysieke problemen.\n\n## 17. Volgende stap\n\nDe basiscursus is afgerond. Leg in eigen woorden uit hoe de drone van handbesturing naar autonoom gedrag is gegaan. In de aanvullende [Final Challenges](../07%20Final%20Challenges/README.md) combineer je deze kennis in één eigen toepassing.",
+ "naslag_media": []
+}

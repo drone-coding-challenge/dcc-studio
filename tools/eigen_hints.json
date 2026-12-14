@@ -1,5 +1,17 @@
 {
- "_uitleg": "Eigen hints per stap, sleutel 'les/stap-id' (bijvoorbeeld level-1/usb). Elke hint: tekst, na_s (seconden), doel (naam uit HINT_DOELEN in gui/lesson_events.py). Ze komen vóór de standaardhints. Daarna: python tools/maak_cursus.py.",
+ "_uitleg": "Eigen hints per stap, sleutel 'les/stap-id' (bijvoorbeeld lesson-1/usb). Elke hint: tekst, na_s (seconden), doel (naam uit HINT_DOELEN in gui/lesson_events.py). Ze komen vóór de standaardhints. Daarna: python tools/maak_cursus.py.",
+ "lesson-1/usb": [
+  {
+   "tekst": "Controleer de actuele USB-status bij beide apparaten.",
+   "na_s": 20,
+   "doel": "les_status"
+  },
+  {
+   "tekst": "Controleer de USB-kabel of probeer een andere poort. Vraag zo nodig je docent om hulp.",
+   "na_s": 90,
+   "doel": "les_status"
+  }
+ ],
  "level-0/stap-10": [
   {
    "tekst": "Zie je op de Crazyradio een lampje branden? Steek hem anders opnieuw in de usb-poort, het liefst direct in de laptop en niet via een hub.",

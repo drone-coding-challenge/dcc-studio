@@ -26,6 +26,7 @@ const LIVE = ['connected', 'testing', 'flying', 'mission'];
 const RANGE_ROWS = [['front', 'Voor'], ['back', 'Achter'], ['left', 'Links'],
                     ['right', 'Rechts'], ['up', 'Boven'], ['zrange', 'Onder']];
 const MOVE_KEYS = 'wasdqerf';
+const tutorialLab = location.pathname === '/tutorial-lab';
 const HISTORY = 150;
 
 let ws = null;
@@ -63,6 +64,7 @@ function connect() {
 
 function send(obj) {
   if ('drone' in obj && !obj.drone) return;      // nog geen drone gekozen
+  if (tutorialLab && obj.type !== 'emergency') return;
   // Rondleiding: tijdens de rondleiding gaat alleen de Noodstop (en de melding van de rondleiding zelf) naar de server;
   // daarna blijven de besturingscommando's geblokkeerd tot alle sticks in het midden staan en alle knoppen en toetsen los zijn.
   if (blocked() && (tourActive() ? !['emergency', 'tour'].includes(obj.type) : CONTROL_TYPES.includes(obj.type))) return;
@@ -235,6 +237,7 @@ function select(name) {
 let wasFlying = false;
 const wasLive = {};
 function onState(msg) {
+  if (msg.controller_training) padTrainingHold = true;
   onGamepad(msg.gamepad);
   state = msg;
   if (msg.scan) renderScan(msg.scan);
@@ -570,6 +573,7 @@ const PAD_BROWSER_INFO = { a: 'Opstijgen', b: 'Landen', back: 'Noodstop voor all
   ls_y: 'Hoger of lager', ls_x: 'Draaien', rs_y: 'Vooruit of achteruit', rs_x: 'Links of rechts' };
 const padHeld = {};
 let padName = null;
+let padTrainingHold = false;
 
 function stick(v) {
   if (Math.abs(v) < PAD_DEAD) return 0;
@@ -577,6 +581,8 @@ function stick(v) {
 }
 
 function readPad() {
+  if (tutorialLab) return null;
+  if (state?.controller_training) padTrainingHold = true;
   if (state?.gamepad) {                    // het paneel leest de controller zelf (USB): niet dubbel sturen
     if (padName !== 'server') padName = 'server';
     return null;
@@ -588,7 +594,10 @@ function readPad() {
     addLog({ t: Date.now() / 1000, level: 'info',
              text: padName ? `Gamecontroller verbonden: ${padName}` : 'Gamecontroller losgekoppeld' });
   }
-  if (!pad) return null;
+  if (!pad) {
+    if (!state?.controller_training) padTrainingHold = false;
+    return null;
+  }
   // Knoppen alleen bij indrukken laten werken, niet zolang je ze vasthoudt
   const edge = i => {
     const down = !!pad.buttons[i]?.pressed;
@@ -597,10 +606,15 @@ function readPad() {
     return hit;
   };
   if (edge(PAD_STOP)) send({ type: 'emergency' });
-  if (edge(PAD_TAKEOFF)) send({ type: 'takeoff', drone: selected });
-  if (edge(PAD_LAND)) send({ type: 'land', drone: selected });
+  const takingOff = edge(PAD_TAKEOFF), landing = edge(PAD_LAND);
   const a = pad.axes;
   const idle = !pad.buttons.some(b => b.pressed) && [0, 1, 2, 3].every(i => Math.abs(a[i] || 0) < PAD_DEAD);
+  if (padTrainingHold) {
+    if (idle && !state?.controller_training) padTrainingHold = false;
+    return null;
+  }
+  if (takingOff) send({ type: 'takeoff', drone: selected });
+  if (landing) send({ type: 'land', drone: selected });
   return { lx: stick(a[0] || 0), ly: stick(a[1] || 0), rx: stick(a[2] || 0), ry: stick(a[3] || 0), idle };
 }
 

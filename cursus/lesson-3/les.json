@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "lesson_id": "lesson-3",
+ "titel": "Les 3 - See Without a Camera",
+ "missie": "Sensor Detective",
+ "steps": [
+  {
+   "id": "directions",
+   "kind": "uitleg",
+   "titel": "Stap 1 - Leer de vijf richtingen kennen (5 min)",
+   "tekst": "Zoek de voorkant van de drone. Wijs de vijf sensorrichtingen aan. Vergelijk met de weergave in Studio. Beweeg het object langzaam in één richting en bekijk de live waarden. Draai de drone op tafel alleen als dit veilig is; de sensorlabels blijven aan de drone vastzitten.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "read",
+   "kind": "uitleg",
+   "titel": "Stap 2 - Lees een waarde met Python (7 min)",
+   "tekst": "```python\n# Gewone Python: voorbeeldmeting in meter\nfront = 0.42\nprint(front)\n```\n\nWat verschijnt in de console? 0,42 meter is 42 centimeter. Een getal is geen tekst; Python kan ermee rekenen. Gebruik een punt voor decimalen.\n\n```python\n# Easy Mode-ontwerpcode, motoren uit\nfront = distance(\"front\")\nprint(front)\n```\n\nDe tekst tussen aanhalingstekens geeft aan welke sensor wordt gelezen. De waarde is een momentopname. Beweeg het object en lees opnieuw; de variabele verandert niet vanzelf wanneer je een oude momentopname bewaart.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "multiple",
+   "kind": "uitleg",
+   "titel": "Stap 3 - Meet in meerdere richtingen (7 min)",
+   "tekst": "```python\n# Easy Mode-ontwerpcode\nfront = distance(\"front\")\nleft = distance(\"left\")\nright = distance(\"right\")\nprint(\"Voor:\", front)\nprint(\"Links:\", left)\nprint(\"Rechts:\", right)\n```\n\nMet meerdere argumenten kan `print()` een label en een getal tegelijk tonen. Voeg zelf een andere sensorrichting toe. Laat een medestudent het object aan een andere kant houden en wijs zonder naar de drone te kijken de gemeten richting aan.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "missing",
+   "kind": "uitleg",
+   "titel": "Stap 4 - Niet iedere meting is perfect (5 min)",
+   "tekst": "Vergelijk dezelfde afstand een paar keer. Je kunt verschillende waarden zien terwijl het object stil blijft. Dat noemen we meetruis. Kijk ook naar wat Studio toont als er geen geldige meting beschikbaar is.\n\n```python\n# Gewone Python\nfront = None\nprint(front)\n```\n\nProbeer geen berekening met `None`. Bij Les 4 leren we eerst controleren of een afstand bruikbaar is voordat we een beslissing nemen. Vraag bij twijfel aan de docent.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "detective",
+   "kind": "uitleg",
+   "titel": "Core Mission - Sensor Detective (6 min)",
+   "tekst": "Laat een medestudent drie keer een object op een door de docent gekozen positie plaatsen, zonder dat jij de positie ziet. Gebruik console of dashboard om de richting te benoemen. Leg bij twijfel uit welke meting ontbreekt of waarom de gegevens geen eenduidige richting geven.\n\n**Geslaagd wanneer:** je kunt de richting afleiden uit bruikbare metingen, de waarden benoemen in meter en uitleggen waarom een sensor soms geen bruikbare informatie geeft. In simulatie kan dezelfde opdracht met een virtueel object worden geoefend.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/gen/scripts-editor.png",
+     "alt": "Scripts: de editor met een voorbeeldscript"
+    }
+   ],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "compare",
+   "kind": "uitleg",
+   "titel": "Extra Challenge - Vergelijk afstanden",
+   "tekst": "Lees links en rechts. Bereken in gewone Python het verschil van twee geldige voorbeeldwaarden, bijvoorbeeld `left - right`. Wat betekent een positieve of negatieve uitkomst? Test geen berekening met `None`.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  },
+  {
+   "id": "free-space",
+   "kind": "uitleg",
+   "titel": "Advanced Challenge - Waar is de meeste ruimte?",
+   "tekst": "Maak een overzicht van drie geldige meetwaarden en bepaal welke richting de grootste afstand heeft. Leg uit waarom een ontbrekende meting geen veilige richting oplevert. Optioneel: probeer `max()` met een lijst van bekende, geldige voorbeeldwaarden. Geen vliegactie.",
+   "media": [],
+   "event": null,
+   "veilig_doorgaan": false,
+   "meter": [],
+   "items": [],
+   "hints": [],
+   "buzz_hints": [],
+   "component": "reference"
+  }
+ ],
+ "naslag": "## 1. Doel van deze les\n\nNa deze les kun je:\n- uitleggen hoe een robot afstandsinformatie uit de omgeving krijgt;\n- meetwaarden uitlezen, interpreteren en herkennen wanneer een meting ontbreekt;\n- aan de sensorwaarden aflezen in welke richting een obstakel staat.\n\n## 2. Wat ga je maken?\n\nIn de vorige les gaf je de drone instructies zonder dat hij wist wat er om hem heen gebeurde. Nu maak je een klein meetinstrument: een dashboard of console die aangeeft wat de drone in verschillende richtingen meet.\n\n## 3. Benodigdheden\n\nCrazyflie met Flow deck v2 en Multi-ranger deck, Crazyradio 2.0, DCC Studio, een mat testobject en een tafel. De docent controleert de deckcombinatie. Geen vlucht nodig.\n\n> **Ontwerpstatus:** `distance(direction)` is een beoogde Easy Mode-functie die een actuele afstand in meter of `None` teruggeeft. Gebruik de sensorvoorbeelden alleen met een gevalideerde release. Gewone Python-oefeningen hieronder zijn onafhankelijk van de drone.\n\n## 4. Safety check\n\n- [ ] De drone staat stabiel op tafel; motoren blijven uit. Gebruik geen motor- of vluchtcommando's.\n- [ ] Het deck is vóór inschakelen gemonteerd en door de docent gecontroleerd.\n- [ ] Je gebruikt uitsluitend de toegewezen set.\n- [ ] Je houdt vingers weg van propellers en gebruikt het afgesproken testobject.\n\n## 5. Nieuwe Python\n\n`print()` laat een waarde zien in de console. In Les 2 gaf jij een variabele een vaste waarde; nu komt de waarde uit een sensor. `None` betekent dat er geen bruikbare waarde is. Het is niet hetzelfde als 0 of een grote afstand.\n\n## 6. Nieuwe drone- en roboticaconcepten\n\nEen sensor zet iets uit de fysieke wereld om in informatie. De Multi-ranger gebruikt afstandssensoren die via lichtmetingen een afstand proberen te bepalen. De vijf richtingen zijn voor, achter, links, rechts en boven. De neerwaartse sensor van de Flow deck v2 hoort niet bij deze vijf.\n\n```text\n                  FRONT\n                    ↑\n           LEFT ← DRONE → RIGHT\n                    ↓\n                   BACK\n\n         UP: loodrecht omhoog\n```\n\nEen afstandssensor ziet een beperkt gebied, geen complete foto. Het meetbereik, materiaal, hoek, licht en geometrie beïnvloeden de meting. Een kleine paal of schuin oppervlak kan anders worden gezien dan een grote matte wand. Geen obstakel gemeten betekent niet dat de omgeving vrij is.\n\n## 7. Eerst voorspellen\n\nHoud het testobject voor de neus van de stilstaande drone. Welke waarde verandert? Wat denk je dat gebeurt wanneer je het object verder weg plaatst? Bekijk de [sensorvisualisatie](../../interactives/lesson-lab.html#sensors).\n\n## 8. Lesmateriaal\n\n## 9. Checkpoint\n\n- [ ] Ik ken de vijf sensorrichtingen.\n- [ ] Ik kan een waarde in de console afdrukken en de eenheid uitleggen.\n- [ ] Ik begrijp het verschil tussen een getal en een ontbrekende meting.\n\n## 10. Opdracht\n\nVoorspel de verandering in de meetwaarden als een object eerst voor en daarna links van de drone staat. Gebruik het sensordashboard en je eigen consolelabels om dit te toetsen.\n\n## 11. Experimenteer\n\nVergelijk twee afstanden van hetzelfde object. Zijn de waarden exact gelijk wanneer je opnieuw meet? Noteer de waarneming. Houd de drone stil en gebruik geen vliegende test.\n\n## 12. Verdieping (optioneel)\n\n## 14. Resultaat\n\nJe drone hoeft geen camera te hebben om informatie over zijn omgeving te verzamelen. Je kunt die informatie als Python-variabele gebruiken.\n\n## 15. Check jezelf\n\n1. Wat is het verschil tussen `0.4` en `None`?\n2. Waarom lees je een sensor opnieuw uit?\n3. Waarom kun je uit één afstandsmeting geen complete kaart maken?\n\n## 16. Problemen oplossen\n\nControleer of de juiste set en het deck herkend worden. Meld ontbrekende metingen; gebruik ze nooit als bewijs dat een richting veilig is. Specifieke storingen worden na pilots opgenomen.\n\n## 17. Volgende les\n\nIn [Les 4 - Don't Crash](../04%20Dont%20Crash/README.md) gebruik je een meting om de drone te laten beslissen wat hij moet doen.",
+ "naslag_media": []
+}

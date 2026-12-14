@@ -345,7 +345,7 @@ export async function initTour(ctx) {
   try { schema = await (await fetch('/api/settings')).json(); } catch (e) { schema = null; }
   $('tour-start')?.addEventListener('click', () => start('basis'));
   $('tour-start-controller')?.addEventListener('click', () => start('controller'));
-  if (cfg.tours.basis && !cfg.state.basis && !new URLSearchParams(location.search).has('geenrondleiding')) {
+  if (cfg.tours.basis && !cfg.state.basis && location.pathname !== '/tutorial-lab' && !new URLSearchParams(location.search).has('geenrondleiding')) {
     setTimeout(() => { if (!run && !C.isFlying() && C.getState()) invite('basis'); }, 2500);
   }
 }

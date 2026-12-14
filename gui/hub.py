@@ -6,6 +6,7 @@ De webserver (server.py) en main.py gebruiken hem allebei.
 import collections
 import os
 import queue
+import secrets
 import threading
 import time
 
@@ -18,6 +19,7 @@ from drivers.crazyflie import address_of, merge_duplicates, same_drone
 from core.data_logger import list_sessions, load_info, load_session
 from gui.drone_link import MAX_CLIMB, MAX_YAW_RATE, DroneLink
 from gui.mission import Mission
+from gui.tutorial_usb import RadioStatus
 
 AUTO_DECK_TESTS = {"buzzer", "ring", "usd", "marker"}
 
@@ -51,6 +53,8 @@ class Hub:
         self.log_history = collections.deque(maxlen=200)
         self._radio_count = 1 if sim else 0
         self._radio_thread = None
+        self._tutorial_radio = RadioStatus()
+        self._usb_attempts = {}
         self.on_config = None      # de webserver zet hier een functie die de nieuwe instellingen naar de browsers stuurt
         for problem in config.LOAD_PROBLEMS:
             self.log(problem, "warn")
@@ -110,12 +114,14 @@ class Hub:
         """Aantal Crazyradio's op de usb-poort. In --sim altijd 1. Op de achtergrond ververst (usb lezen duurt even)."""
         if not self.sim and self._radio_thread is None:
             def poll():
-                from drivers.crazyflie import dongle_count
+                from drivers.crazyflie import dongle_serials
                 while True:
                     try:
-                        self._radio_count = dongle_count()
+                        serials = dongle_serials()
                     except Exception:
-                        self._radio_count = 0
+                        serials = None
+                    self._radio_count = len(serials or ())
+                    self._tutorial_radio.update(serials)
                     time.sleep(1.0)
             self._radio_thread = threading.Thread(target=poll, daemon=True)
             self._radio_thread.start()
@@ -124,6 +130,35 @@ class Hub:
     def script_busy(self):
         runner = self.app.get("scripts") if self.app is not None else None
         return bool(runner and runner.radio_busy())
+
+    def usb_training_allowed(self):
+        runner = self.app.get("scripts") if self.app is not None else None
+        return (not self.sim and not (runner and runner.running()) and not self.check_busy
+                and not (self.mission.active or self.mission.busy)
+                and all(d.mode == "idle" and d.scf is None for d in self.drones.values()))
+
+    def set_usb_attempt(self, owner, requested):
+        active = requested and self.usb_training_allowed()
+        self._usb_attempts.pop(owner, None)
+        self.gamepad.set_usb_training(owner, active)
+        controller = self.gamepad.tutorial_snapshot()
+        token = secrets.token_hex(16) if active else None
+        if token:
+            self._usb_attempts[owner] = (token, controller)
+        return {"active": active, "controller": controller, "proof": token}
+
+    def usb_tutorial_ready(self, proof):
+        if not isinstance(proof, str) or not self.usb_training_allowed():
+            return False
+        radio = self._tutorial_radio.snapshot(self.script_busy() or self.scan_state["busy"])
+        current = self.gamepad.tutorial_snapshot()
+        if radio["state"] != "available" or current["state"] != "available":
+            return False
+        for token, baseline in self._usb_attempts.values():
+            if token == proof:
+                minimum = baseline["stick"] if current["connection"] == baseline["connection"] else 0
+                return current["stick"] > minimum
+        return False
 
     def state_message(self):
         return {
@@ -137,6 +172,12 @@ class Hub:
             "script_busy": self.script_busy(),
             "check_busy": self.check_busy,
             "gamepad": self.gamepad.snapshot(),
+            "controller_training": self.gamepad.usb_training_active(),
+            "tutorial_usb": {
+                "radio": self._tutorial_radio.snapshot(self.script_busy() or self.scan_state["busy"]),
+                "controller": self.gamepad.tutorial_snapshot(),
+                "safe": self.usb_training_allowed(),
+            },
             "logs": self.drain_logs(),
         }
 

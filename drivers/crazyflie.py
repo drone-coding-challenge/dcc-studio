@@ -107,8 +107,13 @@ LINK_ARC = 3                 # zoveel herhalingen gebruikt cflib voor een verbin
 
 def dongle_count():
     """Aantal aangesloten Crazyradio's (USB-sticks)."""
+    return len(dongle_serials())
+
+
+def dongle_serials():
+    """Seriedescriptors uit de bestaande cflib-enumeratie, zonder radiolink."""
     from cflib.drivers import crazyradio
-    return len(crazyradio.get_serials())
+    return crazyradio.get_serials()
 
 
 def _address_bytes(address):

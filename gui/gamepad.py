@@ -22,11 +22,16 @@ import threading
 import time
 
 import config
+from gui.tutorial_usb import controller_is_wired, controller_without_joystick
 
 DEVICES = "/dev/input/js*"
 EVENT = struct.Struct("<IhBB")      # tijd (ms), waarde, soort, nummer
 JS_BUTTON, JS_AXIS, JS_INIT = 0x01, 0x02, 0x80
 DEAD = 0.15                          # kleine uitslag van een stick telt niet
+USB_STICK_MOVED = 0.20
+JSIOCGAXMAP = 0x80406A32              # Linux joydev: nominatieve ABS-codes per joystickas
+JSIOCGAXES = 0x80016A11
+ABS_STICKS = {0, 1, 3, 4}            # ABS_X, ABS_Y, ABS_RX, ABS_RY
 SEND_EVERY = 0.1                     # s tussen twee stuurcommando's
 SPEED_STEPS = (0.25, 0.5, 0.75, 1.0) # Sneller/Langzamer: dit deel van de maximale snelheid
 
@@ -59,10 +64,17 @@ class Gamepad:
         self.rest = {}                 # beginstand per as; trekkers (LT/RT) rusten op -1 in plaats van 0
         self.speed_step = len(SPEED_STEPS) - 1
         self._lock = threading.Lock()
+        self._control_gate = threading.Lock()
         self._running = False
         self._was_moving = False
         self.tour = False              # rondleiding bezig: de controller doet niets met de drone (behalve noodstop)
         self.hold = False              # na de rondleiding: pas weer sturen als alle sticks in het midden staan en alle knoppen los zijn
+        self._usb_owners = set()
+        self._usb_state = "absent"
+        self._usb_connection = 0
+        self._usb_stick = 0
+        self._usb_axes = set()
+        self._usb_neutral = set()
 
     def mapping(self):
         return getattr(config, "CONTROLLER", None) or {"axes": {}, "buttons": {}}
@@ -73,10 +85,27 @@ class Gamepad:
         if self.tour or was:
             self.hold = True               # de rondleiding is begonnen of net afgelopen: eerst alles los
 
+    def usb_training_active(self):
+        return bool(self._usb_owners)
+
+    def set_usb_training(self, owner, on):
+        """Gebruik dezelfde controllerblokkade en neutraliteitswacht als de rondleiding."""
+        with self._control_gate:
+            if on:
+                self._usb_owners.add(owner)
+                self.hold = True
+            else:
+                self._usb_owners.discard(owner)
+
+    def tutorial_snapshot(self):
+        with self._lock:
+            return {"state": self._usb_state, "connection": self._usb_connection, "stick": self._usb_stick}
+
     def _idle(self):
         with self._lock:
             pressed = any(self.buttons.values())
-        return not pressed and not any(self.values().values())
+            sticks = any(abs(self.axes.get(n, 0)) > DEAD * 32767 for n in self._usb_axes)
+        return not pressed and not sticks and not any(self.values().values())
 
     def snapshot(self):
         """Voor het paneel: is er een controller, en wat wordt er nu ingedrukt (tabblad Controller)."""
@@ -108,6 +137,10 @@ class Gamepad:
             paths = sorted(glob.glob(self.pattern))
             if paths:
                 self._read(paths[0])
+            else:
+                status = controller_without_joystick()
+                with self._lock:
+                    self._usb_state = "disconnected" if status == "absent" and self._usb_connection else status
             time.sleep(2.0)
 
     def _device_name(self, path):
@@ -119,19 +152,31 @@ class Gamepad:
             return "controller"
 
     def _read(self, path):
+        wired = controller_is_wired(path)
+        with self._lock:
+            self._usb_state = "detected" if wired else "unsupported"
         try:
             f = open(path, "rb", buffering=0)
         except PermissionError:
+            if wired:
+                self._usb_state = "error"
             if not getattr(self, "_denied", False):
                 self._denied = True
                 self.hub.log(f"Controller gevonden, maar het paneel mag hem niet lezen ({path}). Draai "
                              "./install_ubuntu.sh opnieuw en log uit en weer in", "warn")
             return
         except OSError:
+            if wired:
+                self._usb_state = "error"
             return
         name = self._device_name(path)
         with self._lock:
             self.axes, self.buttons, self.rest = {}, {}, {}
+            self._usb_axes = self._stick_axes(f) if wired else set()
+            self._usb_neutral.clear()
+            self._usb_connection += 1
+            self._usb_stick = 0
+            self._usb_state = ("available" if self._usb_axes else "unknown") if wired else "unsupported"
         self.name = name
         self.hub.log(f"Controller verbonden via USB: {name}", "ok")
         try:
@@ -148,7 +193,25 @@ class Gamepad:
             self.name = None
             with self._lock:
                 self.axes, self.buttons = {}, {}
+                self._usb_axes.clear()
+                self._usb_neutral.clear()
+                self._usb_state = "disconnected"
             self.hub.log("Controller losgekoppeld", "warn")
+
+    @staticmethod
+    def _stick_axes(file):
+        try:
+            import fcntl
+            axis_count = bytearray(1)
+            axis_map = bytearray(64)
+            fcntl.ioctl(file, JSIOCGAXES, axis_count)
+            fcntl.ioctl(file, JSIOCGAXMAP, axis_map)
+        except (ImportError, OSError):
+            return set()
+        axis_map = axis_map[:axis_count[0]]
+        if not ABS_STICKS.issubset(axis_map):
+            return set()
+        return {axis_map.index(code) for code in ABS_STICKS}
 
     def _event(self, value, kind, number):
         init = bool(kind & JS_INIT)        # beginstand bij het openen: geen knopdruk
@@ -158,6 +221,13 @@ class Gamepad:
                 self.axes[number] = value
                 if init:
                     self.rest[number] = value
+                if number in self._usb_axes:
+                    magnitude = abs(value / 32767)
+                    if magnitude <= DEAD:
+                        self._usb_neutral.add(number)
+                    elif not init and magnitude >= USB_STICK_MOVED and number in self._usb_neutral:
+                        self._usb_neutral.remove(number)
+                        self._usb_stick += 1
                 return
             if kind != JS_BUTTON:
                 return
@@ -173,8 +243,6 @@ class Gamepad:
 
     def do(self, action):
         hub = self.hub
-        if (self.tour or self.hold) and action != "emergency":
-            return
         if action == "emergency":
             hub.log("Noodstop via de controller", "error")
             hub.emergency()
@@ -183,6 +251,13 @@ class Gamepad:
                 import asyncio
                 asyncio.run_coroutine_threadsafe(app["scripts"].emergency(), loop)
             return
+        with self._control_gate:
+            if self.tour or self.hold or self.usb_training_active():
+                return
+            self._action(action)
+
+    def _action(self, action):
+        hub = self.hub
         if action in ("faster", "slower"):
             self.speed_step = max(0, min(len(SPEED_STEPS) - 1, self.speed_step + (1 if action == "faster" else -1)))
             hub.log(f"Controller: snelheid {SPEED_STEPS[self.speed_step] * 100:.0f} % van het maximum")
@@ -251,12 +326,12 @@ class Gamepad:
         return next(iter(drones.values()), None)
 
     def _is_trigger(self, number):
-        return abs(self.rest.get(number, 0)) > 16000
+        return number not in self._usb_axes and abs(self.rest.get(number, 0)) > 16000
 
     def _level(self, number, raw):
         """Uitslag van -1 tot 1; een trekker van 0 (los) tot 1 (helemaal ingedrukt)."""
         rest = self.rest.get(number, 0)
-        if abs(rest) > 16000:
+        if self._is_trigger(number):
             return max(0.0, min(1.0, abs(raw - rest) / 65534.0))
         return max(-1.0, min(1.0, raw / 32767.0))
 
@@ -282,18 +357,23 @@ class Gamepad:
             time.sleep(SEND_EVERY)
             if self.name is None:
                 continue
-            if self.tour or self.hold:          # rondleiding: niets sturen; daarna pas weer als alles los is
-                self._was_moving = False
-                if not self.tour and self._idle():
-                    self.hold = False
-                continue
-            drone = self.target()
-            if drone is None or drone.mode != "manual":
-                self._was_moving = False
-                continue
-            v = self.values()
-            moving = any(v.values())
-            if moving or self._was_moving:      # bewegen: blijven sturen; losgelaten: één keer nul
-                speed = config.MAX_SPEED * SPEED_STEPS[self.speed_step]
-                drone.move(v["vx"] * speed, v["vy"] * speed, v["yaw"] * 60, v["dz"] * 0.3)
-            self._was_moving = moving
+            with self._control_gate:
+                self._control_tick()
+
+    def _control_tick(self):
+        training = self.tour or self.usb_training_active()
+        if training or self.hold:          # tijdens de oefening en tot alles weer los is
+            self._was_moving = False
+            if not training and self._idle():
+                self.hold = False
+            return
+        drone = self.target()
+        if drone is None or drone.mode != "manual":
+            self._was_moving = False
+            return
+        v = self.values()
+        moving = any(v.values())
+        if moving or self._was_moving:      # bewegen: blijven sturen; losgelaten: één keer nul
+            speed = config.MAX_SPEED * SPEED_STEPS[self.speed_step]
+            drone.move(v["vx"] * speed, v["vy"] * speed, v["yaw"] * 60, v["dz"] * 0.3)
+        self._was_moving = moving

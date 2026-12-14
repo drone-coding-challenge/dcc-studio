@@ -26,7 +26,11 @@ De stijl staat beschreven in [docs/Visual Style Guide.md](docs/Visual%20Style%20
 
 ## Lessen
 
-Lessen (`cursus/`) staan in de repository en komen mee met bijwerken. Een nieuwe lesversie: vervang `lessons-source/`, draai `python tools/maak_cursus.py` en push. Eigen hints per stap voeg je toe in `tools/eigen_hints.json`; draai daarna `python tools/maak_cursus.py`.
+De knop **Les** opent de studentenroute bij **Les 1 - Fly!**. In versie 0.9.12 zijn de eerste vijf schermen interactief uitgewerkt. De overige schermen zijn beschikbaar als naslag. Via **Admin → Tutorial Lab** kies je een scherm en test je de studentenweergave met gesimuleerde of live status. De les, media en vaste hints zijn lokaal beschikbaar.
+
+De offline bron voor Les 1–6 staat onder `lessons-source/docs/` en is vastgezet op [DCC Course 548aeef](https://github.com/drone-coding-challenge/dcc-course/commit/548aeefbe8d4069fe2bc42c5055ce0765f14311c). Gebruik `python tools/maak_cursus.py` gevolgd door `python tools/check_lessen.py` om de lesbestanden opnieuw te maken. De import gebruikt de Markdown-koppen uit `steps.json`. Eigen hints staan in `tools/eigen_hints.json`.
+
+Build & Connect blijft docentnaslag. Bestaande resultaten onder `level-*` blijven opgeslagen onder die ID's. De nieuwe `lesson-*`-route begint met verse beoordelingen. Simulatie, hardware en Tutorial Lab hebben elk hun eigen voortgang. De [teststappen voor versie 0.9.12](TESTPLAN-HARDWARE.md#tutorial-foundation-0912) beschrijven de eerste vijf schermen, de Ubuntu USB-proef en de resterende validatie.
 
 ## Nieuwe laptop in één keer
 
@@ -165,7 +169,7 @@ Kies in de tab **Scripts** een bestand of maak er een met **Nieuw**. `Ctrl+S` sl
   `lessen/afbeeldingen/`). Rechts in het tabblad Scripts loopt de student er met pijltjes doorheen. Een les
   toevoegen is een bestand toevoegen: zie `lessen/README.md`.
 - **Les-paneel:** de knop **Les** in de bovenbalk opent interactieve lessen in een zijpaneel (voortgang lokaal, weg bij de Admin-reset).
-  Lessen bijwerken: vervang `lessons-source/` en draai `python tools/maak_cursus.py` (daarna `python tools/check_lessen.py`).
+  Zie [Lessen](#lessen) voor de vastgezette bron en het opnieuw genereren van lesbestanden.
 - Past een student een standaard script aan, dan wordt dat een eigen kopie in `scripts/`. Met
   Terugzetten komt het standaard script terug. Eigen scripts en kopieën staan in `scripts/`.
 - `import cf_script` geeft de radio-adressen uit de instellingen: `cf_script.uri("A")`.

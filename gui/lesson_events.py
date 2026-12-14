@@ -10,6 +10,7 @@ Geen enkele gebeurtenis start motoren of een vlucht: dit zijn alleen metingen.
 """
 
 EVENTS = {
+    "tutorial_usb": {"blijvend": True, "tekst": "Crazyradio 2.0, cursuscontroller en nieuwe stickinput"},
     "usb_detected": {"blijvend": True, "tekst": "Crazyradio herkend (radio_count)"},
     "assigned_drone_connected": {"blijvend": True, "tekst": "Je drone is verbonden"},
     "telemetry_received": {"blijvend": True, "tekst": "Verse telemetry van je drone"},

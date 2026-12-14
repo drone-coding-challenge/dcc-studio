@@ -1,6 +1,36 @@
 # Testplan hardware (echte drone)
 
-Voor een mens, niet voor een AI. Versie van de software: zie `VERSION` (nu 0.9.6).
+Voor een mens, niet voor een AI. Het actieve versienummer staat in `VERSION`.
+
+## Tutorial Foundation (0.9.12)
+
+Gebruik de Studio-ontwikkelmap op Ubuntu 24.04 en de bestaande cursusomgeving. Het voorbeeld gebruikt poort 8081, naast de gebruikelijke poort 8080.
+
+```bash
+source .venv/bin/activate
+python tools/check_lessen.py
+python start_interface.py --sim --no-browser --port 8081
+```
+
+1. Open [Studio in simulatie](http://localhost:8081/?geenrondleiding=1). Open **Les → Les 1 - Fly!**. Bekijk de drie leerdoelen, de missieroute en de negen benodigdheden.
+2. Controleer bij **Safety check** dat vier lege vakjes zichtbaar zijn. Ga met Tab naar een vakje en gebruik Enter om het af te vinken. **Volgende** komt vrij na vier bevestigingen. Spatie blijft de noodstop.
+3. Kies op het USB-scherm **Verder in simulatie**. De stap meldt dat de USB-controle is overgeslagen. **Volgende** opent de naslag. Ga terug naar de checklist en controleer dat die opnieuw leeg is.
+4. Open **Admin → Tutorial Lab** en kies Les 1, scherm 5. Doorloop de zeven USB-scenario's en daarnaast **Status onbekend** en **Controller losgekoppeld**. Alleen **Beide apparaten, met stickinput** levert een geslaagde USB-check op. Test ook **Simulatieroute**, **Stap resetten** en **Testvoortgang wissen**. Sluit en heropen het Lab en controleer de studentvoortgang in het Les-paneel.
+
+Voor de fysieke USB-proef sluit je de simulatietest af. Gebruik één hardware-instantie van Studio. Houd de Crazyflie uit en de accu los. Start de hardwaremodus vanuit dezelfde map.
+
+```bash
+python start_interface.py --no-browser --port 8081
+```
+
+5. Gebruik **Admin → Tutorial Lab → Live status** en kies scherm 5. Test zonder apparaten, met elk apparaat afzonderlijk en met beide apparaten. Wacht tot de app om stickinput vraagt. Beweeg dan een stick. Bekijk de actuele statustekst, de oplichtende aansluiting en **Volgende**. De browser en de Linux-driver moeten het apparaat op de cursuslaptop daadwerkelijk herkennen.
+6. Trek de controller uit na voltooiing. Controleer dat de USB-status opnieuw ongeldig wordt. Sluit hem opnieuw aan met de sticks in het midden en beweeg daarna een stick. Herhaal met de Crazyradio. Laat de stick los en sluit het Lab. Herhaal de USB-stap in de studentroute en controleer dat het actuele resultaat alleen bij hardwarevoortgang verschijnt.
+
+Bij **Gedetecteerd**, **Fout** of **Status onbekend** blijft de fysieke checkpoint open. Studio vergelijkt de USB-productnaam en seriedescriptor van de Crazyradio 2.0 met de inventaris van cflib en controleert of Studio de radioservice zelf bezet houdt. De proef test geen daadwerkelijke radioverbinding met een drone. De controllercheck gebruikt de USB-productbeschrijving en vier stickassen van Linux joydev. Controleer op de cursuslaptop het juiste model, de USB-rechten, het loskoppelen en neutraal loslaten bovenaan de les.
+
+De benodigdheden gebruiken zes afbeeldingen uit de Course-referentiebibliotheek. Prop guards, USB-kabel en speelmat hebben tijdelijke lijntekeningen. Voor definitieve beelden zijn een losse set prop guards, de bedrade cursuscontroller met de USB-kabel en de eigen speelmat met vloerpatroon nodig. Het USB-diagram toont de twee aansluitsituaties schematisch.
+
+## Eerdere hardwaretests
 
 ## Veiligheid vooraf
 - **Geen enkele stap hieronder start een vlucht of motortest.** Gebruik geen knop als Opstijgen, Motortest, Missie of een script dat motoren aanstuurt.

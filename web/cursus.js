@@ -1,7 +1,21 @@
 // Zijpaneel "Les": interactieve cursus uit cursus/<les>/les.json (zie gui/cursus.py, tools/maak_cursus.py).
 // Een les start nooit motoren of een vlucht: dit scherm meet en toont alleen. Alle tekst gaat via textContent.
 import { sfx } from './sfx.js';
+import { hardwareStatus, mountTutorialComponent } from './tutorial-components.js';
 const root = document.getElementById('les-panel');
+const lab = location.pathname === '/tutorial-lab' ? { source: 'test', scenario: 'none', progress: {} } : null;
+const usbScenarios = {
+  none: ['Geen apparaten', 'absent', 'absent', false],
+  radio: ['Alleen Crazyradio', 'available', 'absent', false],
+  pad: ['Alleen controller, met stickinput', 'absent', 'available', true],
+  waiting: ['Beide apparaten, zonder stickinput', 'available', 'available', false],
+  ready: ['Beide apparaten, met stickinput', 'available', 'available', true],
+  error: ['Radiofout, controller met stickinput', 'error', 'available', true],
+  unplugged: ['Radio losgekoppeld, controller met stickinput', 'disconnected', 'available', true],
+  'pad-unplugged': ['Controller losgekoppeld', 'available', 'disconnected', false],
+  unknown: ['Status onbekend', 'unknown', 'unknown', false],
+  'sim-only': ['Simulatieroute', 'absent', 'absent', false],
+};
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VERBINDING = ['usb_detected', 'assigned_drone_connected', 'telemetry_received'];
 const prevHold = {};
@@ -13,6 +27,10 @@ let data = { lessen: [], events: {}, stable_s: 2, auto_next_s: 10 };
 let progress = { sim: {}, hw: {} };
 let sim = null;            // null tot de server de modus meldt: tot dan beoordelen we niets
 let S = null;              // laatste state-bericht
+let socket, receivedAt = 0, safetyChecked = false;
+let usbAttempt, usbReceipt, usbPending = false, usbRequested = false, usbRequest = 0;
+let usbObserved = { radio: false, controller: false };
+let usbRetryAt = 0;
 let li = 0, si = 0;        // gekozen les en stap
 let msg = '';              // korte melding onder de knoppen
 const since = {}, lastTrue = {}, hist = [];
@@ -44,24 +62,39 @@ function h(tag, attrs, ...kids) {
 const mode = () => (sim ? 'sim' : 'hw');
 const lesson = () => data.lessen[li];
 const stepOf = (l, i) => l && l.steps[i];
-const status = (l, s) => ((progress[mode()][l.lesson_id] || {})[s.id]) || null;
+function status(l, s) {
+  if (lab) return lab.progress[l.lesson_id]?.[s.id] || null;
+  if (s.component === 'safety-checklist') return safetyChecked ? 'gedaan' : null;
+  if (s.component === 'hardware-status' && !sim) return usbReceipt ? 'gedaan' : null;
+  return progress[mode()][l.lesson_id]?.[s.id] || null;
+}
 const handmatig = s => s.kind === 'checklist' || s.kind === 'veiligheid';
 const settled = (l, s) => s.kind === 'uitleg' || !!status(l, s);
+const usesUsb = s => s?.component === 'hardware-status';
+const reading = s => s.component === 'reference';
+const simRoute = () => lab ? lab.source === 'test' && lab.scenario === 'sim-only' : sim === true;
 
-function inline(parent, text) {          // **vet** en `code`; de rest blijft gewone tekst
-  for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+function inline(parent, text) {          // Opmaak en linklabels als tekst. Geen HTML of actieve cursuslinks.
+  for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/)) {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) parent.append(h('strong', {}, part.slice(2, -2)));
     else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) parent.append(h('code', {}, part.slice(1, -1)));
-    else if (part) parent.append(document.createTextNode(part));
+    else if (part) parent.append(document.createTextNode(part.replace(/^\[([^\]]+)\]\([^)]+\)$/, '$1')));
   }
 }
 
 function markdown(text) {
   const box = h('div', { class: 'cur-text' });
   let list = null, para = null;
+  let fence = null, code = [];
   const end = () => { list = null; para = null; };
   for (const raw of text.split('\n')) {
     const line = raw.trimEnd();
+    if (fence) {
+      if (line === fence) { box.append(h('pre', {}, h('code', {}, code.join('\n')))); code = []; fence = null; }
+      else code.push(raw);
+      continue;
+    }
+    if (/^(```|~~~)/.test(line)) { end(); fence = line.slice(0, 3); continue; }
     if (!line.trim()) { end(); continue; }
     if (/^-{3,}$/.test(line.trim())) { end(); box.append(h('hr', {})); continue; }       // losse --- = lijn
     if (/^\|[\s:|-]+\|?$/.test(line.trim())) continue;
@@ -76,6 +109,7 @@ function markdown(text) {
       inline(para, line.replace(/^>\s?/, '').replace(/^\|/, '').replace(/\|$/, '').replace(/\|/g, ' · '));
     }
   }
+  if (fence) box.append(h('pre', {}, h('code', {}, code.join('\n'))));
   return box;
 }
 
@@ -152,27 +186,34 @@ const LABELS = { radio_count: 'Crazyradio', status: 'Drone', vbat: 'Accu', link:
 
 // ---------------------------------------------------------------- voortgang
 
-async function save(l, s, st) {
+async function save(l, s, st, proof) {
   const m = mode();
-  const mine = (progress[m][l.lesson_id] = progress[m][l.lesson_id] || {});
+  const store = lab ? lab.progress : progress[m];
+  const mine = (store[l.lesson_id] ||= {});
   if (st) mine[s.id] = st; else delete mine[s.id];
   patch();                                              // meteen tonen; alleen de betreffende elementen
+  if (lab) return true;
   try {
     const r = await fetch('/api/cursus/voortgang', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: m, lesson: l.lesson_id, step: s.id, status: st }) });
+      body: JSON.stringify({ mode: m, lesson: l.lesson_id, step: s.id, status: st, proof }) });
     const j = await r.json();
     saveFail = !j.ok;
   } catch (e) { saveFail = true; }
   patch();
+  return !saveFail;
+}
+
+function celebrate(l, s) {
+  stay = false; doneAt = performance.now();
+  const i = l.steps.indexOf(s);
+  if (!reducedMotion()) popAt[l.lesson_id + '/' + i] = performance.now();
+  if (!l.steps.some(reading) && l.steps.every(x => settled(l, x))) { sfx.play('les_klaar'); finEffect(); }
+  else sfx.play(handmatig(s) ? 'checklist_ok' : 'stap_klaar');
 }
 
 function done(l, s) {
-  stay = false; doneAt = performance.now();
   const p = save(l, s, 'gedaan');                       // de voortgang is meteen bijgewerkt, het opslaan volgt
-  const i = l.steps.indexOf(s);
-  if (!reducedMotion()) popAt[l.lesson_id + '/' + i] = performance.now();
-  if (l.steps.every(x => settled(l, x))) { sfx.play('les_klaar'); finEffect(); }
-  else sfx.play(handmatig(s) ? 'checklist_ok' : 'stap_klaar');
+  celebrate(l, s);
   return p;
 }
 
@@ -184,17 +225,120 @@ function finEffect() {                                  // kort effect in het pa
 
 function go(n) {
   const l = lesson();
-  if (!l || n < 0 || n >= l.steps.length) return;
+  if (!l || n === si || n < 0 || n >= l.steps.length) return;
+  if (!lab && n > firstBlocked(l)) return;
   const target = l.steps[n];
-  if (n < si && target.kind !== 'uitleg' && status(l, target)) save(l, target, null);   // terug = opnieuw doen
+  stopUsb();
+  usbObserved = { radio: false, controller: false };
+  const redo = target.component === 'safety-checklist' || (usesUsb(target) && !simRoute())
+    || (n < si && target.kind !== 'uitleg');
+  if (redo && status(l, target)) {
+    if (target.component === 'safety-checklist') safetyChecked = false;
+    if (usesUsb(target)) usbReceipt = null;
+    save(l, target, null);   // terug = opnieuw doen
+  }
   estopBase = S ? S.estop_n || 0 : null;
   stay = n < si; si = n; doneAt = status(l, target) ? performance.now() : 0; msg = '';
   buildCard();
+  syncUsb();
+  R.card.heading.focus();
 }
 
 function firstBlocked(l) {
   const i = l.steps.findIndex(s => !settled(l, s));
   return i < 0 ? l.steps.length - 1 : i;
+}
+
+function stopUsb() {
+  if (usbRequested && socket?.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ type: 'tutorial_usb', active: false, request: ++usbRequest }));
+  }
+  usbRequested = false;
+  usbAttempt = null;
+}
+
+function syncUsb() {
+  const active = view === 'les' && usesUsb(R.card?.s) && !root.classList.contains('hidden') && !document.hidden;
+  const safe = S?.tutorial_usb?.safe && performance.now() - receivedAt < 1000;
+  if (!active || sim !== false || (lab && lab.source !== 'live') || !safe) {
+    if (usbRequested) stopUsb();
+    return;
+  }
+  if (!usbRequested && performance.now() >= usbRetryAt && socket?.readyState === WebSocket.OPEN) {
+    usbRequested = true;
+    socket.send(JSON.stringify({ type: 'tutorial_usb', active: true, request: ++usbRequest }));
+  }
+}
+
+const sessionUsb = () => performance.now() - receivedAt < 1000 ? S?.tutorial_usb : null;
+
+function usbReading() {
+  if (lab?.source === 'test' && !simRoute()) {
+    const [, radio, controller, moved] = usbScenarios[lab.scenario];
+    return hardwareStatus({ state: radio }, { state: controller }, moved, true, true);
+  }
+  if (simRoute() || sim === true) {
+    return { radio: 'unknown', controller: 'unknown', ready: false,
+      reason: simRoute() ? 'Kies Verder in simulatie als je zonder USB-controle verder wilt.' : 'Deze Studio-server draait in simulatie.' };
+  }
+  const sample = sessionUsb();
+  const radio = sample?.radio, controller = sample?.controller;
+  for (const [key, device] of Object.entries({ radio, controller })) {
+    if (device?.state === 'available') usbObserved[key] = true;
+  }
+  const seen = (key, device) => device?.state === 'absent' && usbObserved[key] ? { state: 'disconnected' } : device;
+  const baseline = usbAttempt?.controller;
+  const moved = controller && baseline && controller.stick > (controller.connection === baseline.connection ? baseline.stick : 0);
+  const state = hardwareStatus(seen('radio', radio), seen('controller', controller), moved,
+    sample?.safe === true || !sample, !!usbAttempt);
+  if (!sample) state.reason = 'Wacht op actuele USB-status van Studio.';
+  return state;
+}
+
+function receiptIsCurrent(sample, receipt) {
+  return !!receipt && sample?.radio?.state === 'available' && sample?.controller?.state === 'available'
+    && sample.radio.connection === receipt.radio && sample.controller.connection === receipt.controller;
+}
+
+function tickUsb() {
+  const sample = sessionUsb();
+  if (!lab && usbReceipt && !receiptIsCurrent(sample, usbReceipt)) {
+    usbReceipt = null;
+    const l = data.lessen.find(item => item.lesson_id === 'lesson-1');
+    const s = l?.steps.find(usesUsb);
+    if (s) save(l, s, null);
+    msg = 'Een USB-meting is weggevallen. Controleer de aansluitingen opnieuw.';
+    sfx.play('verbinding_weg');
+    stopUsb();
+  }
+  syncUsb();
+  if (view !== 'les' || !usesUsb(R.card?.s) || root.classList.contains('hidden') || document.hidden) return;
+  const l = lesson(), s = R.card.s;
+  const current = usbReading();
+  if (lab) {
+    if (current.ready && !status(l, s)) done(l, s);
+    if (!current.ready && status(l, s) === 'gedaan') save(l, s, null);
+    return;
+  }
+  if (!current.ready || usbReceipt || usbPending || performance.now() < usbRetryAt) return;
+  const attempt = usbAttempt;
+  const receipt = { radio: sample.radio.connection, controller: sample.controller.connection };
+  usbPending = true;
+  save(l, s, 'gedaan', attempt.proof).then(saved => {
+    usbPending = false;
+    if (saved && usbAttempt === attempt && receiptIsCurrent(sessionUsb(), receipt) && sessionUsb().safe) {
+      usbReceipt = receipt;
+      celebrate(l, s);
+      hintClear();
+      window.dispatchEvent(new CustomEvent('cf-les-hint', {
+        detail: { text: 'Beide USB-apparaten zijn klaar. Je kunt verder.', selector: null, fly: false, handled: false },
+      }));
+    } else {
+      usbRetryAt = performance.now() + 1000;
+      if (saved) save(l, s, null);
+    }
+    patch();
+  });
 }
 
 // Elke state-tik: stap afvinken na STABLE_S, wegvallen van een toestand ongeldig maken, daarna eventueel doorgaan.
@@ -203,8 +347,10 @@ function tick() {
   const l = lesson();
   if (!l || sim === null || !S) return;
   const now = performance.now();
+  tickUsb();
+  if (lab) { patch(); return; }
   for (const s of l.steps) {
-    if (!s.event || handmatig(s)) continue;
+    if (!s.event || handmatig(s) || usesUsb(s)) continue;
     const ok = holds(s.event);
     const key = mode() + s.event;
     if (ok) { since[key] = since[key] || now; dropSince[key] = 0; } else { since[key] = 0; dropSince[key] = dropSince[key] || now; }
@@ -222,7 +368,7 @@ function tick() {
     if (pv !== undefined && hv !== pv && !playedTick) { playedTick = true; sfx.play(hv ? 'verbonden' : 'verbinding_weg'); }
     prevHold[s.id] = hv;
   }
-  if (s && s.event && !handmatig(s) && !status(l, s) && since[mode() + s.event] && now - since[mode() + s.event] >= data.stable_s * 1000) done(l, s);
+  if (s && s.event && !usesUsb(s) && !handmatig(s) && !status(l, s) && since[mode() + s.event] && now - since[mode() + s.event] >= data.stable_s * 1000) done(l, s);
   if (s && s.veilig_doorgaan && status(l, s) === 'gedaan' && !stay && doneAt && now - doneAt >= data.auto_next_s * 1000
       && si < l.steps.length - 1 && holds(s.event)) { sfx.play('auto_door'); go(si + 1); }
   if (s) hintTick(l, s, now);
@@ -233,6 +379,9 @@ function tick() {
 
 const stepHints = (l, s) => {
   if (handmatig(s)) return [{ tekst: data.hint_herinnering || '', na_s: 30, doel: null }];    // veiligheid en checklist: alleen een herinnering
+  if (usesUsb(s)) {
+    return (s.buzz_hints || []).map((hint, index) => ({ ...hint, tekst: index ? hint.tekst : usbReading().reason }));
+  }
   // eigen hints eerst, daarna de standaardhints die later komen dan de laatste eigen hint
   const eigen = s.buzz_hints || [], laatste = eigen.reduce((m, x) => Math.max(m, x.na_s), 0);
   const std = ((s.event && data.hint_standaard && data.hint_standaard[s.event]) || []).filter(x => x.na_s > laatste);
@@ -271,7 +420,10 @@ function showHint(hn, remind) {
 function hintTick(l, s, now) {
   const stil = !data.hint_doelen || view !== 'les' || !root || root.classList.contains('hidden') || document.hidden || settled(l, s);
   if (stil) { hintT0 = now; return; }                                     // de teller loopt alleen bij een open paneel en een open stap
-  if (s.event) { const hv = holds(s.event); if (hv !== hintHold) { hintHold = hv; hintT0 = now; } }   // statuswijziging = activiteit
+  if (s.event) {
+    const hv = usesUsb(s) ? usbReading().reason : holds(s.event);
+    if (hv !== hintHold) { hintHold = hv; hintT0 = now; }
+  }
   const hn = stepHints(l, s)[hintN];
   if (!hn || !hn.tekst || now - hintT0 < hn.na_s * 1000 / HINT_DIV) return;
   if (document.body.dataset.tour) return;                                 // tijdens de rondleiding geen hulphints
@@ -305,16 +457,22 @@ function buildSide() {
 }
 
 // Volgende: een uitlegstap telt als gedaan zodra de student verder gaat. Op de laatste stap sluit de knop de les af.
-const openSteps = (l, last) => l.steps.filter((x, i) => !settled(l, x) && !(last && i === l.steps.length - 1 && x.kind === 'uitleg'));
+const openSteps = l => l.steps.filter(x => !settled(l, x));
 let closing = false;
 async function next() {
   const l = lesson(), s = stepOf(l, si);
   const last = si >= l.steps.length - 1;
-  if (last && (closing || openSteps(l, true).length)) return;
-  if (s.kind === 'uitleg' && !status(l, s)) {
+  if (!settled(l, s) || (last && !reading(s) && (closing || openSteps(l).length))) return;
+  if (reading(s) && last) {
+    if (lab) openLes(li);
+    else { setView('list'); patch(); }
+    return;
+  }
+  if (s.kind === 'uitleg' && !reading(s) && !status(l, s)) {
     if (!reducedMotion()) popAt[l.lesson_id + '/' + si] = performance.now();
     await save(l, s, 'gedaan');
   }
+  if (lesson() !== l || stepOf(l, si) !== s) return;
   if (!last) { go(si + 1); return; }
   closing = true;                                       // les afgerond: feest, daarna terug naar de lessenlijst
   sfx.play('les_klaar'); finEffect();
@@ -330,24 +488,42 @@ function buildCard() {
   const c = R.card = { s };
   c.tick = h('span', { class: 'cur-tick hidden', 'aria-hidden': 'true' });
   c.resume = h('button', { class: 'btn btn-sm cur-resume hidden', onclick: () => go(c.resumeTo) });
-  card.append(c.resume, h('h2', {}, c.tick, s.titel));
-  for (const m of s.media) {
-    const url = mediaUrl(l.lesson_id, m.src);
-    card.append(m.type === 'video'
-      ? h('video', { class: 'cur-media', src: url, controls: true, preload: 'none', playsinline: true, 'aria-label': m.alt })
-      : h('img', { class: 'cur-media', src: url, alt: m.alt, loading: 'lazy' }));
+  c.heading = h('h2', { tabindex: '-1' }, c.tick, s.titel);
+  card.append(c.resume, c.heading);
+  if (reading(s)) {
+    card.append(h('p', { class: 'cur-reference' }, 'Deze stap is beschikbaar als naslag. De interactieve oefening is nog in ontwikkeling.'));
   }
+  for (const m of s.media) card.append(renderMedia(l, m));
   if (s.tekst) card.append(markdown(s.tekst));
-  if (s.kind === 'checklist') {
+  c.component = mountTutorialComponent(s.component, {
+    h, card, lesson: l, step: s, updateText: setText, mediaUrl: src => mediaUrl(l.lesson_id, src),
+    onChecklist(checked) {
+      if (checked === !!status(l, s)) return;
+      if (!lab) safetyChecked = checked;
+      if (checked) done(l, s); else save(l, s, null);
+    },
+  });
+  if (s.kind === 'checklist' && !c.component) {
     // Gewone tekstregels, geen selectievakjes: de student leest, controleert en bevestigt met één knop
     card.append(h('ul', { class: 'cur-checks' }, s.items.map(it => h('li', {}, it))));
+  }
+  if (l.naslag && (si === 0 || si === l.steps.length - 1) && (reading(s) || si === l.steps.length - 1)) {
+    card.append(h('details', { class: 'cur-reference-content' }, h('summary', {}, 'Overige lesinhoud'),
+      markdown(l.naslag), (l.naslag_media || []).map(m => renderMedia(l, m))));
   }
   if (s.hints.length) card.append(h('details', { class: 'cur-hints' }, h('summary', {}, 'Hint'), s.hints.map(x => h('p', {}, x))));
   if (s.meter.length) { c.meter = h('div', { class: 'cur-meter' }, s.meter.map(k => {
     const v = h('span', {}); const w = h('span', { class: 'cur-m' }, h('span', { class: 'muted' }, LABELS[k] + ': '), v); (c.vals = c.vals || {})[k] = v; return w; })); card.append(c.meter); }
-  c.state = h('div', { class: 'cur-state' });
+  c.state = h('div', { class: 'cur-state', role: 'status' });
   c.bOk = h('button', { class: 'btn btn-primary btn-sm hidden', onclick: () => done(l, s) }, s.kind === 'checklist' ? 'Ik heb alles gecontroleerd' : 'Ik heb dit zelf gecontroleerd');
-  c.bSim = h('button', { class: 'btn btn-sm hidden', onclick: () => { manual.add(l.lesson_id + '/' + s.id); done(l, s); } }, 'Simulatie: zelf afvinken');
+  c.bSim = h('button', { class: 'btn btn-sm hidden', onclick: () => {
+    if (usesUsb(s)) {
+      if (simRoute()) save(l, s, 'overgeslagen');
+    } else {
+      manual.add(l.lesson_id + '/' + s.id);
+      done(l, s);
+    }
+  } }, usesUsb(s) ? 'Verder in simulatie' : 'Simulatie: zelf afvinken');
   c.auto = h('span', { class: 'cur-auto hidden' }, 'Gaat automatisch door');
   c.bNow = h('button', { class: 'btn btn-sm hidden', onclick: () => go(si + 1) }, 'Nu door');
   c.bStay = h('button', { class: 'btn btn-ghost btn-sm hidden', onclick: () => { stay = true; patch(); } }, 'Blijf hier');
@@ -363,6 +539,13 @@ function buildCard() {
   patch();
 }
 
+function renderMedia(l, m) {
+  const url = mediaUrl(l.lesson_id, m.src);
+  return m.type === 'video'
+    ? h('video', { class: 'cur-media', src: url, controls: true, preload: 'none', playsinline: true, 'aria-label': m.alt })
+    : h('img', { class: 'cur-media', src: url, alt: m.alt, loading: 'lazy' });
+}
+
 function patch() {
   if (!root) return;
   patchList();
@@ -376,32 +559,47 @@ function patch() {
     const cls = 'cur-dot' + (i === si ? ' current' : '') + (xs === 'gedaan' ? ' done' : xs === 'overgeslagen' ? ' skipped' : '') + (pop ? ' pop' : '');
     if (b.className !== cls) b.className = cls;
     setText(b, xs === 'gedaan' ? '✓' : '');
-    setDisabled(b, i > first);
+    setDisabled(b, !lab && i > first);
   });
-  setText(R.badge, sim === null ? '' : (sim ? 'Simulatie' : 'Echte drone') + ', voortgang apart');
+  setText(R.badge, lab ? (lab.source === 'test' ? 'Gesimuleerde testdata' : 'Live status · testvoortgang')
+    : sim === null ? '' : sim ? 'Simulatie' : 'Hardware');
   let t;
-  if (st === 'gedaan') t = s.kind === 'automatisch' ? 'Gevonden' : 'Gedaan';
+  if (usesUsb(s)) {
+    const usb = usbReading();
+    c.component?.patch(usb);
+    t = st === 'overgeslagen' ? 'Simulatieroute gekozen · USB-controle niet uitgevoerd'
+      : st === 'gedaan' ? 'USB-controle geslaagd. Je kunt verder.'
+      : usbPending || usb.ready ? 'USB-meting wordt bevestigd…' : usb.reason;
+    if (!lab && sim === false && !st && usb.radio !== 'available' && usb.controller !== 'ready') {
+      t += ' Zonder apparaten kun je de les openen in simulatiemodus.';
+    }
+  }
+  else if (s.component === 'safety-checklist') t = st === 'gedaan'
+    ? 'Alle controles bevestigd. Je kunt verder.' : 'Bevestig elk punt na je eigen controle.';
+  else if (st === 'gedaan') t = s.kind === 'automatisch' ? 'Gevonden' : 'Gedaan';
   else if (st === 'overgeslagen') t = 'Overgeslagen';
   else if (s.kind === 'automatisch') t = 'Wacht op ' + (WACHT[s.event] || 'meting');
   else if (s.kind === 'uitleg') t = '';
   else t = 'Zelf bevestigen';
   setText(c.state, t);
-  setHidden(c.bOk, !(!st && (s.kind === 'checklist' || s.kind === 'veiligheid')));
+  setHidden(c.bOk, !(!st && handmatig(s) && s.component !== 'safety-checklist'));
   // Gemeten stappen gaan alleen door als de meting klopt. Enige uitzondering: wat de simulatie niet kan meten.
-  setHidden(c.bSim, !(!st && sim === true && s.kind === 'automatisch' && (data.sim_handmatig || []).includes(s.event)));
+  setHidden(c.bSim, !(!st && (usesUsb(s) ? simRoute() : sim === true && (data.sim_handmatig || []).includes(s.event))));
   const auto = !!(s.veilig_doorgaan && st === 'gedaan' && !stay && si < l.steps.length - 1);
   setHidden(c.auto, !auto); setHidden(c.bNow, !auto); setHidden(c.bStay, !auto);
   setDisabled(c.bPrev, si === 0);
   const last = si >= l.steps.length - 1;
-  const rest = openSteps(l, true);
-  c.bNext.classList.toggle('cur-close', last);
-  setText(c.bNext, !last ? 'Volgende →' : rest.length ? `Nog ${rest.length} ${rest.length === 1 ? 'stap' : 'stappen'} open` : 'Les afsluiten');
-  setDisabled(c.bNext, last ? (rest.length > 0 || closing) : !settled(l, s));
+  const rest = openSteps(l);
+  const closingLesson = last && !reading(s);
+  c.bNext.classList.toggle('cur-close', closingLesson);
+  setText(c.bNext, !last ? 'Volgende →' : !closingLesson ? (lab ? 'Terug naar eerste scherm' : 'Terug naar lessen') :
+    rest.length ? `Nog ${rest.length} ${rest.length === 1 ? 'stap' : 'stappen'} open` : 'Les afsluiten');
+  setDisabled(c.bNext, closingLesson ? (rest.length > 0 || closing) : !settled(l, s));
   const open = l.steps.findIndex(x => !settled(l, x)), pop0 = popAt[l.lesson_id + '/' + si];
   c.resumeTo = open;
-  setHidden(c.resume, !(open > si && !(last && open === si)));
-  setText(c.resume, last && rest.length ? `Naar stap ${l.steps.indexOf(rest[0]) + 1}` : `Verder bij stap ${open + 1}`);
-  if (last && rest.length) { c.resumeTo = l.steps.indexOf(rest[0]); setHidden(c.resume, false); }
+  setHidden(c.resume, lab || open <= si);
+  setText(c.resume, `Verder bij stap ${open + 1}`);
+  if (!lab && closingLesson && rest.length) { c.resumeTo = l.steps.indexOf(rest[0]); setHidden(c.resume, false); }
   const tk = st === 'gedaan' ? '✓' : st === 'overgeslagen' ? '↷' : '';
   setText(c.tick, tk); setHidden(c.tick, !tk);
   const tcls = 'cur-tick' + (st === 'overgeslagen' ? ' skipped' : '') + (st === 'gedaan' && performance.now() - (pop0 || -1e9) < 600 ? ' pop' : '') + (tk ? '' : ' hidden');
@@ -409,6 +607,11 @@ function patch() {
   setHidden(c.hint, !(!settled(l, s) && si < l.steps.length - 1));
   setText(c.msg, saveFail ? 'Voortgang kon niet worden opgeslagen.' : msg);
   if (c.vals) for (const k of s.meter) setText(c.vals[k], meterValue(k));
+  if (lab) {
+    setText(R.diagnostics, t || (reading(s) ? 'Beschikbaar als naslag' : 'Vrij doorloopbaar'));
+    R.labLesson.value = String(li);
+    R.labStep.value = String(si);
+  }
 }
 
 const lesNr = l => { const m = /(\d+)$/.exec(l.lesson_id); return m ? Number(m[1]) : null; };   // level-1 = Les 1 (level-0 staat niet in het Les-paneel)
@@ -431,29 +634,34 @@ function patchList() {
   data.lessen.forEach((l, i) => {
     const r = R.rows[i]; if (!r) return;
     const n = l.steps.filter(s => status(l, s)).length;
-    const klaar = l.steps.length > 0 && n === l.steps.length;
-    setText(r.count, klaar ? '✓' : `${n} van ${l.steps.length}`);
+    const count = l.steps.filter(s => !reading(s)).length;
+    const klaar = count > 0 && n === l.steps.length;
+    setText(r.count, klaar ? '✓' : count ? `${n} van ${count}` : 'Naslag');
     r.count.classList.toggle('cur-klaar', klaar);
-    const w = l.steps.length ? Math.round(100 * n / l.steps.length) + '%' : '0%';
+    const w = count ? Math.round(100 * n / count) + '%' : '0%';
     if (r.fill.style.width !== w) r.fill.style.width = w;
   });
 }
 
 function setView(v) {
+  if (v !== 'les') stopUsb();
   view = v;
   setHidden(R.list, v !== 'list'); setHidden(R.les, v !== 'les'); setHidden(R.back, v !== 'les');
 }
 
 function openLes(i) {
-  li = i; const l = lesson();
+  stopUsb();
+  li = i;
   si = 0;                                  // een les opent altijd bij stap 1; "Verder bij stap X" springt naar de eerste open stap
   stay = false; doneAt = 0; msg = '';
   buildSide(); buildCard(); setView('les'); patch();
+  syncUsb();
 }
 
 function build() {
   buildList();
   if (!data.lessen.length) return setView('list');
+  if (lab) { buildLabSelectors(); openLes(0); return; }
   setView('list'); patch();                // de app opent de lessenlijst, niet de laatst geopende les
 }
 
@@ -484,10 +692,14 @@ function setOpen(on) {
   root.classList.toggle('hidden', !on);
   document.body.classList.toggle('les-open', on);
   document.getElementById('les-open')?.setAttribute('aria-expanded', String(on));
-  try { localStorage.setItem(OPEN_KEY, on ? '1' : '0'); } catch (e) { /* geen opslag: dan niet onthouden */ }
+  if (!lab) {
+    try { localStorage.setItem(OPEN_KEY, on ? '1' : '0'); } catch (e) { /* geen opslag: dan niet onthouden */ }
+  }
+  syncUsb();
 }
 
 async function refresh() {
+  if (lab) return;
   try { progress = await (await fetch('/api/cursus/voortgang')).json(); } catch (e) { /* oude voortgang blijft */ }
   patch();
 }
@@ -495,25 +707,86 @@ async function refresh() {
 // ---------------------------------------------------------------- start
 
 function connect() {
-  const ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onclose = () => { S = null; setTimeout(connect, 1500); };
+  const ws = socket = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws`);
+  ws.onclose = () => {
+    S = null;
+    receivedAt = 0;
+    stopUsb();
+    tickUsb();
+    patch();
+    setTimeout(connect, 1500);
+  };
   ws.onmessage = e => {
     let m; try { m = JSON.parse(e.data); } catch (x) { return; }
     if (m.type === 'config') { sim = !!m.sim; patch(); }
-    else if (m.type === 'state') { S = m; tick(); }
+    else if (m.type === 'state') { S = m; receivedAt = performance.now(); tick(); }
+    else if (m.type === 'tutorial_usb' && m.request === usbRequest && usbRequested) {
+      usbAttempt = m.active ? m : null;
+      usbRequested = m.active;
+      if (!m.active) usbRetryAt = performance.now() + 1000;
+      patch();
+    }
   };
 }
 
 async function load() {
   try {
     data = await (await fetch('/api/cursus')).json();
-    progress = await (await fetch('/api/cursus/voortgang')).json();
+    if (!lab) progress = await (await fetch('/api/cursus/voortgang')).json();
   } catch (e) { data = { lessen: [], events: {}, stable_s: 2, auto_next_s: 10 }; }
   build();
 }
 
+function buildLabSelectors() {
+  R.labLesson.replaceChildren(...data.lessen.map((l, i) => h('option', { value: i }, l.titel)));
+  labSteps(0);
+}
+
+function labSteps(i) {
+  R.labStep.replaceChildren(...data.lessen[i].steps.map((s, j) => h('option', { value: j }, `${j + 1}. ${s.titel}`)));
+}
+
+function labControls() {
+  const select = (name, ref, options, onChange) => {
+    R[ref] = h('select', { onchange: onChange }, options.map(([key, text]) => h('option', { value: key }, text)));
+    return h('label', {}, name, R[ref]);
+  };
+  const lessonPicker = select('Les', 'labLesson', [], e => {
+    const i = Number(e.target.value);
+    labSteps(i);
+    openLes(i);
+  });
+  const stepPicker = select('Scherm', 'labStep', [], e => go(Number(e.target.value)));
+  const source = select('Databron', 'labSource', [['test', 'Gesimuleerde testdata'], ['live', 'Live status']], e => {
+    lab.source = e.target.value;
+    R.labScenario.disabled = lab.source !== 'test';
+    const usb = lesson().steps.find(usesUsb);
+    if (usb && status(lesson(), usb)) save(lesson(), usb, null);
+    tickUsb(); patch();
+  });
+  const scenarios = select('USB-scenario', 'labScenario', Object.entries(usbScenarios).map(([k, v]) => [k, v[0]]), e => {
+    lab.scenario = e.target.value;
+    if (usesUsb(R.card?.s) && status(lesson(), R.card.s) === 'overgeslagen') save(lesson(), R.card.s, null);
+    tickUsb(); patch();
+  });
+  const reset = (all) => {
+    if (!R.card) return;
+    stopUsb();
+    if (all) lab.progress = {};
+    else if (lab.progress[lesson().lesson_id]) delete lab.progress[lesson().lesson_id][R.card.s.id];
+    if (all || usesUsb(R.card.s)) { lab.scenario = 'none'; R.labScenario.value = 'none'; }
+    buildCard();
+    tickUsb(); patch();
+  };
+  R.diagnostics = h('p', { class: 'cur-lab-status', role: 'status' });
+  return h('section', { class: 'cur-lab', 'aria-label': 'Tutorial Lab instellingen' }, lessonPicker, stepPicker, source, scenarios,
+    h('div', { class: 'cur-bar' }, h('button', { class: 'btn btn-sm', onclick: () => reset(false) }, 'Stap resetten'),
+      h('button', { class: 'btn btn-sm', onclick: () => reset(true) }, 'Testvoortgang wissen')), R.diagnostics);
+}
+
 function init() {
   if (!root) return;
+  document.body.classList.toggle('tutorial-lab', !!lab);
   R.badge = h('div', { class: 'cur-badge' });
   R.side = h('div', { class: 'cur-top' });
   R.main = h('div', { class: 'cur-main' });
@@ -524,9 +797,10 @@ function init() {
   const paintSnd = () => { R.snd.textContent = sfx.enabled ? '🔊' : '🔇'; R.snd.title = sfx.enabled ? 'Geluid uitzetten' : 'Geluid aanzetten'; R.snd.setAttribute('aria-label', R.snd.title); R.snd.setAttribute('aria-pressed', String(sfx.enabled)); };
   paintSnd();
   root.replaceChildren(
-    h('div', { class: 'cur-head' }, R.back, h('span', { class: 'cur-title' }, 'Les'), R.badge, R.snd,
-      h('button', { class: 'btn btn-ghost btn-sm', 'aria-label': 'Sluit het lespaneel', onclick: () => setOpen(false) }, '✕')),
-    R.list, R.les);
+    h('div', { class: 'cur-head' }, lab ? null : R.back, h('span', { class: 'cur-title' }, lab ? 'Tutorial Lab' : 'Les'), R.badge, R.snd,
+      lab ? h('a', { class: 'btn btn-ghost btn-sm', href: '/admin' }, 'Terug naar Admin') :
+        h('button', { class: 'btn btn-ghost btn-sm', 'aria-label': 'Sluit het lespaneel', onclick: () => setOpen(false) }, '✕')),
+    lab ? labControls() : null, R.list, R.les);
   ['pointerdown', 'keydown'].forEach(t => root.addEventListener(t, () => hintReset(false)));   // activiteit in het paneel: teller opnieuw
   R.main.addEventListener('click', e => { if (e.target instanceof HTMLImageElement && e.target.classList.contains('cur-media')) zoom(e.target); });
   document.getElementById('les-open')?.addEventListener('click', () => {
@@ -536,7 +810,15 @@ function init() {
   });
   let was = false;
   try { was = localStorage.getItem(OPEN_KEY) === '1'; } catch (e) { /* standaard dicht */ }
-  setOpen(was);                                   // alleen wat de gebruiker zelf koos; nooit door een gebeurtenis
+  setOpen(lab ? true : was);
+  document.addEventListener('visibilitychange', () => { syncUsb(); patch(); });
+  setInterval(() => {
+    if (!sessionUsb() && (usbRequested || usbReceipt)) {
+      tickUsb();
+      if (S) tick();
+      patch();
+    }
+  }, 300);
   load();
   connect();
 }

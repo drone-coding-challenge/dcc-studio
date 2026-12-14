@@ -63,6 +63,52 @@
 .cur-close { min-width: 60%; padding: 10px 16px; font-size: var(--fs-14); font-weight: 700; }
 .cur-close:not(:disabled) { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
 .cur.cur-fin { animation: cur-fin 1.2s ease-out; }
+.cur-lesson-name { margin: 0; color: var(--accent-text); font-size: var(--fs-12); font-weight: 650; }
+.cur-card h2:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 3px; }
+.cur-text pre { margin: 0 0 8px; padding: 8px; overflow-x: auto; background: var(--panel-2); border-radius: var(--r-6); }
+.cur-text pre code { padding: 0; }
+.cur-reference, .cur-reference-content { padding: 8px 10px; margin: 0; border: 1px solid var(--border-strong); border-radius: var(--r-6); color: var(--muted); }
+.cur-reference-content summary { cursor: pointer; color: var(--text); }
+.cur-reference-content .cur-text { margin-top: 8px; color: var(--text); }
+.cur-route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.cur-route li { position: relative; padding: 8px 2px; border: 1px solid var(--border-strong); border-radius: var(--r-6);
+  text-align: center; font-size: var(--fs-12); }
+.cur-route li:not(:last-child)::after { content: '→'; position: absolute; right: -12px; color: var(--muted); }
+.cur-equipment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cur-equipment li { display: grid; grid-template-rows: 64px auto; gap: 6px; justify-items: center; align-items: center; padding: 8px;
+  text-align: center; border: 1px solid var(--border-strong); border-radius: var(--r-6); }
+.cur-equipment img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-6); background: white; }
+.cur-equipment svg { width: 40px; height: 40px; fill: none; stroke: var(--accent-text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cur-safety { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--border-strong); border-radius: var(--r-6); }
+.cur-safety legend { padding: 0 4px; font-weight: 650; }
+.cur-safety label { display: grid; grid-template-columns: 19px 1fr; gap: 8px; padding: 6px; cursor: pointer; }
+.cur-safety input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+.cur-check-count { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.usb-diagram { display: block; width: 100%; max-height: 150px; padding: 6px; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-6); }
+.usb-diagram g { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; color: var(--muted); }
+.usb-diagram .usb-laptop { color: var(--text); }
+.usb-port { fill: currentColor; }
+.usb-devices { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.usb-device { display: grid; grid-template-columns: 12px 1fr; gap: 2px 6px; padding: 7px 9px; border: 1px solid var(--border-strong); border-radius: var(--r-6); }
+.usb-device::before { content: '●'; color: var(--muted); }
+.usb-device-state { grid-column: 2; font-size: var(--fs-12); }
+.usb-device[data-state="available"]::before, .usb-device[data-state="ready"]::before { color: var(--ok); }
+.usb-device[data-state="error"]::before, .usb-device[data-state="disconnected"]::before { color: var(--err); }
+.usb-diagram g[data-state="available"], .usb-diagram g[data-state="ready"] { color: var(--ok); }
+.usb-diagram g[data-state="waiting"] { color: var(--accent-text); }
+.usb-diagram g[data-state="error"], .usb-diagram g[data-state="disconnected"] { color: var(--err); }
+@media (prefers-reduced-motion: no-preference) { .usb-diagram g { transition: color .22s ease; } }
+
+.tutorial-lab #view-panel, .tutorial-lab #view-scripts, .tutorial-lab .topbar .tabs,
+.tutorial-lab .topbar > button:not(#theme-toggle):not(#emergency) { display: none; }
+.tutorial-lab .cur { width: min(100%, 720px); right: auto; left: 50%; transform: translateX(-50%); border-inline: 1px solid var(--border); }
+.tutorial-lab .cur-main { padding-inline: clamp(12px, 5vw, 130px); }
+.tutorial-lab .cur-badge { color: var(--accent-text); font-weight: 650; }
+.cur-lab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.cur-lab label { display: grid; gap: 2px; min-width: 0; }
+.cur-lab select { width: 100%; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--r-6); background: var(--panel-2); color: var(--text); font: inherit; }
+.cur-lab .cur-bar, .cur-lab-status { grid-column: 1 / -1; margin: 0; }
+.cur-lab-status { color: var(--muted); font-size: var(--fs-12); }
 @media (prefers-reduced-motion: reduce) { .cur-dot.pop, .cur-tick.pop, .cur.cur-fin { animation: none; } }
 
 /* Waarschuwing voor een lege accu: een band onder de bovenbalk, boven alle tabbladen */

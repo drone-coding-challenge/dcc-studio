@@ -20,6 +20,9 @@ from gui import lesson_events as ev  # noqa: E402
 CURSUS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "cursus")   # optioneel: een andere map
 LES_KEYS = {"schema_version", "lesson_id", "titel", "missie", "steps"}
 STEP_KEYS = {"id", "kind", "titel", "tekst", "media", "event", "veilig_doorgaan", "meter", "items", "hints", "buzz_hints"}
+TUTORIAL_KEYS = {"naslag", "naslag_media"}
+COMPONENTS = {"goals": "goals", "mission": "mission", "equipment": "equipment",
+              "safety": "safety-checklist", "usb": "hardware-status"}
 MEDIA_KEYS = {"type", "src", "alt"}
 TEXT_BAD = re.compile(r"<\s*[a-zA-Z/!?]|javascript:|data:text|\bon[a-z]+\s*=|&#|\\u00[0-9a-f]{2}", re.I)
 PLAATS_BAD = re.compile(r"\[[^\[\]]*TOEVOEGEN", re.I)            # plaatsaanduiding uit de bron, bijvoorbeeld [AFBEELDING TOEVOEGEN: ...]
@@ -42,22 +45,34 @@ def check_les(folder, errors):
     if not isinstance(les, dict) or les.get("schema_version") != 1:
         err("schema_version moet 1 zijn")
         return None
-    if set(les) - LES_KEYS:
-        err(f"onbekende velden: {sorted(set(les) - LES_KEYS)}")
+    modern = name.startswith("lesson-")
+    allowed = LES_KEYS | TUTORIAL_KEYS if modern else LES_KEYS
+    if set(les) - allowed:
+        err(f"onbekende velden: {sorted(set(les) - allowed)}")
     if les.get("lesson_id") != name or not ID_RE.match(str(name)):
         err("lesson_id moet gelijk zijn aan de mapnaam")
     seen = []
     for st in les.get("steps", []):
         sid = st.get("id", "?")
         where = f"stap {sid}"
-        if set(st) - STEP_KEYS or STEP_KEYS - set(st):
-            err(f"{where}: velden kloppen niet (teveel: {sorted(set(st) - STEP_KEYS)}, ontbreekt: {sorted(STEP_KEYS - set(st))})")
+        expected = STEP_KEYS | {"component"} if modern else STEP_KEYS
+        if set(st) != expected:
+            err(f"{where}: velden kloppen niet (teveel: {sorted(set(st) - expected)}, ontbreekt: {sorted(expected - set(st))})")
             continue
         if not ID_RE.match(str(sid)):
             err(f"{where}: ongeldig ID")
         if sid in seen:
             err(f"{where}: dubbel ID")
         seen.append(sid)
+        if modern:
+            component = COMPONENTS.get(sid, "reference") if name == "lesson-1" else "reference"
+            kinds = {"safety-checklist": "checklist", "hardware-status": "automatisch"}
+            if st["component"] != component or st["kind"] != kinds.get(component, "uitleg"):
+                err(f"{where}: component en soort komen niet overeen met de fase")
+            if st["event"] != ("tutorial_usb" if component == "hardware-status" else None):
+                err(f"{where}: onjuiste gebeurtenis voor {component}")
+            if component == "safety-checklist" and len(st["items"]) != 4:
+                err(f"{where}: verwacht vier expliciete controles")
         if st["kind"] not in ev.KINDS:
             err(f"{where}: onbekende soort {st['kind']}")
         if st["event"] is not None and st["event"] not in ev.EVENTS:
@@ -76,29 +91,45 @@ def check_les(folder, errors):
             if m not in ev.METERS:
                 err(f"{where}: onbekende meetwaarde {m}")
         check_hints(st["buzz_hints"], st["kind"], where, err)
-        for text in [st["titel"], st["tekst"]] + list(st["items"]) + list(st["hints"]):
+        body = st["tekst"]
+        if modern and isinstance(body, str):
+            body = re.sub(r"(?ms)^(```|~~~)[^\n]*\n.*?^\1[^\S\n]*$", "", body)
+            body = re.sub(r"`[^`\n]+`", "", body)   # de renderer toont voorbeelden uitsluitend als tekst
+        for text in [st["titel"], body] + list(st["items"]) + list(st["hints"]):
             if not isinstance(text, str):
                 err(f"{where}: tekstveld is geen tekst")
             elif TEXT_BAD.search(text):
                 err(f"{where}: uitvoerbare of HTML-achtige tekst: {TEXT_BAD.search(text).group(0)!r}")
             elif PLAATS_BAD.search(text):
                 err(f"{where}: plaatsaanduiding staat nog in de tekst: {PLAATS_BAD.search(text).group(0)!r}")
-            elif CMD_BAD.search(text):
+            elif not modern and CMD_BAD.search(text):
                 err(f"{where}: tekst bevat een vlucht- of API-opdracht: {CMD_BAD.search(text).group(0)!r}")
-        for md in st["media"]:
-            if set(md) != MEDIA_KEYS or md["type"] not in ("image", "video"):
-                err(f"{where}: media-veld klopt niet")
-                continue
-            src = md["src"]
-            ext = os.path.splitext(src)[1].lower()
-            full = os.path.normpath(os.path.join(folder, src))
-            if ".." in src.split("/") or os.path.isabs(src) or not full.startswith(folder + os.sep):
-                err(f"{where}: ongeldig mediapad {src}")
-            elif ext not in ev.MEDIA_EXT:
-                err(f"{where}: extensie {ext} niet toegestaan")
-            elif not os.path.isfile(full):
-                err(f"{where}: bestand ontbreekt: {src}")
+        check_media(st["media"], folder, where, err)
+    if modern:
+        if not isinstance(les.get("naslag"), str) or not isinstance(les.get("naslag_media"), list):
+            err("naslag en naslag_media ontbreken of hebben een ongeldig formaat")
+        else:
+            check_media(les["naslag_media"], folder, "naslag", err)
+    if name == "lesson-1" and (len(seen) != 30 or seen[:5] != list(COMPONENTS)
+                               or "axis-trainer" not in seen or seen[-4:] != ["experiments", "depth", "challenge", "result"]):
+        err("schermvolgorde van Les 1 wijkt af van het tutorialontwerp")
     return seen
+
+
+def check_media(media, folder, where, err):
+    for md in media:
+        if set(md) != MEDIA_KEYS or md["type"] not in ("image", "video"):
+            err(f"{where}: media-veld klopt niet")
+            continue
+        src = md["src"]
+        ext = os.path.splitext(src)[1].lower()
+        full = os.path.normpath(os.path.join(folder, src))
+        if ".." in src.split("/") or os.path.isabs(src) or not full.startswith(folder + os.sep):
+            err(f"{where}: ongeldig mediapad {src}")
+        elif ext not in ev.MEDIA_EXT:
+            err(f"{where}: extensie {ext} niet toegestaan")
+        elif not os.path.isfile(full):
+            err(f"{where}: bestand ontbreekt: {src}")
 
 
 HINT_KEYS = {"tekst", "na_s", "doel"}

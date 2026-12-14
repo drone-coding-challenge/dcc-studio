@@ -273,6 +273,222 @@
    "rand": true,
    "alt": "Scripts: de editor met een voorbeeldscript",
    "script": "10"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "connect",
+   "naam": "paneel-drones-verbonden.png",
+   "scherm": "panel",
+   "element": "#drone-list .drone-card",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: de kaart van een drone in de lijst met drones (simulatie)",
+   "verbind": true,
+   "verberg": [
+    ".drone-meta",
+    ".checks",
+    ".chips",
+    "[data-ref=fail]"
+   ]
+  },
+  {
+   "les": "lesson-1",
+   "stap": "axis-trainer",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "hover-trainer",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "predict",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "takeoff",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "hover",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "pitch-flight",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "roll-flight",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "yaw-flight",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "height-flight",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-1",
+   "stap": "land",
+   "naam": "paneel-besturing.png",
+   "scherm": "panel",
+   "element": ".inspector",
+   "marge": 12,
+   "rand": true,
+   "alt": "Het Panel: rechts de besturing en metingen (indeling, zonder meetwaarden)"
+  },
+  {
+   "les": "lesson-2",
+   "stap": "square",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-2",
+   "stap": "circle",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-2",
+   "stap": "figure-eight",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-3",
+   "stap": "read",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-3",
+   "stap": "detective",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-4",
+   "stap": "loop",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-4",
+   "stap": "stop",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-5",
+   "stap": "mission",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
+  },
+  {
+   "les": "lesson-6",
+   "stap": "map",
+   "naam": "scripts-editor.png",
+   "scherm": "scripts",
+   "element": ".sc-main",
+   "marge": 12,
+   "rand": true,
+   "alt": "Scripts: de editor met een voorbeeldscript",
+   "script": "10"
   }
  ]
 }

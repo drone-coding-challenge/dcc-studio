@@ -174,7 +174,8 @@ async def cursus_file(request):
     found = cursus.media(request.match_info["lesid"], request.match_info["path"])
     if found is None:
         return web.Response(status=404, text="niet gevonden")
-    return web.FileResponse(found[1], headers={"Content-Type": found[0], "Cache-Control": "no-cache"})
+    return web.FileResponse(found[1], headers={"Content-Type": found[0], "Cache-Control": "no-cache",
+        "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox"})
 
 
 async def cursus_progress_get(request):
@@ -183,6 +184,12 @@ async def cursus_progress_get(request):
 
 async def cursus_progress_set(request):
     data = await body(request)
+    if data.get("lesson") == "lesson-1" and data.get("step") == "usb" and data.get("status") is not None:
+        hub = request.app["hub"]
+        if data.get("mode") != ("sim" if hub.sim else "hw"):
+            return fail("De USB-uitkomst hoort bij de huidige Studio-modus")
+        if data.get("mode") == "hw" and not hub.usb_tutorial_ready(data.get("proof")):
+            return fail("De actuele USB-meting is nog niet bevestigd")
     error = cursus.set_progress(data.get("mode"), data.get("lesson"), data.get("step"), data.get("status"))
     return fail(error) if error else ok()
 
@@ -536,8 +543,15 @@ def setup_routes(app):
     r.add_get("/api/admin/drones", admin_drones_get)
     r.add_post("/api/admin/drones", admin_drones_post)
     r.add_get("/admin", admin_page)
+    r.add_get("/tutorial-lab", tutorial_lab)
 
 
 async def admin_page(request):
     return web.FileResponse(os.path.join(config.ROOT, "web", "admin.html"),
                             headers={"Cache-Control": "no-cache"})
+
+
+async def tutorial_lab(request):
+    require_admin(request)
+    return web.FileResponse(os.path.join(config.ROOT, "web", "index.html"),
+                            headers={"Cache-Control": "no-store"})

@@ -43,9 +43,12 @@ def list_cursus():
     lessen = []
     d = cursus_dir()
     if os.path.isdir(d):
-        for name in sorted(os.listdir(d)):
+        names = set(os.listdir(d))
+        for name in sorted(names):
+            if name in HIDDEN or (name.startswith("level-") and "lesson-" + name[6:] in names):
+                continue
             les = _load(name)
-            if les and name not in HIDDEN:
+            if les:
                 lessen.append(les)
     return {"lessen": lessen, "events": {k: v["blijvend"] for k, v in ev.EVENTS.items()},
             "sim_handmatig": list(ev.SIM_HANDMATIG), "hint_doelen": ev.HINT_DOELEN, "hint_standaard": ev.STANDAARD_HINTS,
@@ -91,7 +94,13 @@ def set_progress(mode, lesid, step_id, status):
         return "Onbekende stap"
     if status is not None and status not in ev.STATUSES:
         return "Onbekende status"
-    if status == "overgeslagen" and step.get("event"):
+    component = step.get("component")
+    if status is not None and component == "reference":
+        return "Naslag registreert geen resultaat"
+    if status == "gedaan" and mode == "sim" and component == "hardware-status":
+        return "Kies de simulatieroute voor deze USB-stap"
+    sim_usb = component == "hardware-status" and mode == "sim"
+    if status == "overgeslagen" and step.get("event") and not sim_usb:
         return "Een gemeten stap kun je niet overslaan"
     if status == "overgeslagen" and step.get("kind") in ev.HANDMATIG:
         return "Een veiligheidsstap of checklist kun je niet overslaan"
