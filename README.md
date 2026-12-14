@@ -42,6 +42,18 @@ en het update-icoon. Daarna één keer herstarten. De repository is publiek: inl
 Opties (achter `bash -s --`): `--droogloop` laat alleen zien wat er zou gebeuren, `--ja` slaat de
 bevestigingsvraag over.
 
+sudo apt update && sudo apt install -y git curl
+git clone https://github.com/drone-coding-challenge/dcc-studio.git ~/CrazyflyCoding
+cd ~/CrazyflyCoding
+chmod +x install_ubuntu.sh update.sh start.sh
+./install_ubuntu.sh --service --buzz
+
+sudo mkdir -p /etc/systemd/system/crazyfly-coding.service.d
+printf '[Service]\nEnvironment=CF_REPO=https://github.com/drone-coding-challenge/dcc-studio.git\n' | sudo tee /etc/systemd/system/crazyfly-coding.service.d/repo.conf
+echo 'export CF_REPO=https://github.com/drone-coding-challenge/dcc-studio.git' >> ~/.profile
+sudo systemctl daemon-reload && sudo systemctl restart crazyfly-coding
+
+
 ## Overstappen van de oude versie
 
 Staat er nog de oude software (het originele project, in `~/CrazyflieDroneCoding` met de service
