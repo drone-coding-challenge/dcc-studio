@@ -266,8 +266,7 @@ function onState(msg) {
   }
   const accu = {};                                      // alleen een waarschuwing op het scherm
   for (const [name, t] of Object.entries(msg.drones)) {
-    const v = t.vbat_avg || t.vbat;
-    accu[name] = { live: LIVE.includes(t.status) && !!v, pct: battPct(v) * 100 };
+    accu[name] = { live: LIVE.includes(t.status) && !!(t.vbat_avg || t.vbat), pct: battPct(t) * 100 };
   }
   feedBatteryWarning(accu);
   renderStatusBar($('drone-status'), Object.fromEntries(Object.entries(msg.drones).map(([n, t]) => [n, t.health])), !!msg.script_busy);
@@ -289,11 +288,11 @@ function renderCardIn(c, t) {
   c.pill.title = h.why;
   const live = LIVE.includes(t.status);
   const v = t.vbat_avg || t.vbat;
-  const pct = battPct(v);
+  const pct = battPct(t);
   const lader = t.charge === 1 ? ' · ⚡ Laden' : t.charge === 2 ? ' · 🔌 Vol' : '';   // pm.state van de drone
   c.volt.textContent = live && v ? `${Math.round(pct * 100)}% · ${v.toFixed(2)} V${lader}` : '– V';
-  c.volt.title = 'Geschat uit de spanning van de 1S LiPo (350 mAh). Tijdens het vliegen zakt de spanning ' +
-    'door de belasting, dan lijkt de accu leger dan hij is.';
+  c.volt.title = 'Geschat uit de spanning van de 1S LiPo (350 mAh), gecorrigeerd voor de belasting van de motoren. ' +
+    'Tijdens het vliegen daalt het percentage alleen; na de landing herstelt het naar de rustspanning.';
   const bad = (t.checks || []).filter(i => !i.ok);
   renderMotors(c.motors, t.motor_result);
   const chips = live ? deckChips(t) : '';
@@ -319,23 +318,9 @@ function renderMotors(el, r) {
   if (el.dataset.v !== text + cells) { el.dataset.v = text + cells; el.innerHTML = cells + `<span>${text}</span>`; }
 }
 
-// Lading van een 1S LiPo (3,7 V, zoals de 350 mAh-accu van de Crazyflie) uit de spanning in rust.
-// Een LiPo is niet lineair: tussen 3,7 en 3,9 V zit het grootste deel van de lading.
-const LIPO_CURVE = [[3.27, 0], [3.61, 5], [3.69, 10], [3.71, 15], [3.73, 20], [3.75, 25], [3.77, 30],
-  [3.79, 35], [3.80, 40], [3.82, 45], [3.84, 50], [3.85, 55], [3.87, 60], [3.91, 65], [3.95, 70],
-  [3.98, 75], [4.02, 80], [4.08, 85], [4.11, 90], [4.15, 95], [4.20, 100]];
-
-function battPct(v) {
-  if (!v) return 0;
-  if (v <= LIPO_CURVE[0][0]) return 0;
-  for (let i = 1; i < LIPO_CURVE.length; i++) {
-    const [v1, p1] = LIPO_CURVE[i];
-    if (v <= v1) {
-      const [v0, p0] = LIPO_CURVE[i - 1];
-      return (p0 + (p1 - p0) * (v - v0) / (v1 - v0)) / 100;
-    }
-  }
-  return 1;
+// Het percentage (0 tot 1) komt van de server (core/battery.py: motorcompensatie, filter, alleen dalen in de vlucht).
+function battPct(t) {
+  return Number.isFinite(t.pct) ? t.pct / 100 : 0;
 }
 
 function renderScan(scan) {

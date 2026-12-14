@@ -21,6 +21,7 @@ from types import SimpleNamespace
 import cf_script
 import config
 from core import decks as deck_info
+from core.battery import BatteryEstimator
 from core.errors import explain
 from core.sensors import (RANGE_NAMES, drone_health, decode_supervisor, mm_to_m, supervisor_problem,
                           supervisor_text, to_world)
@@ -136,6 +137,7 @@ class DroneLink:
         self._cmd_time = 0.0
         self._land_request = threading.Event()
         self._vbat_avg = 0.0
+        self._batt = BatteryEstimator()
         self.t = self._empty()
 
     # ------------------------------------------------------------------ status
@@ -146,7 +148,7 @@ class DroneLink:
             "x": None, "y": None, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0,
             "gyro": [0.0, 0.0, 0.0], "acc": [0.0, 0.0, 0.0],
             "ranges": {r: None for r in RANGE_NAMES}, "zrange": None, "squal": None,
-            "vbat": 0.0, "charge": None, "motors": [0, 0, 0, 0], "link": None, "updated": 0.0,
+            "vbat": 0.0, "pct": None, "charge": None, "motors": [0, 0, 0, 0], "link": None, "updated": 0.0,
             "supervisor": None, "motor_log": False,
         }
 
@@ -209,6 +211,7 @@ class DroneLink:
             self.t = self._empty()
             self.raw = {}
             self._vbat_avg = 0.0
+            self._batt.reset()
             self.checks = []
             self._set_status("connected")
             self.reconnect_try = 0
@@ -414,6 +417,7 @@ class DroneLink:
                 t["vbat"] = data["pm.vbat"]
                 self._vbat_avg = (data["pm.vbat"] if self._vbat_avg == 0.0
                                   else 0.9 * self._vbat_avg + 0.1 * data["pm.vbat"])
+                t["pct"] = self._batt.update(data["pm.vbat"], t["motors"], t["charge"])
             if "supervisor.info" in data:
                 t["supervisor"] = int(data["supervisor.info"])
             if "motor.m1" in data:
@@ -687,6 +691,7 @@ class DroneLink:
             self._vbat_avg = config.BATTERY_MIN - 0.08   # anders duurt het even voor het gemiddelde zakt
         elif kind == "reset":
             self._vbat_avg = 0.0
+            self._batt.reset()
 
     def arm(self):
         """Alleen armen: de motoren zijn dan klaar, maar de drone stijgt nog niet op."""

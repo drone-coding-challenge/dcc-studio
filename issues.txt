@@ -125,3 +125,9 @@ Afgehandeld in 0.9.11: niet gearmd is groen OK; alleen als armen echt niet kan i
 Scope: alleen testen; niet in een browser bekeken.
 Klaar als: alles gezien.
 Test: python start_interface.py --sim.
+
+#026 | Accupercentage klopt niet tijdens het vliegen | Status: klaar
+Probleem: motoren trekken stroom, voltage zakt (sag), percentage zakt te hard en komt na de landing terug.
+Oplossing: core/battery.py (motorcompensatie + filter + alleen dalen tijdens de vlucht + herstel na landing); waarschuwing <5% gebruikt pm.state; instellingen bovenaan core/battery.py; LOG = True voor testvluchten.
+Scope: alleen main; niet getest met een echte drone (AGENTS.md), alleen simulatie.
+Test: vlucht van een paar minuten, percentage voor/tijdens/na bekijken.
