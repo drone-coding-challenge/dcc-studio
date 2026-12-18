@@ -19,6 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from gui import lesson_events as ev  # noqa: E402
+from gui.tutorial_contract import COMPONENTS, MISSION_ITEMS, OPTIONAL  # noqa: E402
 
 SRC = os.path.join(ROOT, "lessons-source", "docs")
 ALT_SRC = os.path.join(ROOT, "lessen", "docs")
@@ -201,8 +202,6 @@ def from_legacy_steps_json(path, out_dir):
 
 
 HEADING = re.compile(r"^(#{2,6}) (.+)$")
-TUTORIAL_COMPONENTS = {"goals": "goals", "mission": "mission", "equipment": "equipment",
-                       "safety": "safety-checklist", "usb": "hardware-status"}
 
 
 def student_sections(text, wanted):
@@ -260,8 +259,8 @@ def from_steps_json(path, out_dir):
     steps = []
     for screen in screens:
         sid = screen["id"]
-        component = TUTORIAL_COMPONENTS.get(sid, "reference") if lid == "lesson-1" else "reference"
-        items = screen["checklist"] if component == "safety-checklist" else []
+        component, kind = COMPONENTS.get(sid, ("reference", "uitleg")) if lid == "lesson-1" else ("reference", "uitleg")
+        items = screen["checklist"] if kind == "checklist" else []
         lines = sections[screen["heading"]]
         if items:
             labels = [line[6:] for line in lines if line.startswith("- [ ] ")]
@@ -271,10 +270,17 @@ def from_steps_json(path, out_dir):
         body = re.sub(r"\n---\s*$", "", "\n".join(lines).strip()).strip()
         body, media = media_of(src_dir, out_dir, body)
         event = "tutorial_usb" if component == "hardware-status" else None
-        kind = "checklist" if items else "uitleg"
         title = re.sub(r"^\d+\. ", "", screen["heading"])
         rendered = step(sid, kind, title, "", media, event=event)
         rendered.update(component=component, tekst=body, items=items)
+        if component == "quiz":
+            rendered["quiz"] = screen["quiz"]
+        if lid == "lesson-1" and sid in MISSION_ITEMS:
+            rendered["progress_items"] = screen["progress_items"]
+        if lid == "lesson-1" and sid in OPTIONAL:
+            if screen.get("required") is not False:
+                raise ValueError(f"{lid}/{sid}: verwacht een optioneel scherm")
+            rendered["optional"] = True
         steps.append(rendered)
     reference_text, reference_media = media_of(src_dir, out_dir, "\n".join(reference).strip())
     return {"schema_version": 1, "lesson_id": lid, "titel": markdown.splitlines()[0].removeprefix("# "),
@@ -322,7 +328,7 @@ def main():
                 jobs.append((path, from_steps_json))
             elif not modern and re.fullmatch(r"level-[1-6]", lid):
                 jobs.append((path, from_legacy_steps_json))
-        elif name.startswith("01 ") and os.path.isfile(os.path.join(folder, "README.md")):
+        elif not modern and name.startswith("01 ") and os.path.isfile(os.path.join(folder, "README.md")):
             jobs.append((os.path.join(folder, "README.md"), level0))
     if modern and imported != STUDENT_LESSONS:
         raise ValueError(f"Vastgezette lessen ontbreken: {sorted(STUDENT_LESSONS - imported)}")

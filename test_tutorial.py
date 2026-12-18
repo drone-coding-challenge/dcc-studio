@@ -1,5 +1,6 @@
 """Passieve tutorialstatus met geïsoleerde USB-bestanden en gamepadevents."""
 
+import asyncio
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from gui import cursus, gamepad, tutorial_usb
 from gui.hub import Hub
 from gui.server import create_app, handle_command
+from gui.tutorial_flight import AXIS, PHASES, TutorialFlight, zero
 
 
 class TutorialTest(unittest.TestCase):
@@ -24,7 +26,12 @@ class TutorialTest(unittest.TestCase):
             self.assertIsNotNone(cursus.set_progress("sim", "lesson-1", "usb", "gedaan"))
             self.assertIsNone(cursus.set_progress("sim", "lesson-1", "usb", "overgeslagen"))
             self.assertEqual(cursus.read_progress()["sim"]["lesson-1"], {"usb": "overgeslagen"})
-            self.assertIsNotNone(cursus.set_progress("sim", "lesson-1", "axis-trainer", "gedaan"))
+            self.assertIsNotNone(cursus.set_progress("sim", "lesson-1", "axis-trainer", "overgeslagen"))
+            self.assertIsNone(cursus.set_progress("sim", "lesson-1", "experiments", "overgeslagen"))
+            self.assertIsNone(cursus.set_progress("sim", "lesson-1", "goals", "bekeken"))
+            self.assertIsNotNone(cursus.set_progress("sim", "lesson-1", "safety", "bekeken"))
+        self.assertTrue(all(step.get("component") != "reference" for step in lessons[0]["steps"]))
+        self.assertEqual(len(next(step for step in lessons[0]["steps"] if step["id"] == "predict")["quiz"]), 4)
 
     def test_radio_model_enumeration_loss_and_freshness(self):
         radio = tutorial_usb.RadioStatus()
@@ -95,6 +102,42 @@ class TutorialTest(unittest.TestCase):
 
 
 class TutorialCommandTest(unittest.IsolatedAsyncioTestCase):
+    async def test_simulator_proof_belongs_to_socket_and_exercise(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(cursus.config, "DATA_DIR", directory):
+            app = create_app(True)
+            app.on_startup.clear()
+            app.on_shutdown.clear()
+            hub = app["hub"]
+            async with TestClient(TestServer(app)) as client:
+                body = {"mode": "sim", "lesson": "lesson-1", "step": "takeoff", "status": "gedaan"}
+                async with client.ws_connect("/ws") as socket:
+                    for _ in range(3):
+                        await socket.receive_json()
+                    await socket.send_json({"type": "lesson_sim", "action": "phase", "phase": "takeoff"})
+                    for _ in range(20):
+                        if hub.tutorial_flights:
+                            break
+                        await asyncio.sleep(.01)
+                    flight, = hub.tutorial_flights.values()
+                    body["proof"] = flight.proof
+                    reply = await (await client.post("/api/cursus/voortgang", json=body)).json()
+                    self.assertFalse(reply["ok"])
+                    TutorialFlightTest.drive(flight, .2)
+                    TutorialFlightTest.command(flight, "takeoff")
+                    TutorialFlightTest.drive(flight, 12)
+                    reply = await (await client.post("/api/cursus/voortgang", json=body)).json()
+                    self.assertTrue(reply["ok"])
+                    reply = await (await client.post("/api/cursus/voortgang", json={**body, "step": "core-flight"})).json()
+                    self.assertFalse(reply["ok"])
+                self.assertEqual(hub.tutorial_flights, {})
+
+    async def test_real_host_rejects_all_lesson_sim_actions(self):
+        hub = Hub(False, echo=False)
+        socket = Mock()
+        for action in ("prepare", "phase", "takeoff", "input", "land", "reset"):
+            await handle_command(hub, socket, {"type": "lesson_sim", "action": action, "phase": "takeoff"})
+        self.assertEqual(hub.tutorial_flights, {})
+
     async def test_server_accepts_actual_proof_and_rejects_stale_proof(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(cursus.config, "DATA_DIR", directory):
             app = create_app(False)
@@ -144,6 +187,87 @@ class TutorialCommandTest(unittest.IsolatedAsyncioTestCase):
         await handle_command(hub, socket, {"type": "tutorial_usb", "active": False, "request": 2})
         self.assertFalse(hub.gamepad.usb_training_active())
         self.assertEqual(drone.method_calls, [])
+
+
+class TutorialFlightTest(unittest.TestCase):
+    @staticmethod
+    def drive(flight, seconds, **axes):
+        controls = zero() | axes
+        for _ in range(round(seconds / .05)):
+            now = flight.last + .05
+            flight.command({"action": "input", "phase": flight.phase, "values": controls}, now)
+            flight.advance(now)
+
+    @staticmethod
+    def command(flight, action, **data):
+        flight.command({"action": action, **data}, flight.last)
+
+    def test_seven_phases_and_observed_landing(self):
+        f = TutorialFlight()
+        self.assertTrue(f.snapshot()["preparation"]["fresh"])
+        self.assertTrue(f.grounded)
+        self.command(f, "phase", phase="hover")
+        self.assertIsNone(f.phase)
+        self.command(f, "phase", phase="takeoff")
+        self.assertTrue(f.grounded)
+        self.drive(f, 1, vx=1)
+        self.command(f, "takeoff")
+        self.assertTrue(f.grounded)
+        self.drive(f, .2)
+        self.command(f, "takeoff")
+        self.drive(f, 12)
+        self.assertIn("takeoff", f.completed)
+        self.command(f, "phase", phase="hover")
+        self.drive(f, 31)
+        self.assertIn("hover", f.completed)
+        for phase, axis in AXIS.items():
+            self.command(f, "phase", phase=phase)
+            self.drive(f, 29)
+            self.assertNotIn(phase, f.completed)
+            self.drive(f, 1.3, **{axis: .8})
+            self.assertNotIn(phase, f.completed)
+            self.drive(f, 1.3, **{axis: -.8})
+            self.assertIn(phase, f.completed)
+        self.command(f, "phase", phase="land")
+        self.assertNotIn("land", f.completed)
+        self.command(f, "land")
+        self.drive(f, 4)
+        self.assertEqual(set(PHASES), f.completed)
+        self.assertTrue(f.objective_met)
+        self.assertFalse(any(f.body._motor_values()))
+
+    def test_interruption_does_not_count_as_landing_or_hover(self):
+        for interrupt in ("stale", "emergency", "land"):
+            with self.subTest(interrupt=interrupt):
+                f = TutorialFlight()
+                self.command(f, "phase", phase="takeoff")
+                self.drive(f, .2)
+                self.command(f, "takeoff")
+                self.drive(f, 2)
+                if interrupt == "stale":
+                    f.advance(f.last + 2)
+                elif interrupt == "emergency":
+                    f.emergency()
+                else:
+                    self.command(f, "land")
+                self.drive(f, 4)
+                self.assertTrue(f.grounded)
+                self.assertTrue(f.fault)
+                self.assertFalse(f.completed)
+
+    def test_practice_requires_actual_movement_and_safe_end(self):
+        f = TutorialFlight("practice")
+        self.drive(f, .2)
+        self.command(f, "takeoff")
+        self.drive(f, 5)
+        self.assertEqual(f.completed, {"takeoff", "hover"})
+        for axis in AXIS.values():
+            self.drive(f, 1.4, **{axis: .9})
+            self.drive(f, 1.4, **{axis: -.9})
+        self.assertFalse(f.objective_met)
+        self.command(f, "land")
+        self.drive(f, 5)
+        self.assertTrue(f.objective_met)
 
 
 if __name__ == "__main__":

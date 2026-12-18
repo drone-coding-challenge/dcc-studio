@@ -131,3 +131,9 @@ Doel: Les 1 openen met doelen, missie, benodigdheden, een fysieke checklist en e
 Scope: vastgezette cursusimport, eerste vijf schermen, Tutorial Lab, deterministische Buzz-hints en gescheiden voortgang.
 Klaar als: de ontwikkelversie alle vijf schermen doorloopt en de fysieke USB-check op de Ubuntu-cursuslaptop is bevestigd.
 Test: python tools/check_lessen.py, python -m unittest -v test_tutorial en de teststappen in TESTPLAN-HARDWARE.md. De fysieke USB-check staat open.
+
+#027 | Volledige interactieve Les 1 - Fly! | Status: open
+Doel: werkpakketten A–F voor alle 30 schermen testen op de cursuslaptop.
+Scope: vernieuwde Course-bron, motorloze oefening, concepten, voorbereiding, geïsoleerde simvlucht en opdrachten met eigen voortgang.
+Klaar als: simulatie, Lab en de fysieke voorbereidingsproeven op Ubuntu zijn bevestigd. Een fysieke begeleide vlucht vereist afzonderlijke review en validatie.
+Test: python tools/check_lessen.py, python -m unittest -v test_tutorial en TESTPLAN-HARDWARE.md.

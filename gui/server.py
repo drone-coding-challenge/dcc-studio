@@ -14,6 +14,7 @@ import asyncio
 import json
 import os
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from aiohttp import WSMsgType, web
@@ -55,8 +56,21 @@ async def handle_command(hub, ws, msg):
                 hub.log(explain(e), "error")
         threading.Thread(target=run, daemon=True, name=getattr(func, "__name__", "actie")).start()
 
-    if kind == "tutorial_usb":
-        attempt = hub.set_usb_attempt(ws, msg.get("active") is True)
+    if kind == "lesson_sim":
+        if not hub.sim:
+            return
+        from gui.tutorial_flight import EXERCISES, TutorialFlight
+        action = msg.get("action")
+        flight = hub.tutorial_flights.get(ws)
+        if action in ("prepare", "phase", "reset") and (flight is None or (action == "reset" and flight.grounded)):
+            exercise = msg.get("exercise", "guided") if action == "reset" else "guided"
+            if exercise not in EXERCISES:
+                return
+            flight = hub.tutorial_flights[ws] = TutorialFlight(exercise)
+        if flight is not None:
+            flight.command(msg, time.monotonic())
+    elif kind == "tutorial_usb":
+        attempt = hub.set_usb_attempt(ws, msg.get("active") is True, trainer=msg.get("trainer") is True)
         await ws.send_json({"type": "tutorial_usb", "request": msg.get("request"), **attempt})
     elif hub.gamepad.usb_training_active() and kind in ("move", "takeoff", "arm", "hold_height"):
         return   # ook de controllerfallback uit andere browservensters blijft geblokkeerd
@@ -70,6 +84,8 @@ async def handle_command(hub, ws, msg):
         drone.move(float(msg.get("vx", 0)), float(msg.get("vy", 0)),
                    float(msg.get("yaw", 0)), float(msg.get("dz", 0)))
     elif kind == "emergency":
+        if msg.get("source") == "keyboard":
+            hub.estop_keyboard_n += 1
         hub.emergency()
         asyncio.create_task(hub.app["scripts"].emergency())
     elif kind == "land_all":
@@ -195,6 +211,9 @@ async def websocket(request):
                     hub.log(f"Commando mislukt. {explain(e)}", "error")
     finally:
         hub.set_usb_attempt(ws, False)
+        flight = hub.tutorial_flights.pop(ws, None)
+        if flight is not None:
+            flight.emergency()
         hub.clients.discard(ws)
         if not hub.clients:
             hub.gamepad.set_tour(False)          # rondleiding weg met de browser; de controller wacht nog tot alles los is
@@ -219,6 +238,13 @@ async def broadcaster(app):
     while True:
         if hub.clients:
             await broadcast(app, json.dumps(hub.state_message()))
+        for ws, flight in tuple(hub.tutorial_flights.items()):
+            flight.advance(time.monotonic())
+            try:
+                await ws.send_json(flight.snapshot())
+            except (ConnectionError, RuntimeError):
+                flight.emergency()
+                hub.tutorial_flights.pop(ws, None)
         await asyncio.sleep(1 / UPDATE_HZ)
 
 

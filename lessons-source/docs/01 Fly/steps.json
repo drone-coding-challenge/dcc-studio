@@ -5,14 +5,14 @@
   "core_mission": "First Flight Practice",
   "estimated_minutes": 20,
   "screen_time_total_minutes": 21,
-  "notes": "Streefbudget, geen deadline; 0 minuten = optioneel. Schermnotities zijn cursusontwerp, geen runtime-contract. Studio beslist over veiligheid en echte hardware.",
+  "notes": "Streefbudget, geen deadline; 0 minuten = optioneel. Schermnotities zijn cursusontwerp, geen runtime-contract. Studio beslist over veiligheid en echte hardware. Voortgang onderscheidt vrij navigeren, bezocht en daadwerkelijk behaald. Hervatknop alleen bij bestaande, relevante studentvoortgang; een lege sessie begint zonder hervatsuggestie.",
   "steps": [
     {
       "id": "goals",
       "heading": "1. Doel van deze les",
       "estimated_minutes": 0.5,
       "activity": "Welkom! Vandaag bestuur je voor het eerst zelf de Crazyflie. Na deze les kun je:",
-      "ui_notes": "Open de les met alleen de titel, missie en drie doelen. Volgende gaat naar de volgende pagina.",
+      "ui_notes": "Open de les met alleen de titel, missie en drie doelen. Volgende gaat naar de volgende pagina. Bij een nieuwe sessie geen 'Verder bij stap 4' tonen: vrije uitleg betekent niet reeds gelezen. Resume alleen na daadwerkelijk opgeslagen voortgang; bij vrij doorloopbare schermen telt bewuste navigatie als bezocht, niet het bestaan van het scherm. Bij terugkijken mag een eerder opgeslagen hervatpunt worden aangeboden.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -28,8 +28,8 @@
       "id": "mission",
       "heading": "2. Wat ga je maken?",
       "estimated_minutes": 0.5,
-      "activity": "Je gaat eerst oefenen met je controller in een virtuele omgeving. Daarna vlieg je met je eigen Crazyflie. Je begint met opstijgen en stilhangen, oefent de bewegingen één voor één en landt zelf. Tot slot probeer je een korte vlucht met alle bewegingen samen.",
-      "ui_notes": "Korte visuele route: aansluiten → oefenen → vliegen → landen. Afbeelding van Crazyflie, controller en laptop; geen bediening op dit scherm.",
+      "activity": "Je gaat eerst oefenen met je controller in een virtuele omgeving. Daarna vlieg je met je eigen Crazyflie. Je begint met opstijgen en stilhangen, oefent de bewegingen één voor één en landt zelf. Tot slot probeer je een korte vlucht met alle bewegingen samen.\n\nDit doen we in vier stappen: aansluiten, oefenen, vliegen en landen.",
+      "ui_notes": "Verbind de tekst en flowchart met de zin 'Dit doen we in vier stappen: aansluiten, oefenen, vliegen en landen.' Korte visuele route: aansluiten → oefenen → vliegen → landen. Geen bediening op dit scherm.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -45,8 +45,8 @@
       "id": "equipment",
       "heading": "3. Benodigdheden",
       "estimated_minutes": 0.5,
-      "activity": "- Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.\n- Crazyradio 2.0 en 8BitDo Ultimate 2C Wired Controller met USB-kabel.\n- Cursuslaptop met DCC Studio en vooraf geteste firmware.\n- Speelmat met zichtbaar vloerpatroon en een door de docent vrijgegeven vlieggebied.",
-      "ui_notes": "Toon onderdelen als compacte kaartjes met herkenbare afbeeldingen uit de referentiebibliotheek. Build & Connect is alleen docentnaslag; niet importeren als tutorial of vereiste voorkennis.",
+      "activity": "- Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.\n- Crazyradio 2.0 en 8BitDo Ultimate 2C Wired Controller met USB-kabel.\n- Cursuslaptop met DCC Studio en vooraf geteste firmware.\n- Speelmat met zichtbaar vloerpatroon of een andere geschikte, goed verlichte ondergrond met herkenbare details (features), in een door de docent vrijgegeven vlieggebied. Een egale vloer zonder features is niet geschikt voor deze oefening.",
+      "ui_notes": "Toon onderdelen als compacte kaartjes met herkenbare afbeeldingen uit de referentiebibliotheek. Gebruik de Playcity 140 × 200 cm referentie voor de speelmat (zie assets/reference-library/environments/flight-area/README.md); toon ook dat een andere geschikte ondergrond mogelijk is. Build & Connect is alleen docentnaslag; niet importeren als tutorial of vereiste voorkennis.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -86,7 +86,7 @@
       "heading": "5. Sluit je controller en Crazyradio aan",
       "estimated_minutes": 1,
       "activity": "Steek de Crazyradio 2.0 in een USB-poort van de laptop. Sluit de USB-kabel van de controller aan op de controller en de laptop. Je hoeft geen Bluetooth te koppelen.",
-      "ui_notes": "Twee statusregels met grijze stip (wachten), groene stip (herkend en beschikbaar), rode stip (fout) en tekst. Crazyradio: passende USB-detectie én bruikbaarheid voor radioservice. Controller: juiste device en daadwerkelijke input, niet alleen aanwezigheid. Laat student kort een stick bewegen. Afbeeldingsbrief: technisch correcte laptop met Crazyradio in USB-poort en kabel vanaf de echte controller naar laptop; gebruik hardware-referenties. Geen fictieve connectoren. Volgende alleen bij betrouwbare bevestiging of expliciete sim-only route; verlies van device maakt status ongeldig.",
+      "ui_notes": "Twee statusregels met grijze stip (wachten), groene stip (herkend en beschikbaar), rode stip (fout) en tekst. Crazyradio: passende USB-detectie én bruikbaarheid voor radioservice. Controller: juiste device en daadwerkelijke input, niet alleen aanwezigheid. Laat student kort een stick bewegen. Afbeeldingsbrief: technisch correcte laptop met Crazyradio in USB-poort en kabel vanaf de echte controller naar laptop; gebruik hardware-referenties. Geen fictieve connectoren. Volgende alleen bij betrouwbare bevestiging of expliciete sim-only route; verlies van device maakt status ongeldig. Toon de stickinput-instructie uit de volledige Markdown. Behoud passieve hardwaredetectie; alleen een nieuwe geldige input binnen dezelfde verbinding telt.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -102,8 +102,8 @@
       "id": "estop-training",
       "heading": "6. Oefen de noodstop",
       "estimated_minutes": 1,
-      "activity": "Als de vlucht niet meer veilig verloopt, moet je meteen kunnen ingrijpen. Gebruik de normale landing wanneer dat nog veilig kan. Bij direct gevaar gebruik je de afgesproken noodstop.",
-      "ui_notes": "Twee onafhankelijke oefenchecks (Space, controller-noodstop). Gebruik een geïsoleerde inputtrainer met geblokkeerde hardware-uitvoer; oefen geen motoractivering. Na elke echte knopinput groen met tekst en bevestiging. Druk vanuit checklist/iframe moet niet per ongeluk normale UI-acties veroorzaken. In vlucht moet noodstop onafhankelijk bereikbaar zijn; toetsfocus/modals/iframe testen. Y voorlopig; mapping valideren. Leg verschil vast tussen Studio emergency (missie afbreken en landen) en afzonderlijke motorstop/kill (valrisico). Geen oefening die live emergency vervangt.",
+      "activity": "Als de vlucht niet meer veilig verloopt, moet je meteen kunnen ingrijpen. Gebruik de normale landing wanneer dat nog veilig kan. Bij direct gevaar gebruik je de afgesproken noodstop.\n\nOefen nu beide manieren: druk één keer op de spatiebalk en daarna één keer op de noodstopknop van de controller. Dit is een oefening met motoren uit. Studio toont welke controllerknop als noodstop is ingesteld. Volg dat label; de werkelijke indeling moet overeenkomen met de geteste controllerconfiguratie.",
+      "ui_notes": "Twee onafhankelijke oefenchecks (Space, controller-noodstop). Gebruik een geïsoleerde inputtrainer met geblokkeerde hardware-uitvoer; oefen geen motoractivering. Na elke echte knopinput groen met tekst en bevestiging. Druk vanuit checklist/iframe moet niet per ongeluk normale UI-acties veroorzaken. In vlucht moet noodstop onafhankelijk bereikbaar zijn; toetsfocus/modals/iframe testen. Lees de actieve controllerconfiguratie en toon het werkelijke noodstoplabel; geen hardcoded Y. Valideer de mapping op de cursuscontroller. Leg verschil vast tussen Studio emergency (missie afbreken en landen) en afzonderlijke motorstop/kill (valrisico). Geen oefening die live emergency vervangt.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -137,7 +137,7 @@
       "heading": "8. Oefen roll, pitch, yaw en thrust",
       "estimated_minutes": 1.5,
       "activity": "Probeer de sticks van de controller. Kijk naar de virtuele Crazyflie: kantelen bij roll en pitch, draaien bij yaw en een beetje omhoog of omlaag bij de hoogte-input. De drone vliegt hier niet weg.",
-      "ui_notes": "Hergebruik bestaande Crazyflie-3D-weergave in aparte simulatortrainer, positie x/y vast, beperkte illustratieve rotaties en hoogte. Live controllerbalkjes, neutraalstand en tekst zoals Pitch forward, Roll left, Yaw right, Thrust up (of hoogte-input). Meerdere inputs tegelijk zichtbaar. Reset naar neutraal; geen hardwarecommando's. Observeer elke richting via inputevents met deadzone; alle vier assen geoefend.",
+      "ui_notes": "Hergebruik bestaande Crazyflie-3D-weergave in aparte simulatortrainer, positie x/y vast, beperkte illustratieve rotaties en hoogte. Live controllerbalkjes, neutraalstand en tekst zoals Pitch forward, Roll left, Yaw right, Thrust up (of hoogte-input). Meerdere inputs tegelijk zichtbaar. Reset naar neutraal; geen hardwarecommando's. Observeer elke richting via inputevents met deadzone; alle vier assen geoefend. Hergebruik de 3D-drone met een expliciet concept-trainerlabel; gebruik een read-only controllerbron, geen echte besturing. Toon per as beide richtingen en status; geldige input na binnenkomst telt, neutraal bij starten en verlaten.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -154,7 +154,7 @@
       "heading": "9. Wat is Hover mode?",
       "estimated_minutes": 1.5,
       "activity": "Zonder positieondersteuning moet je zelf steeds corrigeren. In Hover mode probeert de Crazyflie zijn hoogte en horizontale positie te behouden. Als je een bewegingsstick loslaat, probeert hij af te remmen en ongeveer op zijn plek te blijven.",
-      "ui_notes": "Conceptsimulator met checkbox Hover mode, controllergestuurde verplaatsing, spoor en snelheidspijl; uit: doorbewegen/drift, aan: afremmen naar ongeveer stilstand. Geen perfecte onmiddellijke stop suggereren. Reset en tekststatus; laat beide modi ervaren, uitsluitend virtueel.",
+      "ui_notes": "Conceptsimulator met checkbox Hover mode, controllergestuurde verplaatsing, spoor en snelheidspijl; uit: doorbewegen/drift, aan: afremmen naar ongeveer stilstand. Geen perfecte onmiddellijke stop suggereren. Reset en tekststatus; laat beide modi ervaren, uitsluitend virtueel. Toon beide resultaten in dezelfde schaal en een korte uitleg bij loslaten; voltooi pas na een bewuste beweging en release in beide standen. Het virtuele omschakelen wijzigt geen fysieke vliegmodus.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -171,7 +171,7 @@
       "heading": "10. De Flow deck kijkt naar de vloer",
       "estimated_minutes": 0.5,
       "activity": "De Flow deck v2 kijkt met een optical-flow-sensor naar de vloer. Als patronen onder de drone verschuiven, kan hij zijn beweging schatten. Een afstandssensor helpt de hoogte boven de vloer te meten.",
-      "ui_notes": "Vergelijk twee vloervlakken met herkenbare kenmerken en een egaal vlak; toon bewegende featuremarkeringen onder virtuele drone. Gebruik offline illustratie of goedgekeurde AI-afbeelding; geen live camerabeeld van Flow deck suggereren.",
+      "ui_notes": "Vergelijk twee vloervlakken met herkenbare kenmerken en een egaal vlak; toon bewegende featuremarkeringen onder virtuele drone. Gebruik offline illustratie of goedgekeurde AI-afbeelding; geen live camerabeeld van Flow deck suggereren. Laat studenten op beide ondergronden de virtuele drone bewegen, toon voorbeeldfeatures en de onzekerheid van de schatting. Geen feitelijke kwaliteitsmeting suggereren. Vergelijk met de Playcity-referentie.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -188,7 +188,7 @@
       "heading": "11. Ground effect",
       "estimated_minutes": 0.5,
       "activity": "Dicht bij de vloer verandert de luchtstroming onder de propellers. Dat noemen we ground effect. Daardoor kan de drone vlak boven de vloer anders reageren dan iets hoger.",
-      "ui_notes": "Eenvoudig zijaanzicht met luchtstroom dichtbij en verder van de vloer; 30–40 cm als voorlopige cursusrichtwaarde, geen universele grens.",
+      "ui_notes": "Eenvoudig zijaanzicht met luchtstroom dichtbij en verder van de vloer; 30–40 cm als voorlopige cursusrichtwaarde, geen universele grens. Laat met een hoogteslider de illustratieve zone vergelijken; label 30–40 cm als cursusrichtwaarde, niet als universele fysische drempel. Een slider bestuurt geen echte drone.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -204,7 +204,7 @@
       "id": "predict",
       "heading": "12. Eerst voorspellen",
       "estimated_minutes": 1,
-      "activity": "De drone staat met de blauwe LEDs naar jou toe en de antenne van je af. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.",
+      "activity": "Stel je voor dat de drone met zijn neus van je af staat. Kijk in de afbeelding waar de voorkant van de drone is. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.",
       "ui_notes": "Per vraag 2–4 antwoordopties, één correct. Directe tekstfeedback goed/fout en korte verklaring. Herkansen zonder straf, alle vragen correct vóór verder. Geen vluchtstatus afleiden uit quiz.",
       "checkpoint": {
         "type": "manual",
@@ -263,14 +263,14 @@
       "id": "flight-area",
       "heading": "13. Bereid het vlieggebied voor",
       "estimated_minutes": 1,
-      "activity": "Rol een speelmat van 1,4 × 2 m vlak uit. De klas heeft naar verwachting vier matten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.",
-      "ui_notes": "Verplichte checkboxen; schets één mat en 2 × 2-opstelling. Geen automatische toestemming op grond van oppervlak alleen. Docent bevestigt zone. Geen herhaalde USB-stap.",
+      "activity": "Rol indien nodig een speelmat van 1,4 × 2 m vlak uit. Als de vloer al geschikt is voor optical flow en de docent hem heeft goedgekeurd, heb je geen mat nodig. De klas heeft naar verwachting vier Playcity-speelmatten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.",
+      "ui_notes": "Verplichte checkboxen; schets één mat en 2 × 2-opstelling. Geen automatische toestemming op grond van oppervlak alleen. Docent bevestigt zone. Geen herhaalde USB-stap. Een geschikte bestaande vloer is toegestaan na docentcontrole. Toon Playcity-mat als voorbeeld, geen productverplichting.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
       },
       "checklist": [
-        "Mat ligt vlak, met herkenbaar patroon en voldoende licht.",
+        "Ondergrond ligt vlak, heeft herkenbare details en voldoende licht; een eventuele mat ligt zonder opstaande randen.",
         "Toegewezen zone, vrije ruimte rondom en boven de drone zijn door de docent gecontroleerd.",
         "Geen personen, tassen, kabels of losse voorwerpen in de vliegzone.",
         "Startplek en veilige observatieplek zijn afgesproken; geen gelijktijdige vlucht in een gedeelde zone zonder docentakkoord."
@@ -287,7 +287,7 @@
       "heading": "14. Leer de controller kennen",
       "estimated_minutes": 1,
       "activity": "Bekijk de interactieve controller. Beweeg een stick of druk op een knop en kijk welke functie oplicht.",
-      "ui_notes": "Interactieve afbeelding van 8BitDo Ultimate 2C Wired Controller. Werkelijke inputs lichten knop/stick op; balkjes tonen analoge waarden. Oefenstatus Arm/Disarm uitsluitend virtueel; A/B/Y geen hardware-uitvoer. Exacte stick, richting, deadzone en knoppen uit één gevalideerde mappingconfiguratie; geen hardcoded dubbele bron. B landt gecontroleerd vóór disarm. Niet-gemapte knoppen tonen geen toegewezen functie. Illustratie met hardware-referentie.",
+      "ui_notes": "Interactieve afbeelding van 8BitDo Ultimate 2C Wired Controller. Werkelijke inputs lichten knop/stick op; balkjes tonen analoge waarden. Oefenstatus Arm/Disarm uitsluitend virtueel; knoppen geen hardware-uitvoer. Exacte stick, richting, deadzone en knoppen uit één gevalideerde mappingconfiguratie; geen hardcoded dubbele bron. B landt gecontroleerd vóór disarm. Niet-gemapte knoppen tonen geen toegewezen functie. Illustratie met hardware-referentie.",
       "checkpoint": {
         "type": "manual",
         "criteria": "Zie schermnotities; automatische signalen zijn voorgesteld, fysieke veiligheid vereist afzonderlijke bevestiging."
@@ -360,7 +360,7 @@
       "id": "takeoff",
       "heading": "18. Je eerste take-off",
       "estimated_minutes": 0.5,
-      "activity": "Kijk naar de drone. Druk op de in Studio aangegeven take-offknop (beoogd A). De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.",
+      "activity": "Kijk naar de drone. Druk op de in Studio aangegeven take-offknop. De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.",
       "ui_notes": "Alleen bewuste knopinput na hercontrole start. Fasegebonden begeleiding: alleen takeoff, hover, altijd normale landing/noodstop; horizontale, yaw- en hoogte-input nog niet vrijgegeven. Toon begrijpelijke echte foutmelding. Timer 10 s start pas bij betrouwbare bevestiging van airborne én stabiele hover. Automatische volgende pagina alleen bij geldige toestand en neutrale sticks; pauzeer bij afwijking, landing of fout. Geen timer die takeoff of vlucht afdwingt.",
       "checkpoint": {
         "type": "manual",
@@ -377,7 +377,7 @@
       "id": "hover",
       "heading": "19. Hoveren",
       "estimated_minutes": 0.5,
-      "activity": "Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp.",
+      "activity": "Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp. Bij direct gevaar of een onverklaarde afwijking stop je meteen; probeer niet opnieuw zonder controle.",
       "ui_notes": "30 s oefentimer met stabiele hoverconditie; uitsluitend hover, landing en noodstop. Timer pauze/reset bij fout, beweging buiten gevalideerde grenzen, ongeldige data of landing; na herstel opnieuw vrijgeven. Buzz pas na veilige landing; geen herstart tijdens vlucht.",
       "checkpoint": {
         "type": "manual",
@@ -462,7 +462,7 @@
       "id": "land",
       "heading": "24. Land je drone",
       "estimated_minutes": 0.5,
-      "activity": "Je hebt je eerste vlucht gemaakt! Druk op de aangegeven landingsknop (beoogd B). De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en Studio bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.",
+      "activity": "Je hebt je eerste vlucht gemaakt! Druk op de in Studio aangegeven landingsknop. De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en Studio bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.",
       "ui_notes": "Alleen normale landing/noodstop. B vraagt landing aan, disarm pas na bevestigde landing via veilige hostprocedure. Toon landen → op grond → motoren uit/veilig. Geen automatische landing uitsluitend vanuit pagina-overgang; bij lage accu/veiligheidsfout blijft onafhankelijke safety leidend. Volgende pas bij bevestigde veilige eindstatus.",
       "checkpoint": {
         "type": "manual",

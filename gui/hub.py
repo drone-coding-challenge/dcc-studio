@@ -49,12 +49,14 @@ class Hub:
         self._scan_lock = threading.Lock()
         self.check_busy = False
         self.estop_n = 0
+        self.estop_keyboard_n = 0
         self._logs = queue.Queue()
         self.log_history = collections.deque(maxlen=200)
         self._radio_count = 1 if sim else 0
         self._radio_thread = None
         self._tutorial_radio = RadioStatus()
         self._usb_attempts = {}
+        self.tutorial_flights = {}
         self.on_config = None      # de webserver zet hier een functie die de nieuwe instellingen naar de browsers stuurt
         for problem in config.LOAD_PROBLEMS:
             self.log(problem, "warn")
@@ -131,18 +133,18 @@ class Hub:
         runner = self.app.get("scripts") if self.app is not None else None
         return bool(runner and runner.radio_busy())
 
-    def usb_training_allowed(self):
+    def usb_training_allowed(self, trainer=False):
         runner = self.app.get("scripts") if self.app is not None else None
-        return (not self.sim and not (runner and runner.running()) and not self.check_busy
+        return ((trainer or not self.sim) and not (runner and runner.running()) and not self.check_busy
                 and not (self.mission.active or self.mission.busy)
                 and all(d.mode == "idle" and d.scf is None for d in self.drones.values()))
 
-    def set_usb_attempt(self, owner, requested):
-        active = requested and self.usb_training_allowed()
+    def set_usb_attempt(self, owner, requested, trainer=False):
+        active = requested and self.usb_training_allowed(trainer)
         self._usb_attempts.pop(owner, None)
         self.gamepad.set_usb_training(owner, active)
         controller = self.gamepad.tutorial_snapshot()
-        token = secrets.token_hex(16) if active else None
+        token = secrets.token_hex(16) if active and not trainer else None
         if token:
             self._usb_attempts[owner] = (token, controller)
         return {"active": active, "controller": controller, "proof": token}
@@ -161,10 +163,15 @@ class Hub:
         return False
 
     def state_message(self):
+        links = dict(self.drones)
+        drones = {name: drone.snapshot() for name, drone in links.items()}
+        for name, snapshot in drones.items():
+            if snapshot["status"] == "connected" and snapshot["mode"] == "idle":
+                _, snapshot["tutorial_preflight"] = links[name].preflight(log=False, observed=snapshot, record=False)
         return {
             "type": "state",
             "t": time.time(),
-            "drones": {n: d.snapshot() for n, d in self.drones.items()},
+            "drones": drones,
             "mission": self.mission.snapshot(),
             "scan": self.scan_state,
             "radio_count": self.radio_count(),
@@ -178,6 +185,9 @@ class Hub:
                 "controller": self.gamepad.tutorial_snapshot(),
                 "safe": self.usb_training_allowed(),
             },
+            "tutorial_input": self.gamepad.lesson_input(),
+            "tutorial_training_safe": self.usb_training_allowed(trainer=True),
+            "estop_keyboard_n": self.estop_keyboard_n,
             "logs": self.drain_logs(),
         }
 
@@ -190,6 +200,10 @@ class Hub:
     def emergency(self):
         """Noodstop: bij alle verbonden drones direct motoren uit en ontarmen, daarna de missie stoppen."""
         self.estop_n += 1                          # de les ziet hieraan dat de noodstop echt is ingedrukt
+        if self.loop is not None:
+            self.loop.call_soon_threadsafe(self._stop_tutorial_flights)
+        else:
+            self._stop_tutorial_flights()
         hit = 0
         for d in self.drones.values():
             if d.scf is not None:
@@ -204,6 +218,10 @@ class Hub:
         self.mission.stop()
 
     # ------------------------------------------------------------ zoeken en testen
+
+    def _stop_tutorial_flights(self):
+        for flight in self.tutorial_flights.values():
+            flight.emergency()
 
     def name_for_uri(self, uri):
         for n, d in self.drones.items():

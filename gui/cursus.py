@@ -95,6 +95,8 @@ def set_progress(mode, lesid, step_id, status):
     if status is not None and status not in ev.STATUSES:
         return "Onbekende status"
     component = step.get("component")
+    if status == "bekeken" and step.get("kind") != "uitleg":
+        return "Alleen uitleg kan als bekeken worden gemarkeerd"
     if status is not None and component == "reference":
         return "Naslag registreert geen resultaat"
     if status == "gedaan" and mode == "sim" and component == "hardware-status":
@@ -102,6 +104,8 @@ def set_progress(mode, lesid, step_id, status):
     sim_usb = component == "hardware-status" and mode == "sim"
     if status == "overgeslagen" and step.get("event") and not sim_usb:
         return "Een gemeten stap kun je niet overslaan"
+    if status == "overgeslagen" and step.get("kind") == "oefening" and not step.get("optional"):
+        return "Deze oefening is verplicht"
     if status == "overgeslagen" and step.get("kind") in ev.HANDMATIG:
         return "Een veiligheidsstap of checklist kun je niet overslaan"
     data = read_progress()

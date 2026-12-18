@@ -26,11 +26,11 @@ De stijl staat beschreven in [docs/Visual Style Guide.md](docs/Visual%20Style%20
 
 ## Lessen
 
-De knop **Les** opent de studentenroute bij **Les 1 - Fly!**. In versie 0.9.12 zijn de eerste vijf schermen interactief uitgewerkt. De overige schermen zijn beschikbaar als naslag. Via **Admin → Tutorial Lab** kies je een scherm en test je de studentenweergave met gesimuleerde of live status. De les, media en vaste hints zijn lokaal beschikbaar.
+De knop **Les** opent de studentenroute bij **Les 1 - Fly!**. Versie 0.9.13 bevat alle 30 schermen. De volledige route is beschikbaar in Studio-simulatiemodus. Via **Admin → Tutorial Lab** kies je een scherm en test je de studentenweergave met testdata of live status. De les, media en vaste hints zijn lokaal beschikbaar.
 
-De offline bron voor Les 1–6 staat onder `lessons-source/docs/` en is vastgezet op [DCC Course 548aeef](https://github.com/drone-coding-challenge/dcc-course/commit/548aeefbe8d4069fe2bc42c5055ce0765f14311c). Gebruik `python tools/maak_cursus.py` gevolgd door `python tools/check_lessen.py` om de lesbestanden opnieuw te maken. De import gebruikt de Markdown-koppen uit `steps.json`. Eigen hints staan in `tools/eigen_hints.json`.
+De offline bron voor Les 1–6 staat onder `lessons-source/docs/` en is vastgezet op [DCC Course 582d7df](https://github.com/drone-coding-challenge/dcc-course/commit/582d7df44727c39b89e96cfcb39926842da12041). Gebruik `python tools/maak_cursus.py` gevolgd door `python tools/check_lessen.py` om de lesbestanden opnieuw te maken. De import gebruikt de Markdown-koppen uit `steps.json`. Eigen hints staan in `tools/eigen_hints.json`.
 
-Build & Connect blijft docentnaslag. Bestaande resultaten onder `level-*` blijven opgeslagen onder die ID's. De nieuwe `lesson-*`-route begint met verse beoordelingen. Simulatie, hardware en Tutorial Lab hebben elk hun eigen voortgang. De [teststappen voor versie 0.9.12](TESTPLAN-HARDWARE.md#tutorial-foundation-0912) beschrijven de eerste vijf schermen, de Ubuntu USB-proef en de resterende validatie.
+Build & Connect blijft docentnaslag. Bestaande resultaten onder `level-*` blijven opgeslagen onder die ID's. Ouder uitlegbezoek voor 0.9.12 verschijnt als bekeken. Fysieke checklisten en apparaatmetingen vragen opnieuw om actueel bewijs. Simulatie, hardware en Tutorial Lab hebben elk hun eigen voortgang. De [teststappen voor versie 0.9.13](TESTPLAN-HARDWARE.md#les-1-fly-0913) beschrijven de proef op de cursuslaptop.
 
 ## Nieuwe laptop in één keer
 

@@ -351,10 +351,10 @@ export class Drone3D {
     if (!isNaN(sh)) this.shadowBase = sh;
   }
 
-  constructor(container) {
+  constructor(container, { compact = false } = {}) {
     this.container = container;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(compact ? 1 : Math.min(window.devicePixelRatio, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(this.renderer.domElement);
 
@@ -391,7 +391,8 @@ export class Drone3D {
     this.scene.add(this.floor);
     this.scene.add(shadow);
     this._applyTheme();
-    window.addEventListener('themechange', () => this._applyTheme());
+    this.themeChanged = () => this._applyTheme();
+    window.addEventListener('themechange', this.themeChanged);
 
     this.accent = 0x4ea7fc;
     this.decks = null;
@@ -404,9 +405,25 @@ export class Drone3D {
     this.current = { roll: 0, pitch: 0, yaw: 0, z: 0 };
     this.clock = new THREE.Clock();
 
-    new ResizeObserver(() => this._resize()).observe(container);
+    this.observer = new ResizeObserver(() => this._resize());
+    this.observer.observe(container);
     this._resize();
     this.renderer.setAnimationLoop(() => this._frame());
+  }
+
+  dispose() {
+    this.renderer.setAnimationLoop(null);
+    this.observer.disconnect();
+    window.removeEventListener('themechange', this.themeChanged);
+    this.controls.dispose();
+    this.scene.traverse(node => {
+      node.geometry?.dispose();
+      const materials = Array.isArray(node.material) ? node.material : [node.material];
+      materials.forEach(material => material?.dispose());
+    });
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
+    this.renderer.domElement.remove();
   }
 
   setAccent(hex) {

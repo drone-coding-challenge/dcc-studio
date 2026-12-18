@@ -232,6 +232,12 @@ function select(name) {
   renderSelected();
 }
 
+window.addEventListener('cf-tutorial-show-drone', event => {
+  if (tutorialLab || !cfg?.drones[event.detail?.name]) return;
+  document.querySelector('.tabs button[data-view="panel"]').click();
+  select(event.detail.name);
+});
+
 // ------------------------------------------------------------ state
 
 let wasFlying = false;
@@ -652,7 +658,9 @@ window.addEventListener('keydown', e => {
   const typing = e.target.closest('textarea, select, input:not([type=range]):not([type=checkbox]):not([type=radio])');
   // Spatie is altijd de noodstop, ook als er een venster open is. Alleen niet tijdens typen.
   if (e.key === ' ' && !(typing && e.target.tagName !== 'SELECT')) {
-    e.preventDefault(); send({ type: 'emergency' }); return;
+    e.preventDefault();
+    send(e.repeat ? { type: 'emergency' } : { type: 'emergency', source: 'keyboard' });
+    return;
   }
   if (blocked()) return;                // rondleiding: geen enkele dronetoets (Spatie en Escape hierboven werken wel)
   if (typing || document.querySelector('.modal:not(.hidden):not(.notice)')) return;

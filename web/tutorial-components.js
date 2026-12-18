@@ -1,4 +1,9 @@
 // Een les kiest alleen een geregistreerde component. De componenten krijgen tekst en meetwaarden.
+import { trainerComponents } from './tutorial-trainers.js';
+import { conceptComponents } from './tutorial-concepts.js';
+import { preparationComponents } from './tutorial-preparation.js';
+import { flightComponents } from './tutorial-flight.js';
+import { missionComponents } from './tutorial-missions.js';
 const equipment = [
   ['Bitcraze Crazyflie 2.1 Brushless', 'crazyflie-2-1-brushless-angle-with-propguards.jpg'],
   ['Prop guards', 'guard'],
@@ -8,13 +13,12 @@ const equipment = [
   ['8BitDo Ultimate 2C Wired Controller', '8bit-ultimate-2c-top.jpg'],
   ['USB-kabel', 'cable'],
   ['Cursuslaptop', 'hp-elitebook-front.jpg'],
-  ['Speelmat', 'mat'],
+  ['Playcity-speelmat · 140 × 200 cm', 'playcity-schema.svg'],
 ];
 
 const icons = {
   guard: 'M8 21a9 9 0 1 1 13-13M7 17a6 6 0 1 1 10-10M13 11l-2 2',
   cable: 'M7 4h6v5H7zM8 2v2m4-2v2m-2 5v8a4 4 0 0 0 8 0v-3m-2-3h4v3h-4z',
-  mat: 'M3 5h18v14H3zM3 12h18M9 5v14m6-14v14M3 8h6m6 8h6',
 };
 
 function svg(tag, attrs, ...children) {
@@ -95,6 +99,11 @@ function hardwareComponent({ h, card, updateText }) {
 }
 
 const components = {
+  ...trainerComponents,
+  ...conceptComponents,
+  ...preparationComponents,
+  ...flightComponents,
+  ...missionComponents,
   goals: ({ h, card, lesson }) => card.prepend(h('p', { class: 'cur-lesson-name' }, lesson.titel)),
   mission: ({ h, card }) => card.append(h('ol', { class: 'cur-route', 'aria-label': 'Route door de les' },
     ['Aansluiten', 'Oefenen', 'Vliegen', 'Landen'].map(value => h('li', {}, value)))),
@@ -105,7 +114,11 @@ const components = {
         : h('img', { alt: '', src: mediaUrl('media/' + asset), loading: 'lazy' });
       return h('li', {}, picture, h('span', {}, name));
     }))),
-  'safety-checklist': ({ h, card, step, updateText, onChecklist }) => {
+  'safety-checklist': ({ checklist }) => checklist(),
+  'hardware-status': hardwareComponent,
+};
+
+function manualChecklist({ h, card, step, updateText }, onChecklist) {
     const progress = h('p', { class: 'cur-check-count', role: 'status' });
     const checks = step.items.map(() => h('input', { type: 'checkbox' }));
     const fields = h('fieldset', { class: 'cur-safety' }, h('legend', {}, 'Fysieke controle'),
@@ -125,10 +138,10 @@ const components = {
     fields.append(h('small', { class: 'muted' }, 'Met het toetsenbord vink je af met Enter.'));
     card.append(fields);
     return fields;
-  },
-  'hardware-status': hardwareComponent,
-};
+}
 
 export function mountTutorialComponent(name, options) {
-  if (Object.hasOwn(components, name)) return components[name](options);
+  if (Object.hasOwn(components, name)) return components[name]({
+    ...options, checklist: (callback = options.onChecklist) => manualChecklist(options, callback),
+  });
 }

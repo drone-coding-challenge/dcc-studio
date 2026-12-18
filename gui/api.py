@@ -184,6 +184,18 @@ async def cursus_progress_get(request):
 
 async def cursus_progress_set(request):
     data = await body(request)
+    if data.get("lesson") == "lesson-1" and data.get("status") == "gedaan":
+        from gui.tutorial_flight import PHASES
+        step = data.get("step")
+        if step in (*PHASES, "core-flight", "challenge"):
+            hub = request.app["hub"]
+            purpose = "practice" if step == "core-flight" else "challenge" if step == "challenge" else "guided"
+            if not hub.sim or data.get("mode") != "sim" or not any(
+                f.proof == data.get("proof") and f.exercise == purpose and not f.fault
+                and (f.objective_met if purpose != "guided" else step in f.completed)
+                for f in hub.tutorial_flights.values()
+            ):
+                return fail("De simulator heeft deze fase nog niet bevestigd")
     if data.get("lesson") == "lesson-1" and data.get("step") == "usb" and data.get("status") is not None:
         hub = request.app["hub"]
         if data.get("mode") != ("sim" if hub.sim else "hw"):

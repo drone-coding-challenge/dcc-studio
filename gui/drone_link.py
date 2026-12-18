@@ -129,6 +129,7 @@ class DroneLink:
         self.blocked = ""         # waarom handbesturing nu beperkt wordt
         self.reconnect_try = 0
         self.motor_result = None  # uitkomst van de laatste motortest
+        self.link_generation = 0
 
         self._lock = threading.Lock()
         self._closing = False
@@ -183,7 +184,7 @@ class DroneLink:
         data["camera"] = self.camera.snapshot()
         data.update(status=self.status, mode=self.mode, target_z=self.target_z,
                     led=self.led_on, hold_height=self.hold_height, checks=self.checks, blocked=self.blocked,
-                    reconnect_try=self.reconnect_try, motor_result=self.motor_result,
+                    reconnect_try=self.reconnect_try, motor_result=self.motor_result, link_generation=self.link_generation,
                     nearest=None if near is None else {"name": near[0], "dist": near[1]})
         data["health"] = drone_health(self.status, decode_supervisor(data["supervisor"]), data["vbat_avg"],
                                       data["link"], config.BATTERY_MIN, config.BATTERY_TAKEOFF_MIN)
@@ -210,6 +211,7 @@ class DroneLink:
             self.raw = {}
             self._vbat_avg = 0.0
             self.checks = []
+            self.link_generation += 1
             self._set_status("connected")
             self.reconnect_try = 0
             self.hub.log(f"{self.name}: verbonden", "ok")
@@ -434,9 +436,9 @@ class DroneLink:
 
     # --------------------------------------------------- controle voor de start
 
-    def preflight(self, log=True):
+    def preflight(self, log=True, *, observed=None, record=True):
         """Controleert of de drone veilig kan opstijgen. Geeft (ok, lijst) terug."""
-        t = self.snapshot()
+        t = self.snapshot() if observed is None else observed
         now = time.time()
         items = []
 
@@ -476,7 +478,8 @@ class DroneLink:
                  ", slecht. Zet de Crazyradio dichterbij of kies een ander kanaal"))
 
         ok = all(i["ok"] for i in items)
-        self.checks = items
+        if record:
+            self.checks = items
         if log:
             if ok:
                 self.hub.log(f"{self.name}: controle in orde", "ok")
@@ -1171,6 +1174,7 @@ class DroneLink:
             self.hub.log(f"{self.name}: motortest alleen op de grond", "warn")
             return None
         self.mode = "test"
+        link_generation = self.link_generation
         self._set_status("testing")
         self.guard.killed = False
         self.motor_result = {"busy": True, "motors": [], "ok": None}
@@ -1210,7 +1214,8 @@ class DroneLink:
             if self.status == "testing":
                 self._set_status("connected")
         ok = len(results) == 4 and all(r["ok"] for r in results)
-        self.motor_result = {"busy": False, "motors": results, "ok": ok}
+        self.motor_result = {"busy": False, "motors": results, "ok": ok,
+                             "link_generation": link_generation, "finished": time.time()}
         if ok:
             self.hub.log(f"{self.name}: motortest in orde, alle 4 motoren kregen vermogen", "ok")
         return ok

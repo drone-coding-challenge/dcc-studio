@@ -75,6 +75,7 @@ class Gamepad:
         self._usb_stick = 0
         self._usb_axes = set()
         self._usb_neutral = set()
+        self._emergency_n = 0
 
     def mapping(self):
         return getattr(config, "CONTROLLER", None) or {"axes": {}, "buttons": {}}
@@ -100,6 +101,18 @@ class Gamepad:
     def tutorial_snapshot(self):
         with self._lock:
             return {"state": self._usb_state, "connection": self._usb_connection, "stick": self._usb_stick}
+
+    def lesson_input(self):
+        mapping = self.mapping()
+        return {
+            "buttonLabels": config.CONTROLLER_BUTTON_ACTIONS,
+            "buttons": {key: {"action": value, "label": XBOX_BUTTONS.get(int(key), f"Knop {key}")}
+                        for key, value in mapping.get("buttons", {}).items()},
+            "axes": {key: {"action": value["action"], "label": XBOX_AXES.get(int(key), f"As {key}")}
+                     for key, value in mapping.get("axes", {}).items()},
+            "values": self.values() if self.name else None,
+            "emergency": self._emergency_n,
+        }
 
     def _idle(self):
         with self._lock:
@@ -237,6 +250,8 @@ class Gamepad:
             return
         action = self.mapping().get("buttons", {}).get(str(number))
         if action:
+            if action == "emergency":
+                self._emergency_n += 1
             self.do(action)
 
     # ---------------------------------------------------------------- knoppen

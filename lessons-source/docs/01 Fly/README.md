@@ -9,7 +9,7 @@
 ## Ontwikkelstatus
 
 **Status:** PROTOTYPE  
-**Laatste update:** 2026-12-03  
+**Laatste update:** 2026-12-14  
 **Laatste hardwaretest:** nog niet uitgevoerd  
 **Getest door:** -
 
@@ -149,6 +149,8 @@ Welkom! Vandaag bestuur je voor het eerst zelf de Crazyflie. Na deze les kun je:
 
 Je gaat eerst oefenen met je controller in een virtuele omgeving. Daarna vlieg je met je eigen Crazyflie. Je begint met opstijgen en stilhangen, oefent de bewegingen één voor één en landt zelf. Tot slot probeer je een korte vlucht met alle bewegingen samen.
 
+Dit doen we in vier stappen: aansluiten, oefenen, vliegen en landen.
+
 ---
 
 ## 3. Benodigdheden
@@ -156,9 +158,9 @@ Je gaat eerst oefenen met je controller in een virtuele omgeving. Daarna vlieg j
 - Jouw genummerde Bitcraze Crazyflie 2.1 Brushless met prop guards, accu en Flow deck v2.
 - Crazyradio 2.0 en 8BitDo Ultimate 2C Wired Controller met USB-kabel.
 - Cursuslaptop met DCC Studio en vooraf geteste firmware.
-- Speelmat met zichtbaar vloerpatroon en een door de docent vrijgegeven vlieggebied.
+- Speelmat met zichtbaar vloerpatroon of een andere geschikte, goed verlichte ondergrond met herkenbare details (features), in een door de docent vrijgegeven vlieggebied. Een egale vloer zonder features is niet geschikt voor deze oefening.
 
-De set is vooraf opgebouwd. De docent gebruikt [Build & Connect](../00%20Build%20and%20Connect/README.md) als technische naslag bij montage, verbinding of reparatie. Je hoeft deze handleiding niet als les te doorlopen.
+De set is vooraf opgebouwd. Is dat niet zo, of heb je hulp nodig bij montage, verbinding of reparatie? Vraag je docent naar de handleiding [Build & Connect](../00%20Build%20and%20Connect/README.md).
 
 ---
 
@@ -177,7 +179,7 @@ Controleer de drone op de werkplek, met de motoren uit. Raak nooit draaiende pro
 
 Steek de Crazyradio 2.0 in een USB-poort van de laptop. Sluit de USB-kabel van de controller aan op de controller en de laptop. Je hoeft geen Bluetooth te koppelen.
 
-Wacht tot Studio beide apparaten herkent. Lukt het niet? Controleer de kabel, probeer een andere USB-poort en vraag zo nodig Buzz of de docent om hulp.
+Wacht tot Studio beide apparaten herkent en beweeg kort een stick om de controller te testen. Lukt het niet? Controleer de kabel, probeer een andere USB-poort en vraag zo nodig Buzz of de docent om hulp.
 
 ---
 
@@ -185,7 +187,7 @@ Wacht tot Studio beide apparaten herkent. Lukt het niet? Controleer de kabel, pr
 
 Als de vlucht niet meer veilig verloopt, moet je meteen kunnen ingrijpen. Gebruik de normale landing wanneer dat nog veilig kan. Bij direct gevaar gebruik je de afgesproken noodstop.
 
-Oefen nu beide manieren: druk één keer op de spatiebalk en daarna één keer op de noodstopknop van de controller. Dit is een oefening met motoren uit. In de beoogde controllerindeling is de noodstopknop Y. Kijk naar het label dat Studio voor jouw geteste controller toont.
+Oefen nu beide manieren: druk één keer op de spatiebalk en daarna één keer op de noodstopknop van de controller. Dit is een oefening met motoren uit. Studio toont welke controllerknop als noodstop is ingesteld. Volg dat label; de werkelijke indeling moet overeenkomen met de geteste controllerconfiguratie.
 
 ---
 
@@ -236,7 +238,7 @@ Blijf bij normaal oefenen niet onnodig laag hangen. We mikken voorlopig op ongev
 
 ## 12. Eerst voorspellen
 
-De drone staat met de blauwe LEDs naar jou toe en de antenne van je af. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.
+Stel je voor dat de drone met zijn neus van je af staat. Kijk in de afbeelding waar de voorkant van de drone is. Denk eerst na over wat de drone doet voordat je echt gaat vliegen. Beantwoord de korte vragen; bij een fout krijg je uitleg en mag je het opnieuw proberen.
 
 **Vraag 1: Wat gebeurt er als je in Hover mode vooruit stuurt?**
 
@@ -266,11 +268,11 @@ De drone staat met de blauwe LEDs naar jou toe en de antenne van je af. Denk eer
 
 ## 13. Bereid het vlieggebied voor
 
-Rol een speelmat van 1,4 × 2 m vlak uit. De klas heeft naar verwachting vier matten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.
+Rol indien nodig een speelmat van 1,4 × 2 m vlak uit. Als de vloer al geschikt is voor optical flow en de docent hem heeft goedgekeurd, heb je geen mat nodig. De klas heeft naar verwachting vier Playcity-speelmatten; leg ze zo nodig tegen elkaar zonder overlap, opstaande randen of open naden. Vier matten in een 2 × 2-opstelling vormen ongeveer 2,8 × 4 m. Een mat is een geschikte meetondergrond, geen fysieke begrenzing.
 
 Gebruik alleen het door de docent toegewezen deel. Houd voldoende vrije ruimte naast en boven de mat. Voorlopig oefenen we met één drone per vrijgegeven zone en korte bewegingen rond de middenpositie. De docent bepaalt de minimale vrije ruimte en onderlinge afstand na praktijktests.
 
-- [ ] Mat ligt vlak, met herkenbaar patroon en voldoende licht.
+- [ ] Ondergrond ligt vlak, heeft herkenbare details en voldoende licht; een eventuele mat ligt zonder opstaande randen.
 - [ ] Toegewezen zone, vrije ruimte rondom en boven de drone zijn door de docent gecontroleerd.
 - [ ] Geen personen, tassen, kabels of losse voorwerpen in de vliegzone.
 - [ ] Startplek en veilige observatieplek zijn afgesproken; geen gelijktijdige vlucht in een gedeelde zone zonder docentakkoord.
@@ -281,7 +283,7 @@ Gebruik alleen het door de docent toegewezen deel. Houd voldoende vrije ruimte n
 
 Bekijk de interactieve controller. Beweeg een stick of druk op een knop en kijk welke functie oplicht.
 
-Voorlopige indeling: A = arm/take-off, B = landen en daarna disarm, Y = noodstop. De rechterstick stuurt vermoedelijk vooruit/achteruit en links/rechts; de linkerstick hoogte en yaw. Volg altijd de actuele, gevalideerde mapping die Studio toont.
+Volg de actuele, gevalideerde indeling die Studio toont. Bij de beoogde indeling bedient A het opstijgen en B de gecontroleerde landing. De rechterstick stuurt vooruit/achteruit en links/rechts; de linkerstick hoogte en yaw. Controleer ook welke knop de noodstop bedient. In deze oefening reageert alleen de virtuele trainer.
 
 ---
 
@@ -312,7 +314,7 @@ Leg de drone op de startplek, neus van je af. Controleer de onderstaande punten 
 
 ## 18. Je eerste take-off
 
-Kijk naar de drone. Druk op de in Studio aangegeven take-offknop (beoogd A). De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.
+Kijk naar de drone. Druk op de in Studio aangegeven take-offknop. De Crazyflie stijgt gecontroleerd op naar de ingestelde oefenhoogte, voorlopig ongeveer 40 cm. Houd de sticks neutraal. Blijf op je observatieplek.
 
 Stijgt de drone niet normaal op? Gebruik de veilige stopprocedure en laat de docent controleren wat er mis is.
 
@@ -320,7 +322,7 @@ Stijgt de drone niet normaal op? Gebruik de veilige stopprocedure en laat de doc
 
 ## 19. Hoveren
 
-Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp.
+Laat de sticks los en kijk of de drone ongeveer op zijn plek blijft. Een kleine afwijking is normaal. Vliegt hij uit zichzelf weg of wordt hij instabiel? Land of stop volgens de noodprocedure. Start pas opnieuw als de motoren uit zijn: schakel de drone uit en aan of koppel de accu los en weer aan. Controleer vloer, licht en verbinding opnieuw. Na twee mislukte pogingen: stop en vraag de docent of Buzz om hulp. Bij direct gevaar of een onverklaarde afwijking stop je meteen; probeer niet opnieuw zonder controle.
 
 ---
 
@@ -350,7 +352,7 @@ Beweeg de hoogtestick voorzichtig omhoog en daarna omlaag. De drone stijgt of da
 
 ## 24. Land je drone
 
-Je hebt je eerste vlucht gemaakt! Druk op de aangegeven landingsknop (beoogd B). De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en Studio bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.
+Je hebt je eerste vlucht gemaakt! Druk op de in Studio aangegeven landingsknop. De Crazyflie landt gecontroleerd. Wacht tot de motoren uit zijn en Studio bevestigt dat de vlucht is beëindigd. Loop pas daarna naar de drone.
 
 ---
 

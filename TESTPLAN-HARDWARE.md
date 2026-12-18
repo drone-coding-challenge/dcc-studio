@@ -2,6 +2,44 @@
 
 Voor een mens, niet voor een AI. Het actieve versienummer staat in `VERSION`.
 
+## Les 1 Fly! (0.9.13)
+
+Gebruik de ontwikkelmap en de bestaande virtuele Python-omgeving op Ubuntu 24.04. Gebruik tijdens een proef met een aangesloten controller één Studio-instantie die de controller leest. Voor de eerste doorloop volstaat de virtuele bediening.
+
+```bash
+source .venv/bin/activate
+python tools/check_lessen.py
+python -m unittest -v test_tutorial
+python start_interface.py --sim --no-browser --port 8081
+```
+
+Open [Studio in simulatie](http://localhost:8081/?geenrondleiding=1). Kies **Les → Les 1 - Fly!**. Onder **Admin → Tutorial Lab** kun je direct naar ieder scherm springen. Voer de offlineproef uit zonder internetverbinding en met de lokale Studio-server aan.
+
+| Pakket | Proef | Verwacht |
+| --- | --- | --- |
+| A · 1–5 | Open een nieuw lesprofiel. Bekijk de drie uitlegschermen, open de les opnieuw en ga naar de fysieke checklist en USB. | De hervatknop verschijnt na opgeslagen bezoek. Vier controles zijn afzonderlijk. USB krijgt in simulatie de status overgeslagen. |
+| B · 6–9 | Oefen beide stops afzonderlijk, daarna acht stickrichtingen en beide Hover-standen. Houd eerst een stick vast en laat die daarna los. | Alleen nieuwe input telt. De trainer geeft de echte configuratie weer bij een geschikte controller. De virtuele drone beweegt zonder een echte vlucht te starten. |
+| C · 10–12 | Vergelijk een patroonvloer met een effen vloer, beweeg de hoogteslider en geef eerst een fout antwoord in de quiz. | De twee vloer- en hoogtesituaties worden afzonderlijk geregistreerd. De quiz vraagt vier juiste antwoorden en laat herkansen toe. |
+| D · 13–17 | Gebruik in Lab de scenario's Set afwezig, Verouderde telemetrie, Flow deck ontbreekt en Preflight geweigerd. Wissel van set of verbreek de verbinding. | Elk ontbrekend vereiste houdt de bijbehorende stap open. De drie fysieke checklisten hebben hun eigen bevestiging. |
+| E · 18–24 | Laat de simulator eerst neutraal. Start elke vlucht bewust. Oefen beide richtingen per as. Probeer tussentijds landen, het venster verlaten en noodstop. | Fasebewijslast komt uit input plus waargenomen beweging. De timer start geen vlucht. Een onderbreking vraagt om een nieuwe poging op de grond. |
+| F · 25–30 | Voer First Flight Practice uit, land bewust en probeer een optionele verdieping. Sla een andere optie over. Open les 2 vanuit het resultaat. | De simulatormissie toont alleen gemeten resultaten. Een onvolledige vlucht telt niet. De afsluiting geeft sim, fysieke voorbereiding en opties apart weer. |
+
+Controleer na ieder Lab-scenario dat het studentenpaneel dezelfde opgeslagen voortgang houdt. Gebruik **Testvoortgang wissen**, sluit het Lab en open het opnieuw. **Geldige simulatorfase** en **Veilig afgeronde missie** zijn herkenbare testscenario's. De Playcity-kaart gebruikt een eigen schema met straten, rotonde, huizen en groene vlakken. De productreferentie staat in DCC Course. De losse foto zat niet bij deze oplevering. [Cursusreferentie vlieggebied](lessons-source/assets/reference-library/environments/flight-area/README.md)
+
+Voor de fysieke voorbereiding start je Studio zonder `--sim`, eerst met de Crazyflie uit en de accu los. Herhaal de USB-proef hieronder, de controllerkaart en de twee noodstopinputs met motoren uit. Gebruik daarna onder docenttoezicht de dronekaart van de expliciet toegewezen set en de normale Studio-verbinding. De bestaande Panel-procedure vraagt apart om bevestiging voor de motortest. Bevestig in de les welke set fysiek reageerde. Controleer fysieke werking uitsluitend volgens de veiligheidsafspraken hieronder. Controleer verse telemetrie, Flow deck, vloersensor, positiesignaal en de actuele Studio-preflight. Estimatorstabiliteit blijft een afzonderlijke validatie.
+
+De fysieke voorbereiding op deze versie is nog niet gevalideerd. Voor begeleid echt vliegen is eerst afzonderlijke review van de hostveiligheid en een door een mens uitgevoerde validatie nodig. De les biedt de vluchtfasen en vliegopdrachten op dit moment in de geïsoleerde simulator. De proef gaat over voortgang en bediening in die simulator.
+
+| Checkpoint | Bewijs en herkansing |
+| --- | --- |
+| USB en noodstop | Crazyradio-beschikbaarheid en stickinput uit de actuele verbinding. De noodstoptrainer registreert een nieuwe spatie en een afzonderlijke druk op de ingestelde controllerknop. Sluit opnieuw aan, zet sticks neutraal en herhaal de oefening na wisselen van controller. |
+| Assen, Hover en concepten | Registreert richting per as, bewegen en loslaten in beide Hover-standen, interactie met beide voorbeeldvloeren en een hoge en lage stand van het grondeffectdiagram. De quiz vraagt één correct antwoord per vraag. Herhaal een gemiste interactie of kies opnieuw. |
+| Toegewezen set en preflight | De gekozen set moet actuele sensordata leveren. Motortestmeting hoort bij die verbinding en vraagt bevestiging van wat de student daadwerkelijk zag. Een ontbrekend Flow deck, positie- of vloersignaal, ongeldige hostcontrole of sticks uit het midden houdt de preflight open. Controleer opnieuw na verbindingsverlies. |
+| Simulatorfasen en opdrachten | De eigen virtuele Studio-set combineert stickinput met richting en verandering van gemeten positie, yaw en hoogte. De stabiele take-off en hover hebben hun eigen tijdvenster. Verouderde invoer onderbreekt de poging. De simulatie controleert bij landing de toestand op de grond en uitgeschakelde virtuele motoren. Een nieuwe poging begint vanaf de grond. |
+| Optioneel en afsluiting | De kern telt na gecontroleerde simulatorlanding. Experimenten en verdieping hebben aparte observatie of reflectie. De exacte uitvoering van het challengeparcours vraagt ook om observatie door de student. Overgeslagen opties blokkeren de afsluiting niet. |
+
+**Ontwikkelcontrole.** In Edge is de volledige studentenroute met verkorte fasevensters doorlopen, met externe HTTPS-verzoeken geblokkeerd. In het Lab zijn alle 30 schermen en positieve en negatieve scenario's geopend. De tien gerichte tests controleren onder meer de normale fasevensters, motortoestanden in de simulator, scheiding van resultaten en blokkering op een fysieke host. `test_alles.py` slaagde voor 38 van 40 tests. De twee bekende Windows-fouten gebruiken `os.mkfifo` en `os.killpg`. Playwright was op de ontwikkelmachine niet beschikbaar.
+
 ## Tutorial Foundation (0.9.12)
 
 Gebruik de Studio-ontwikkelmap op Ubuntu 24.04 en de bestaande cursusomgeving. Het voorbeeld gebruikt poort 8081, naast de gebruikelijke poort 8080.

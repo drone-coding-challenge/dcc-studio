@@ -26,12 +26,12 @@ EVENTS = {
 VEILIG_DOORGAAN = ("usb_detected", "assigned_drone_connected", "telemetry_received")
 # Stappen met deze gebeurtenissen zijn in de simulatie niet te meten (kantelen, controller): daar mag een knop "simulatie" blijven.
 SIM_HANDMATIG = ("telemetry_changed", "controller_input")
-KINDS = ("uitleg", "automatisch", "checklist", "veiligheid")
+KINDS = ("uitleg", "automatisch", "checklist", "veiligheid", "oefening")
 HANDMATIG = ("checklist", "veiligheid")          # altijd met de hand, nooit automatisch
 METERS = ("radio_count", "status", "vbat", "link", "roll", "pitch", "yaw", "decks", "telemetry_age")
 MEDIA_EXT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
              ".webp": "image/webp", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".webm": "video/webm"}
-STATUSES = ("gedaan", "overgeslagen")
+STATUSES = ("gedaan", "overgeslagen", "bekeken")
 MODES = ("sim", "hw")
 ID_RE = r"^[a-z0-9][a-z0-9\-]{0,63}$"
 STABLE_S = 2.0          # een gebeurtenis moet zo lang waar blijven voor hij telt

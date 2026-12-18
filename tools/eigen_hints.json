@@ -1,5 +1,14 @@
 {
  "_uitleg": "Eigen hints per stap, sleutel 'les/stap-id' (bijvoorbeeld lesson-1/usb). Elke hint: tekst, na_s (seconden), doel (naam uit HINT_DOELEN in gui/lesson_events.py). Ze komen vóór de standaardhints. Daarna: python tools/maak_cursus.py.",
+ "lesson-1/axis-trainer": [
+  { "tekst": "Bekijk één as tegelijk. Probeer daarna ook de tegenovergestelde richting.", "na_s": 30, "doel": "stap_kaart" }
+ ],
+ "lesson-1/hover-trainer": [
+  { "tekst": "Vergelijk wat er gebeurt nadat je de stick loslaat, met Hover mode aan en uit.", "na_s": 30, "doel": "stap_kaart" }
+ ],
+ "lesson-1/flow-check": [
+  { "tekst": "Kijk welke meting ontbreekt bij je toegewezen set. Vraag bij een waarschuwing je docent om hulp.", "na_s": 45, "doel": "les_status" }
+ ],
  "lesson-1/usb": [
   {
    "tekst": "Controleer de actuele USB-status bij beide apparaten.",
